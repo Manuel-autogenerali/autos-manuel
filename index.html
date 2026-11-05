@@ -5,8 +5,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#292c21">
-  <meta name="description" content="Manuel Bossi Autos. Fiat 0 km, precios transparentes, gastos y total puesto en calle.">
-  <title>Manuel Bossi Autos | Fiat Autogenerali</title>
+  <meta name="description" content="Autos Transparentes, de Manuel Bossi. Catálogo Fiat 0 km con 10 modelos, 30 versiones y gastos desglosados.">
+  <title>Autos Transparentes | Catálogo Fiat 0 km · Manuel Bossi</title>
 
   <style>
     :root {
@@ -580,13 +580,16 @@
 
       .footer-inner { flex-direction: column; }
     }
-  </style>
+  
+.catalog-notice{padding:20px 24px;border:1px solid var(--line);border-left:4px solid var(--bronze);border-radius:6px;margin-bottom:24px;background:var(--white);font-size:13px}.catalog-notice p{margin-top:8px;color:#5d5a4f}.catalog-tools{display:grid;grid-template-columns:2fr 1fr 1fr;gap:16px;margin:24px 0 16px}.catalog-tools label,.version-label{display:flex;flex-direction:column;gap:7px;font-size:12px;font-weight:700;color:var(--forest)}input,select{font:inherit;width:100%;min-height:46px;padding:10px 12px;border:1px solid #bfb095;border-radius:4px;background:var(--white);color:var(--text)}:focus-visible{outline:3px solid #926b37;outline-offset:3px}#catalog-count{font-size:12px;color:#5d5a4f;margin-bottom:18px}.car-card[hidden],[hidden]{display:none!important}.model-edition{min-height:30px}.price-row span{color:#5d5a4f}.car-image img{padding:24px}.car-image.image-failed{display:flex;align-items:center;justify-content:center}.image-unavailable{padding:30px;color:var(--forest);font-family:Georgia,serif;font-size:25px}.text-link{display:block;color:#68502e;text-decoration:underline;margin:14px 0;font-size:13px}dialog{border:1px solid var(--line);border-radius:10px;padding:42px;width:min(1020px,94vw);max-height:90vh;margin:auto;background:var(--cream);color:var(--text);overflow:auto}dialog::backdrop{background:rgba(20,24,17,.75)}.dialog-close{position:absolute;right:12px;top:8px;border:0;background:transparent;font-size:32px;color:var(--forest);cursor:pointer;width:44px;height:44px}.detail-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:30px}.detail-grid img{width:100%;height:270px;object-fit:contain}.detail-grid h2{font:38px Georgia,serif;margin-bottom:20px}.detail-note{font-size:12px;color:#5d5a4f;margin:18px 0 0}.version-label{margin-bottom:8px}#upgrade-hint{font-weight:400;font-size:11px;color:#6e694e}#detail-prices{margin:20px 0}.detail-total{background:var(--forest);color:var(--cream);padding:18px;border-left:4px solid var(--bronze);margin:16px 0;border-radius:4px}.detail-total strong{display:block;font:30px Georgia,serif;color:#f0d29a}.detail-total small{display:block;color:#e0d7c6;margin-top:6px}.excluded{padding:12px;background:var(--paper);font-size:12px;border:1px solid var(--line)}.excluded p{margin-top:5px}#detail-whatsapp{width:100%}#empty-catalog{padding:35px;text-align:center}
+@media(max-width:650px){.catalog-tools{grid-template-columns:1fr}.detail-grid{grid-template-columns:1fr}dialog{padding:40px 20px 20px}.detail-grid img{height:180px}.brand{white-space:normal}.detail-grid{gap:8px}}
+</style>
 </head>
 
 <body>
   <header>
     <div class="container nav">
-      <a class="brand" href="#inicio">MANUEL BOSSI <span>AUTOS</span></a>
+      <a class="brand" href="#inicio">AUTOS <span>TRANSPARENTES</span></a>
 
       <nav class="nav-links" aria-label="Navegación principal">
         <a href="#vehiculos">Vehículos</a>
@@ -602,16 +605,16 @@
     <section class="hero" id="inicio">
       <div class="container hero-inner">
         <div class="hero-brand">
-          <span class="brand-name">FIAT AUTOGENERALI</span>
-          <h1>PRECIOS TRANSPARENTES</h1>
-          <h2>SEGURIDAD GARANTIZADA</h2>
+          <span class="brand-name">MANUEL BOSSI · ASESORAMIENTO 0 KM</span>
+          <h1>LOS PRECIOS DE VERDAD</h1>
+          <h2>Tu próximo Fiat, sin vueltas.</h2>
           <p class="hero-slogan">VENDEMOS AUTOS, NO PROBLEMAS.</p>
         </div>
 
         <p class="hero-description">
           Una forma diferente de elegir tu próximo 0 km.
-          Conocé el precio, los gastos y el total puesto en calle
-          desde el primer momento.
+          Conocé el precio del vehículo, qué gastos incluye y cuáles
+          se abonan al retirar. Todas las versiones en un solo lugar.
         </p>
 
         <a class="btn btn-gold" href="#vehiculos">Explorar modelos</a>
@@ -624,170 +627,63 @@
 
     <!-- VEHÍCULOS -->
 
-    <section class="catalog-section" id="vehiculos">
-      <div class="container">
-        <div class="section-heading">
-          <div>
-            <div class="eyebrow">Elegí tu próximo Fiat</div>
-            <h2>Modelos destacados</h2>
-          </div>
-
-          <p>
-            El precio final a la vista, con los gastos desglosados.
-            Elegí tu modelo y consultame para conversar sobre tu propuesta.
-          </p>
-        </div>
-
-        <div class="catalog">
-
-          <!-- FIAT CRONOS -->
-
-          <article class="car-card">
-            <div class="car-image">
-              <span class="model-tag">Fiat · Berlina</span>
-              <img
-                src="https://centralfiat.dexst.com.ar/wp-content/uploads/2026/04/Cronos_MY26_like_MT_pretovulcano.png"
-                alt="Fiat Cronos Like"
-                loading="lazy"
-                onerror="this.onerror=null;this.src='https://placehold.co/800x500/e9dfcb/292c21?text=Fiat+Cronos';"
-              >
-            </div>
-
-            <div class="car-content">
-              <div class="model-name">Cronos</div>
-              <div class="model-edition">Like · 0 km</div>
-
-              <div class="street-price">
-                <span class="label">Total puesto en calle</span>
-                <strong>$ 33.481.174</strong>
-                <small>Precio final con gastos informados</small>
-              </div>
-
-              <div class="price-breakdown">
-                <div class="breakdown-title">Desglose del precio</div>
-
-                <div class="price-row">
-                  <span>Precio del vehículo</span>
-                  <strong>$ 29.865.124</strong>
-                </div>
-
-                <div class="price-row">
-                  <span>Gastos</span>
-                  <strong>$ 3.616.050</strong>
-                </div>
-              </div>
-
-              <div class="card-actions">
-                <a
-                  class="btn btn-dark"
-                  href="https://wa.me/5491168347348?text=Hola%2C%20quiero%20negociar%20el%20precio%20del%20Fiat%20Cronos%20Like.%20El%20total%20publicado%20puesto%20en%20calle%20es%20%2433.481.174.%20%C2%BFQu%C3%A9%20propuesta%20me%20pod%C3%A9s%20ofrecer%3F"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >Consultar y negociar</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- FIAT ARGO -->
-
-          <article class="car-card">
-            <div class="car-image">
-              <span class="model-tag">Fiat · Hatchback</span>
-              <img
-                src="https://centralfiat.dexst.com.ar/wp-content/uploads/2026/03/Fiat-Argo26-jelly-blanco-banquisa.png"
-                alt="Fiat Argo Drive MT"
-                loading="lazy"
-                onerror="this.onerror=null;this.src='https://placehold.co/800x500/e9dfcb/292c21?text=Fiat+Argo';"
-              >
-            </div>
-
-            <div class="car-content">
-              <div class="model-name">Argo</div>
-              <div class="model-edition">Drive MT · 0 km</div>
-
-              <div class="street-price">
-                <span class="label">Total puesto en calle</span>
-                <strong>$ 30.658.298</strong>
-                <small>Precio final con gastos informados</small>
-              </div>
-
-              <div class="price-breakdown">
-                <div class="breakdown-title">Desglose del precio</div>
-
-                <div class="price-row">
-                  <span>Precio del vehículo</span>
-                  <strong>$ 27.150.336</strong>
-                </div>
-
-                <div class="price-row">
-                  <span>Gastos</span>
-                  <strong>$ 3.507.962</strong>
-                </div>
-              </div>
-
-              <div class="card-actions">
-                <a
-                  class="btn btn-dark"
-                  href="https://wa.me/5491168347348?text=Hola%2C%20quiero%20negociar%20el%20precio%20del%20Fiat%20Argo%20Drive%20MT.%20El%20total%20publicado%20puesto%20en%20calle%20es%20%2430.658.298.%20%C2%BFQu%C3%A9%20propuesta%20me%20pod%C3%A9s%20ofrecer%3F"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >Consultar y negociar</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- FIAT PULSE -->
-
-          <article class="car-card">
-            <div class="car-image">
-              <span class="model-tag">Fiat · SUV</span>
-              <img
-                src="https://centralfiat.dexst.com.ar/wp-content/uploads/2026/03/Fiat_Pulse_Drive_3-4_Gris-Strato.png"
-                alt="Fiat Pulse Drive MT"
-                loading="lazy"
-                onerror="this.onerror=null;this.src='https://placehold.co/800x500/e9dfcb/292c21?text=Fiat+Pulse';"
-              >
-            </div>
-
-            <div class="car-content">
-              <div class="model-name">Pulse</div>
-              <div class="model-edition">Drive MT · 0 km</div>
-
-              <div class="street-price">
-                <span class="label">Total puesto en calle</span>
-                <strong>$ 35.672.332</strong>
-                <small>Precio final con gastos informados</small>
-              </div>
-
-              <div class="price-breakdown">
-                <div class="breakdown-title">Desglose del precio</div>
-
-                <div class="price-row">
-                  <span>Precio del vehículo</span>
-                  <strong>$ 31.390.350</strong>
-                </div>
-
-                <div class="price-row">
-                  <span>Gastos</span>
-                  <strong>$ 4.281.982</strong>
-                </div>
-              </div>
-
-              <div class="card-actions">
-                <a
-                  class="btn btn-dark"
-                  href="https://wa.me/5491168347348?text=Hola%2C%20quiero%20negociar%20el%20precio%20del%20Fiat%20Pulse%20Drive%20MT.%20El%20total%20publicado%20puesto%20en%20calle%20es%20%2435.672.332.%20%C2%BFQu%C3%A9%20propuesta%20me%20pod%C3%A9s%20ofrecer%3F"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >Consultar y negociar</a>
-              </div>
-            </div>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
+<section class="catalog-section" id="vehiculos"><div class="container">
+<div class="section-heading"><div><div class="eyebrow">10 modelos · 30 versiones · Fiat 0 km</div><h2>El catálogo completo.</h2></div><p>Empezá por la versión más económica de cada modelo. Abrí el detalle para comparar versiones y ver todos los importes.</p></div>
+<div class="catalog-notice"><strong>Precios de referencia al 30/10/2026 · Lista 43.</strong><p>El subtotal incluye vehículo, flete/formularios/alistamiento y patentamiento. El sellado (3%) y la primera patente se abonan al retirar y no están incluidos. La primera patente se confirma según la radicación.</p><p>Disponibilidad, color, precio y condiciones a confirmar antes de reservar. Imágenes ilustrativas: pueden corresponder a otra versión.</p></div>
+<div class="catalog-tools"><label>Buscar modelo o versión<input id="catalog-search" type="search" placeholder="Ej.: Cronos, CVT, 4x4…"></label><label>Tipo<select id="catalog-type"><option value="">Todos los modelos</option><option>Ciudad</option><option>Sedán</option><option>SUV</option><option>Híbrido</option><option>Utilitarios</option><option>Pick-ups</option></select></label><label>Ordenar<select id="catalog-sort"><option value="default">Por modelo</option><option value="low">Menor subtotal</option><option value="high">Mayor subtotal</option></select></label></div>
+<p id="catalog-count" role="status">10 modelos · 30 versiones</p><div class="catalog"><article class="car-card" data-model="0">
+ <div class="car-image"><span class="model-tag">Fiat · Ciudad</span><img src="https://www.fiat.com.ar/content/dam/fiat/nova-home/carrossel/Jelly-mobi-2026.png" alt="Fiat Mobi, imagen ilustrativa" loading="lazy" width="640" height="400"></div>
+ <div class="car-content"><h3 class="model-name">Mobi</h3><p class="model-edition">Trekking 1.0 · 0 km</p>
+ <div class="street-price"><span class="label">Desde · vehículo + gastos detallados</span><strong>$ 28.801.338</strong><small>Sellado y primera patente aparte</small></div>
+ <div class="price-breakdown"><div class="price-row"><span>Vehículo</span><strong>$ 26.677.180</strong></div><div class="price-row"><span>Flete, formularios y alistamiento</span><strong>$ 1.821.358</strong></div><div class="price-row"><span>Patentamiento</span><strong>$ 302.800</strong></div></div>
+ <div class="card-actions"><button type="button" class="btn btn-gold" data-open="0">Ver modelo · 1 versión</button><a class="btn btn-dark" href="https://wa.me/5491168347348?text=Hola%20Manuel%2C%20me%20interesa%20el%20Fiat%20Mobi%20Trekking%201.0.%20Vi%20el%20veh%C3%ADculo%20a%20%24%2026.677.180%20y%20el%20subtotal%20con%20flete/formularios/alistamiento%20y%20patentamiento%20a%20%24%2028.801.338%2C%20sin%20sellado%20ni%20primera%20patente.%20%C2%BFMe%20confirm%C3%A1s%20disponibilidad%20y%20condiciones%3F" target="_blank" rel="noopener noreferrer">Consultar y negociar</a></div></div></article><article class="car-card" data-model="1">
+ <div class="car-image"><span class="model-tag">Fiat · Ciudad</span><img src="https://www.fiat.com.ar/content/dam/fiat/nova-home/carrossel/Argo-carrusel.png" alt="Fiat Argo, imagen ilustrativa" loading="lazy" width="640" height="400"></div>
+ <div class="car-content"><h3 class="model-name">Argo</h3><p class="model-edition">Drive 1.3 MT · 0 km</p>
+ <div class="street-price"><span class="label">Desde · vehículo + gastos detallados</span><strong>$ 29.884.198</strong><small>Sellado y primera patente aparte</small></div>
+ <div class="price-breakdown"><div class="price-row"><span>Vehículo</span><strong>$ 27.440.336</strong></div><div class="price-row"><span>Flete, formularios y alistamiento</span><strong>$ 2.089.162</strong></div><div class="price-row"><span>Patentamiento</span><strong>$ 354.700</strong></div></div>
+ <div class="card-actions"><button type="button" class="btn btn-gold" data-open="1">Ver modelo · 2 versiones</button><a class="btn btn-dark" href="https://wa.me/5491168347348?text=Hola%20Manuel%2C%20me%20interesa%20el%20Fiat%20Argo%20Drive%201.3%20MT.%20Vi%20el%20veh%C3%ADculo%20a%20%24%2027.440.336%20y%20el%20subtotal%20con%20flete/formularios/alistamiento%20y%20patentamiento%20a%20%24%2029.884.198%2C%20sin%20sellado%20ni%20primera%20patente.%20%C2%BFMe%20confirm%C3%A1s%20disponibilidad%20y%20condiciones%3F" target="_blank" rel="noopener noreferrer">Consultar y negociar</a></div></div></article><article class="car-card" data-model="2">
+ <div class="car-image"><span class="model-tag">Fiat · Sedán</span><img src="https://www.fiat.com.ar/content/dam/fiat/nova-home/carrossel/Cronos-carrusel.png" alt="Fiat Cronos, imagen ilustrativa" loading="lazy" width="640" height="400"></div>
+ <div class="car-content"><h3 class="model-name">Cronos</h3><p class="model-edition">Like 1.3 MT · MY27 · 0 km</p>
+ <div class="street-price"><span class="label">Desde · vehículo + gastos detallados</span><strong>$ 32.381.674</strong><small>Sellado y primera patente aparte</small></div>
+ <div class="price-breakdown"><div class="price-row"><span>Vehículo</span><strong>$ 29.865.124</strong></div><div class="price-row"><span>Flete, formularios y alistamiento</span><strong>$ 2.150.050</strong></div><div class="price-row"><span>Patentamiento</span><strong>$ 366.500</strong></div></div>
+ <div class="card-actions"><button type="button" class="btn btn-gold" data-open="2">Ver modelo · 5 versiones</button><a class="btn btn-dark" href="https://wa.me/5491168347348?text=Hola%20Manuel%2C%20me%20interesa%20el%20Fiat%20Cronos%20Like%201.3%20MT%20%C2%B7%20MY27.%20Vi%20el%20veh%C3%ADculo%20a%20%24%2029.865.124%20y%20el%20subtotal%20con%20flete/formularios/alistamiento%20y%20patentamiento%20a%20%24%2032.381.674%2C%20sin%20sellado%20ni%20primera%20patente.%20%C2%BFMe%20confirm%C3%A1s%20disponibilidad%20y%20condiciones%3F" target="_blank" rel="noopener noreferrer">Consultar y negociar</a></div></div></article><article class="car-card" data-model="3">
+ <div class="car-image"><span class="model-tag">Fiat · SUV</span><img src="https://www.fiat.com.ar/content/dam/fiat/nova-home/carrossel/Pulse-2025.png" alt="Fiat Pulse, imagen ilustrativa" loading="lazy" width="640" height="400"></div>
+ <div class="car-content"><h3 class="model-name">Pulse</h3><p class="model-edition">Drive 1.3 MT · 0 km</p>
+ <div class="street-price"><span class="label">Desde · vehículo + gastos detallados</span><strong>$ 34.694.732</strong><small>Sellado y primera patente aparte</small></div>
+ <div class="price-breakdown"><div class="price-row"><span>Vehículo</span><strong>$ 31.730.350</strong></div><div class="price-row"><span>Flete, formularios y alistamiento</span><strong>$ 2.525.182</strong></div><div class="price-row"><span>Patentamiento</span><strong>$ 439.200</strong></div></div>
+ <div class="card-actions"><button type="button" class="btn btn-gold" data-open="3">Ver modelo · 5 versiones</button><a class="btn btn-dark" href="https://wa.me/5491168347348?text=Hola%20Manuel%2C%20me%20interesa%20el%20Fiat%20Pulse%20Drive%201.3%20MT.%20Vi%20el%20veh%C3%ADculo%20a%20%24%2031.730.350%20y%20el%20subtotal%20con%20flete/formularios/alistamiento%20y%20patentamiento%20a%20%24%2034.694.732%2C%20sin%20sellado%20ni%20primera%20patente.%20%C2%BFMe%20confirm%C3%A1s%20disponibilidad%20y%20condiciones%3F" target="_blank" rel="noopener noreferrer">Consultar y negociar</a></div></div></article><article class="car-card" data-model="4">
+ <div class="car-image"><span class="model-tag">Fiat · SUV</span><img src="https://www.fiat.com.ar/content/dam/fiat/nova-home/carrossel/Fatsback-2025.png" alt="Fiat Fastback, imagen ilustrativa" loading="lazy" width="640" height="400"></div>
+ <div class="car-content"><h3 class="model-name">Fastback</h3><p class="model-edition">1.3 Turbo · 0 km</p>
+ <div class="street-price"><span class="label">Desde · vehículo + gastos detallados</span><strong>$ 43.356.350</strong><small>Sellado y primera patente aparte</small></div>
+ <div class="price-breakdown"><div class="price-row"><span>Vehículo</span><strong>$ 39.755.640</strong></div><div class="price-row"><span>Flete, formularios y alistamiento</span><strong>$ 3.058.210</strong></div><div class="price-row"><span>Patentamiento</span><strong>$ 542.500</strong></div></div>
+ <div class="card-actions"><button type="button" class="btn btn-gold" data-open="4">Ver modelo · 2 versiones</button><a class="btn btn-dark" href="https://wa.me/5491168347348?text=Hola%20Manuel%2C%20me%20interesa%20el%20Fiat%20Fastback%201.3%20Turbo.%20Vi%20el%20veh%C3%ADculo%20a%20%24%2039.755.640%20y%20el%20subtotal%20con%20flete/formularios/alistamiento%20y%20patentamiento%20a%20%24%2043.356.350%2C%20sin%20sellado%20ni%20primera%20patente.%20%C2%BFMe%20confirm%C3%A1s%20disponibilidad%20y%20condiciones%3F" target="_blank" rel="noopener noreferrer">Consultar y negociar</a></div></div></article><article class="car-card" data-model="5">
+ <div class="car-image"><span class="model-tag">Fiat · Híbrido</span><img src="https://www.fiat.com.ar/content/dam/fiat/nova-home/carrossel/600-Jellie-Fiat.png" alt="Fiat 600 Hybrid, imagen ilustrativa" loading="lazy" width="640" height="400"></div>
+ <div class="car-content"><h3 class="model-name">600 Hybrid</h3><p class="model-edition">1.2 Naranja / Acqua · 0 km</p>
+ <div class="street-price"><span class="label">Desde · vehículo + gastos detallados</span><strong>$ 40.777.358</strong><small>Sellado y primera patente aparte</small></div>
+ <div class="price-breakdown"><div class="price-row"><span>Vehículo</span><strong>$ 37.479.104</strong></div><div class="price-row"><span>Flete, formularios y alistamiento</span><strong>$ 2.804.854</strong></div><div class="price-row"><span>Patentamiento</span><strong>$ 493.400</strong></div></div>
+ <div class="card-actions"><button type="button" class="btn btn-gold" data-open="5">Ver modelo · 2 versiones</button><a class="btn btn-dark" href="https://wa.me/5491168347348?text=Hola%20Manuel%2C%20me%20interesa%20el%20Fiat%20600%20Hybrid%201.2%20Naranja%20/%20Acqua.%20Vi%20el%20veh%C3%ADculo%20a%20%24%2037.479.104%20y%20el%20subtotal%20con%20flete/formularios/alistamiento%20y%20patentamiento%20a%20%24%2040.777.358%2C%20sin%20sellado%20ni%20primera%20patente.%20%C2%BFMe%20confirm%C3%A1s%20disponibilidad%20y%20condiciones%3F" target="_blank" rel="noopener noreferrer">Consultar y negociar</a></div></div></article><article class="car-card" data-model="6">
+ <div class="car-image"><span class="model-tag">Fiat · Utilitarios</span><img src="https://www.fiat.com.ar/content/dam/fiat/nova-home/carrossel/Friorino-carrusel.png" alt="Fiat Fiorino, imagen ilustrativa" loading="lazy" width="640" height="400"></div>
+ <div class="car-content"><h3 class="model-name">Fiorino</h3><p class="model-edition">Endurance 1.3 Firefly · 0 km</p>
+ <div class="street-price"><span class="label">Desde · vehículo + gastos detallados</span><strong>$ 30.285.171</strong><small>Sellado y primera patente aparte</small></div>
+ <div class="price-breakdown"><div class="price-row"><span>Vehículo</span><strong>$ 27.918.400</strong></div><div class="price-row"><span>Flete, formularios y alistamiento</span><strong>$ 2.021.671</strong></div><div class="price-row"><span>Patentamiento</span><strong>$ 345.100</strong></div></div>
+ <div class="card-actions"><button type="button" class="btn btn-gold" data-open="6">Ver modelo · 1 versión</button><a class="btn btn-dark" href="https://wa.me/5491168347348?text=Hola%20Manuel%2C%20me%20interesa%20el%20Fiat%20Fiorino%20Endurance%201.3%20Firefly.%20Vi%20el%20veh%C3%ADculo%20a%20%24%2027.918.400%20y%20el%20subtotal%20con%20flete/formularios/alistamiento%20y%20patentamiento%20a%20%24%2030.285.171%2C%20sin%20sellado%20ni%20primera%20patente.%20%C2%BFMe%20confirm%C3%A1s%20disponibilidad%20y%20condiciones%3F" target="_blank" rel="noopener noreferrer">Consultar y negociar</a></div></div></article><article class="car-card" data-model="7">
+ <div class="car-image"><span class="model-tag">Fiat · Pick-ups</span><img src="https://www.fiat.com.ar/content/dam/fiat/nova-home/carrossel/Strada-carrusel.png" alt="Fiat Strada, imagen ilustrativa" loading="lazy" width="640" height="400"></div>
+ <div class="car-content"><h3 class="model-name">Strada</h3><p class="model-edition">Freedom 1.3 CS · 0 km</p>
+ <div class="street-price"><span class="label">Desde · vehículo + gastos detallados</span><strong>$ 33.082.778</strong><small>Sellado y primera patente aparte</small></div>
+ <div class="price-breakdown"><div class="price-row"><span>Vehículo</span><strong>$ 30.489.935</strong></div><div class="price-row"><span>Flete, formularios y alistamiento</span><strong>$ 2.211.043</strong></div><div class="price-row"><span>Patentamiento</span><strong>$ 381.800</strong></div></div>
+ <div class="card-actions"><button type="button" class="btn btn-gold" data-open="7">Ver modelo · 4 versiones</button><a class="btn btn-dark" href="https://wa.me/5491168347348?text=Hola%20Manuel%2C%20me%20interesa%20el%20Fiat%20Strada%20Freedom%201.3%20CS.%20Vi%20el%20veh%C3%ADculo%20a%20%24%2030.489.935%20y%20el%20subtotal%20con%20flete/formularios/alistamiento%20y%20patentamiento%20a%20%24%2033.082.778%2C%20sin%20sellado%20ni%20primera%20patente.%20%C2%BFMe%20confirm%C3%A1s%20disponibilidad%20y%20condiciones%3F" target="_blank" rel="noopener noreferrer">Consultar y negociar</a></div></div></article><article class="car-card" data-model="8">
+ <div class="car-image"><span class="model-tag">Fiat · Pick-ups</span><img src="https://www.fiat.com.ar/content/dam/fiat/nova-home/carrossel/fiat-toro-volcano-carrusel.png" alt="Fiat Toro, imagen ilustrativa" loading="lazy" width="640" height="400"></div>
+ <div class="car-content"><h3 class="model-name">Toro</h3><p class="model-edition">Freedom 1.3 Nafta 4x2 AT6 · 0 km</p>
+ <div class="street-price"><span class="label">Desde · vehículo + gastos detallados</span><strong>$ 45.797.887</strong><small>Sellado y primera patente aparte</small></div>
+ <div class="price-breakdown"><div class="price-row"><span>Vehículo</span><strong>$ 42.123.964</strong></div><div class="price-row"><span>Flete, formularios y alistamiento</span><strong>$ 3.116.623</strong></div><div class="price-row"><span>Patentamiento</span><strong>$ 557.300</strong></div></div>
+ <div class="card-actions"><button type="button" class="btn btn-gold" data-open="8">Ver modelo · 3 versiones</button><a class="btn btn-dark" href="https://wa.me/5491168347348?text=Hola%20Manuel%2C%20me%20interesa%20el%20Fiat%20Toro%20Freedom%201.3%20Nafta%204x2%20AT6.%20Vi%20el%20veh%C3%ADculo%20a%20%24%2042.123.964%20y%20el%20subtotal%20con%20flete/formularios/alistamiento%20y%20patentamiento%20a%20%24%2045.797.887%2C%20sin%20sellado%20ni%20primera%20patente.%20%C2%BFMe%20confirm%C3%A1s%20disponibilidad%20y%20condiciones%3F" target="_blank" rel="noopener noreferrer">Consultar y negociar</a></div></div></article><article class="car-card" data-model="9">
+ <div class="car-image"><span class="model-tag">Fiat · Pick-ups</span><img src="https://www.fiat.com.ar/content/dam/fiat/nova-home/carrossel/fiat_carrusel_titano.png" alt="Fiat Titano, imagen ilustrativa" loading="lazy" width="640" height="400"></div>
+ <div class="car-content"><h3 class="model-name">Titano</h3><p class="model-edition">Endurance MT 4x2 · 0 km</p>
+ <div class="street-price"><span class="label">Desde · vehículo + gastos detallados</span><strong>$ 47.057.113</strong><small>Sellado y primera patente aparte</small></div>
+ <div class="price-breakdown"><div class="price-row"><span>Vehículo</span><strong>$ 43.465.920</strong></div><div class="price-row"><span>Flete, formularios y alistamiento</span><strong>$ 3.046.393</strong></div><div class="price-row"><span>Patentamiento</span><strong>$ 544.800</strong></div></div>
+ <div class="card-actions"><button type="button" class="btn btn-gold" data-open="9">Ver modelo · 5 versiones</button><a class="btn btn-dark" href="https://wa.me/5491168347348?text=Hola%20Manuel%2C%20me%20interesa%20el%20Fiat%20Titano%20Endurance%20MT%204x2.%20Vi%20el%20veh%C3%ADculo%20a%20%24%2043.465.920%20y%20el%20subtotal%20con%20flete/formularios/alistamiento%20y%20patentamiento%20a%20%24%2047.057.113%2C%20sin%20sellado%20ni%20primera%20patente.%20%C2%BFMe%20confirm%C3%A1s%20disponibilidad%20y%20condiciones%3F" target="_blank" rel="noopener noreferrer">Consultar y negociar</a></div></div></article></div><p id="empty-catalog" hidden>No encontramos ese modelo o versión. Probá con otro nombre.</p>
+<noscript><p>Para comparar las 30 versiones, activá JavaScript o consultame por WhatsApp.</p></noscript></div></section>
+<dialog id="model-dialog" aria-labelledby="detail-title"><button class="dialog-close" type="button" aria-label="Cerrar detalle">×</button><div class="detail-grid"><div><img id="detail-image" alt="" width="640" height="400"><p class="detail-note">Imagen ilustrativa del modelo; puede variar según versión y color.</p><a id="official-link" class="text-link" target="_blank" rel="noopener noreferrer">Información oficial del modelo ↗</a><a id="sheet-link" class="text-link" target="_blank" rel="noopener noreferrer" hidden>Ver / descargar ficha técnica oficial ↗</a></div><div><p class="eyebrow" id="detail-category"></p><h2 id="detail-title"></h2><label class="version-label" for="version-select">Elegí tu versión <span id="upgrade-hint"></span></label><select id="version-select"></select><div id="detail-prices" aria-live="polite"></div><a id="detail-whatsapp" class="btn btn-dark" target="_blank" rel="noopener noreferrer">Consultar y negociar esta versión</a></div></div><p class="detail-note">Precios de referencia al 30/10/2026. Disponibilidad y condiciones sujetas a confirmación. Los gastos de crédito, si financiás, se suman a la operación y se cotizan por separado.</p></dialog>
     <!-- FINANCIACIÓN -->
 
     <section class="finance-section" id="financiacion">
@@ -838,7 +734,7 @@
           <h2>El próximo paso<br>lo damos juntos.</h2>
 
           <p>
-            Contame qué modelo te interesa y conversemos sobre tu propuesta.
+            Soy Manuel Bossi. Te asesoro en la compra de Fiat 0 km a través de AutoGenerali S.A., Casa Central, Av. Triunvirato 3470, CABA. Autos Transparentes es mi marca personal de contenido y asesoramiento.
           </p>
         </div>
 
@@ -854,12 +750,29 @@
 
   <footer>
     <div class="container footer-inner">
-      <span class="footer-brand">MANUEL BOSSI AUTOS</span>
+      <span class="footer-brand">AUTOS TRANSPARENTES</span>
       <span>
         Precios y condiciones sujetos a confirmación al momento de la operación.
         <a href="privacidad.html" style="color:#f0d29a; margin-left:12px; text-decoration:underline;">Política de privacidad</a>
       </span>
     </div>
   </footer>
+<script>
+const MODELS=[{"name": "Mobi", "image": "https://www.fiat.com.ar/content/dam/fiat/nova-home/carrossel/Jelly-mobi-2026.png", "url": "https://mobi.fiat.com.ar/", "category": "Ciudad", "variants": [{"model": "Mobi", "version": "Trekking 1.0", "code": "341AB10", "listPrice": 30280000, "price": 26677180, "registration": 302800, "freight": 1821358}]}, {"name": "Argo", "image": "https://www.fiat.com.ar/content/dam/fiat/nova-home/carrossel/Argo-carrusel.png", "url": "https://argo.fiat.com.ar/", "category": "Ciudad", "variants": [{"model": "Argo", "version": "Drive 1.3 MT", "code": "358AF21", "listPrice": 35470000, "price": 27440336, "registration": 354700, "freight": 2089162}, {"model": "Argo", "version": "Drive 1.3 CVT", "code": "358AFK1", "listPrice": 37730000, "price": 29585709, "registration": 377300, "freight": 2205778}]}, {"name": "Cronos", "image": "https://www.fiat.com.ar/content/dam/fiat/nova-home/carrossel/Cronos-carrusel.png", "url": "https://cronos.fiat.com.ar/", "category": "Sedán", "variants": [{"model": "Cronos", "version": "Like 1.3 MT · MY27", "code": "359AL21", "listPrice": 36650000, "price": 29865124, "registration": 366500, "freight": 2150050}, {"model": "Cronos", "version": "Drive 1.3 MT · MY26", "code": "359AF21", "listPrice": 43117200, "price": 30165879, "registration": 431172, "freight": 2483758}, {"model": "Cronos", "version": "Drive 1.3 Plus MT · MY27", "code": "359AK21", "listPrice": 39210000, "price": 30758443, "registration": 392100, "freight": 2282146}, {"model": "Cronos", "version": "Drive 1.3 CVT · MY27", "code": "359AFK1", "listPrice": 44760000, "price": 31984906, "registration": 447600, "freight": 2568526}, {"model": "Cronos", "version": "Precision 1.3 CVT · MY27", "code": "359AHK1", "listPrice": 45270000, "price": 34267556, "registration": 452700, "freight": 2594842}]}, {"name": "Pulse", "image": "https://www.fiat.com.ar/content/dam/fiat/nova-home/carrossel/Pulse-2025.png", "url": "https://pulse.fiat.com.ar/", "category": "SUV", "variants": [{"model": "Pulse", "version": "Drive 1.3 MT", "code": "363BM41", "listPrice": 43920000, "price": 31730350, "registration": 439200, "freight": 2525182}, {"model": "Pulse", "version": "Drive 1.3 CVT", "code": "363BN61", "listPrice": 44550000, "price": 32870636, "registration": 445500, "freight": 2557690}, {"model": "Pulse", "version": "Audace 1.0 Turbo CVT", "code": "363BP21", "listPrice": 47660000, "price": 37738893, "registration": 476600, "freight": 2718166}, {"model": "Pulse", "version": "Impetus 1.0 Turbo CVT", "code": "363BR21", "listPrice": 49300000, "price": 38693653, "registration": 493000, "freight": 2802790}, {"model": "Pulse", "version": "Abarth Turbo 270 AT6", "code": "363BSY1", "listPrice": 50210000, "price": 41304491, "registration": 502100, "freight": 2849746}]}, {"name": "Fastback", "image": "https://www.fiat.com.ar/content/dam/fiat/nova-home/carrossel/Fatsback-2025.png", "url": "https://fastback.fiat.com.ar/", "category": "SUV", "variants": [{"model": "Fastback", "version": "1.3 Turbo", "code": "376BM81", "listPrice": 54250000, "price": 39755640, "registration": 542500, "freight": 3058210}, {"model": "Fastback", "version": "Abarth 1.3 Turbo", "code": "376BN81", "listPrice": 55750000, "price": 42783926, "registration": 557500, "freight": 3135610}]}, {"name": "600 Hybrid", "image": "https://www.fiat.com.ar/content/dam/fiat/nova-home/carrossel/600-Jellie-Fiat.png", "url": "https://600.fiat.com.ar/", "category": "Híbrido", "variants": [{"model": "600 Hybrid", "version": "1.2 Naranja / Acqua", "code": "364B242", "listPrice": 49340000, "price": 37479104, "registration": 493400, "freight": 2804854}, {"model": "600 Hybrid", "version": "1.2 Passione", "code": "364B242", "listPrice": 49340000, "price": 38279104, "registration": 493400, "freight": 2804854}]}, {"name": "Fiorino", "image": "https://www.fiat.com.ar/content/dam/fiat/nova-home/carrossel/Friorino-carrusel.png", "url": "https://fiorino.fiat.com.ar/", "category": "Utilitarios", "variants": [{"model": "Fiorino", "version": "Endurance 1.3 Firefly", "code": "2654PN1", "listPrice": 34510000, "price": 27918400, "registration": 345100, "freight": 2021671}], "sheet": "https://fiorino.fiat.com.ar/content/dam/fiat/argentina/ficha-tecnica/FT_Fiorino_MY27.pdf"}, {"name": "Strada", "image": "https://www.fiat.com.ar/content/dam/fiat/nova-home/carrossel/Strada-carrusel.png", "url": "https://nuevastrada.fiat.com.ar/", "category": "Pick-ups", "variants": [{"model": "Strada", "version": "Freedom 1.3 CS", "code": "281CKV1", "listPrice": 38180000, "price": 30489935, "registration": 381800, "freight": 2211043}, {"model": "Strada", "version": "Freedom 1.3 CD", "code": "281DKV1", "listPrice": 44250000, "price": 32405385, "registration": 442500, "freight": 2524255}, {"model": "Strada", "version": "Volcano 1.3 CD CVT", "code": "281DLW1", "listPrice": 47240000, "price": 34340635, "registration": 472400, "freight": 2678539}, {"model": "Strada", "version": "Ultra 1.0 CD CVT", "code": "281DMX1", "listPrice": 52750000, "price": 37557511, "registration": 527500, "freight": 2962855}]}, {"name": "Toro", "image": "https://www.fiat.com.ar/content/dam/fiat/nova-home/carrossel/fiat-toro-volcano-carrusel.png", "url": "https://toro.fiat.com.ar/", "category": "Pick-ups", "variants": [{"model": "Toro", "version": "Freedom 1.3 Nafta 4x2 AT6", "code": "2265R92", "listPrice": 55730000, "price": 42123964, "registration": 557300, "freight": 3116623}, {"model": "Toro", "version": "Volcano 1.3 Nafta 4x2 AT6", "code": "2265S92", "listPrice": 61300000, "price": 45779538, "registration": 613000, "freight": 3404035}, {"model": "Toro", "version": "Volcano 2.2 Multijet 4x4 AT9", "code": "2265ST2", "listPrice": 64150000, "price": 52996231, "registration": 641500, "freight": 3551095}]}, {"name": "Titano", "image": "https://www.fiat.com.ar/content/dam/fiat/nova-home/carrossel/fiat_carrusel_titano.png", "url": "https://titano.fiat.com.ar/", "category": "Pick-ups", "variants": [{"model": "Titano", "version": "Endurance MT 4x2", "code": "5791C43", "listPrice": 54480000, "price": 43465920, "registration": 544800, "freight": 3046393}, {"model": "Titano", "version": "Endurance 4WD MT", "code": "5791C53", "listPrice": 59390000, "price": 45847786, "registration": 593900, "freight": 3299749}, {"model": "Titano", "version": "Freedom 4WD MT", "code": "5791H53", "listPrice": 65390000, "price": 48770565, "registration": 653900, "freight": 3609349}, {"model": "Titano", "version": "Freedom Plus 4WD AT8", "code": "5791H63", "listPrice": 69720000, "price": 55551211, "registration": 697200, "freight": 3832777}, {"model": "Titano", "version": "Ranch 4WD AT8", "code": "5791N63", "listPrice": 75270000, "price": 58704447, "registration": 752700, "freight": 4119157}]}];
+const money=n=>new Intl.NumberFormat('es-AR',{style:'currency',currency:'ARS',maximumFractionDigits:0}).format(n);
+const subtotal=v=>v.price+v.freight+v.registration;
+const row=(a,b)=>`<div class="price-row"><span>${a}</span><strong>${money(b)}</strong></div>`;
+const dialog=document.getElementById('model-dialog');let currentModel=0;let opener=null;
+function renderVersion(){const m=MODELS[currentModel],v=m.variants[Number(document.getElementById('version-select').value)];document.getElementById('detail-prices').innerHTML=row('Precio del vehículo',v.price)+row('Flete, formularios y alistamiento',v.freight)+row('Patentamiento',v.registration)+`<div class="detail-total">Subtotal · vehículo + gastos detallados<strong>${money(subtotal(v))}</strong><small>No incluye sellado ni primera patente.</small></div><div class="excluded"><strong>Se abonan al retirar, por separado:</strong><p>Sellado de referencia (3%): ${money(Math.round(v.listPrice*0.03))}</p><p>Primera patente: a confirmar según radicación.</p></div>`;document.getElementById('detail-whatsapp').href='https://wa.me/5491168347348?text='+encodeURIComponent(`Hola Manuel, me interesa el Fiat ${m.name} ${v.version}. Vi el vehículo a ${money(v.price)} y el subtotal con flete/formularios/alistamiento y patentamiento a ${money(subtotal(v))}, sin sellado ni primera patente. ¿Me confirmás disponibilidad y condiciones?`);}
+function openModel(index,button){currentModel=index;opener=button;const m=MODELS[index];document.getElementById('detail-title').textContent='Fiat '+m.name;document.getElementById('detail-category').textContent=m.category+' · 0 km';document.getElementById('detail-image').src=m.image;document.getElementById('detail-image').alt='Fiat '+m.name;document.getElementById('official-link').href=m.url;const sheet=document.getElementById('sheet-link');sheet.hidden=!m.sheet;if(m.sheet)sheet.href=m.sheet;document.getElementById('upgrade-hint').textContent=m.variants.length>1?'Compará y mejorá la versión':'Versión disponible en la lista';const select=document.getElementById('version-select');select.replaceChildren(...m.variants.map((v,i)=>new Option(v.version+' · '+money(subtotal(v)),i)));renderVersion();dialog.showModal();}
+document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>openModel(Number(b.dataset.open),b)));
+document.getElementById('version-select').addEventListener('change',renderVersion);
+document.querySelector('.dialog-close').addEventListener('click',()=>dialog.close());dialog.addEventListener('close',()=>opener?.focus());dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
+const normalized=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function filterCatalog(){const term=normalized(document.getElementById('catalog-search').value.trim()),type=document.getElementById('catalog-type').value,sort=document.getElementById('catalog-sort').value;let shown=0,versions=0;const cards=[...document.querySelectorAll('[data-model]')];cards.forEach(c=>{const m=MODELS[Number(c.dataset.model)];c.hidden=!(normalized(m.name+' '+m.variants.map(v=>v.version).join(' ')).includes(term)&&(!type||m.category===type));if(!c.hidden){shown++;versions+=m.variants.length;}});cards.sort((a,b)=>{const ia=Number(a.dataset.model),ib=Number(b.dataset.model);return sort==='default'?ia-ib:(subtotal(MODELS[ia].variants[0])-subtotal(MODELS[ib].variants[0]))*(sort==='high'?-1:1);}).forEach(c=>document.querySelector('.catalog').append(c));document.getElementById('catalog-count').textContent=`${shown} ${shown===1?'modelo':'modelos'} · ${versions} ${versions===1?'versión':'versiones'}`;document.getElementById('empty-catalog').hidden=shown>0;}
+document.getElementById('catalog-search').addEventListener('input',filterCatalog);document.getElementById('catalog-type').addEventListener('change',filterCatalog);document.getElementById('catalog-sort').addEventListener('change',filterCatalog);
+document.querySelectorAll('.car-image img').forEach(img=>img.addEventListener('error',()=>{img.hidden=true;const t=document.createElement('p');t.className='image-unavailable';t.textContent=img.alt.split(',')[0]+' · Imagen no disponible';img.parentElement.classList.add('image-failed');img.parentElement.append(t);},{once:true}));
+</script>
 </body>
 </html>
+
