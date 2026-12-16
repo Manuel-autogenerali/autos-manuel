@@ -3,170 +3,185 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#18202b">
+  <meta name="theme-color" content="#0d1219">
   <meta name="description" content="Autos Transparentes, de Manuel Bossi. Fiat 0 km con el precio desglosado: vehículo, flete, formularios y patentamiento, versión por versión.">
   <title>Autos Transparentes | Fiat 0 km con precios desglosados · Manuel Bossi</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Caveat+Brush&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/showroom.jpg">
   <style>
     :root{
-      --hielo:#edf1f3;
-      --papel:#ffffff;
+      --noche:#0d1219;
       --asfalto:#18202b;
-      --ruta:#526070;
-      --glaciar:#a9cbda;
+      --grafito:#232d3a;
+      --hielo:#eef2f4;
+      --papel:#ffffff;
+      --ruta:#5a6878;
+      --niebla:#aeb9c3;
       --senal:#f2541b;
-      --senal-osc:#b83a0c;
-      --linea:#c8d3da;
-      --wa:#1f8a4c;
+      --senal-claro:#ff7a45;
+      --linea:#d3dbe1;
       --cond:"wdth" 68;
       --exp:"wdth" 118;
+      --script:"Caveat Brush",cursive;
     }
     *{box-sizing:border-box;margin:0;padding:0}
+    [hidden]{display:none!important}
     html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
     body{font-family:"Archivo",Arial,sans-serif;background:var(--hielo);color:var(--asfalto);font-size:17px;line-height:1.5;font-variant-numeric:tabular-nums}
-    img{max-width:100%;display:block}
+    img{max-width:100%;height:auto;display:block}
     a{color:inherit}
-    :focus-visible{outline:3px solid var(--senal);outline-offset:3px;border-radius:2px}
-    .wrap{width:min(1180px,100% - 40px);margin-inline:auto}
-    [hidden]{display:none!important}
-    .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+    :focus-visible{outline:3px solid var(--senal);outline-offset:3px;border-radius:4px}
+    .wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+    .script{font-family:var(--script);font-weight:400;color:var(--senal);font-variation-settings:normal;letter-spacing:0}
 
     /* Botones */
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:999px;font:inherit;font-weight:700;font-size:16px;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background-color .15s,color .15s,border-color .15s}
-    .btn-senal{background:var(--senal);color:var(--asfalto)}
-    .btn-senal:hover{background:#ff6a35}
-    .btn-wa{background:var(--asfalto);color:#fff}
-    .btn-wa:hover{background:#2c3746}
-    .btn-wa svg{width:18px;height:18px;flex:none}
-    .btn-borde{border-color:var(--asfalto);color:var(--asfalto);background:transparent}
-    .btn-borde:hover{background:var(--asfalto);color:#fff}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 24px;border-radius:999px;font:inherit;font-weight:700;font-size:16px;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background-color .15s,color .15s,border-color .15s,box-shadow .15s}
+    .btn svg{width:18px;height:18px;flex:none}
+    .btn-senal{background:var(--senal);color:var(--noche);box-shadow:0 10px 30px -10px rgba(242,84,27,.8)}
+    .btn-senal:hover{background:var(--senal-claro)}
+    .btn-oscuro{background:var(--asfalto);color:#fff}
+    .btn-oscuro:hover{background:#2c3746}
+    .btn-vidrio{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.35);backdrop-filter:blur(6px)}
+    .btn-vidrio:hover{background:rgba(255,255,255,.18)}
 
-    /* Cabecera */
-    .top{position:sticky;top:0;z-index:20;background:rgba(237,241,243,.92);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--linea)}
-    .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:64px}
-    .marca{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:18px;font-variation-settings:var(--exp);letter-spacing:-.01em}
-    .marca i{display:inline-block;width:22px;height:22px;border-radius:50%;border:3px solid var(--asfalto);position:relative}
+    /* Cabecera flotante */
+    .top{position:fixed;top:14px;left:0;right:0;z-index:30}
+    .top .barra{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:60px;padding:8px 8px 8px 22px;border-radius:999px;background:rgba(13,18,25,.72);backdrop-filter:saturate(1.4) blur(14px);border:1px solid rgba(255,255,255,.12);color:#fff}
+    .marca{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:18px;font-variation-settings:var(--exp);letter-spacing:-.01em;white-space:nowrap}
+    .marca i{display:inline-block;width:22px;height:22px;border-radius:50%;border:3px solid #fff;position:relative}
     .marca i::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--senal)}
-    .top nav{display:flex;align-items:center;gap:26px}
-    .top nav a{text-decoration:none;font-weight:600;font-size:15px}
-    .top nav a:not(.btn):hover{color:var(--senal-osc)}
-    .top .btn{min-height:40px;padding:8px 16px;font-size:15px}
+    .top nav{display:flex;align-items:center;gap:6px}
+    .top nav a:not(.btn){text-decoration:none;font-weight:600;font-size:15px;padding:10px 14px;border-radius:999px}
+    .top nav a:not(.btn):hover{background:rgba(255,255,255,.1)}
+    .top .btn{min-height:44px;padding:8px 18px;font-size:15px}
 
-    /* Texturas */
-    .grano{position:relative;isolation:isolate}
-    .grano::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.32;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-    .grano>*{position:relative;z-index:1}
-    [data-cat=ciudad]{--c:#f6c445;--t:#18202b;--patron:radial-gradient(rgba(24,32,43,.16) 1.6px,transparent 1.8px) 0 0/16px 16px}
-    [data-cat=sedan]{--c:#2f6fde;--t:#fff;--patron:repeating-linear-gradient(135deg,rgba(255,255,255,.13) 0 2px,transparent 2px 13px)}
-    [data-cat=suv]{--c:#24956a;--t:#fff;--patron:repeating-radial-gradient(circle at 85% 15%,rgba(255,255,255,.14) 0 2px,transparent 2px 24px)}
-    [data-cat=hibrido]{--c:#12a3a6;--t:#fff;--patron:repeating-linear-gradient(0deg,rgba(255,255,255,.14) 0 2px,transparent 2px 11px)}
-    [data-cat=utilitarios]{--c:#f2541b;--t:#18202b;--patron:repeating-linear-gradient(45deg,rgba(24,32,43,.1) 0 2px,transparent 2px 14px),repeating-linear-gradient(-45deg,rgba(24,32,43,.1) 0 2px,transparent 2px 14px)}
-    [data-cat=pickups]{--c:#d7263d;--t:#fff;--patron:repeating-linear-gradient(115deg,rgba(255,255,255,.12) 0 16px,transparent 16px 40px)}
-
-    /* Portada */
-    .hero{padding:64px 0 72px;background:var(--hielo);overflow:hidden}
-    .hero .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
-    .hero h1{font-size:clamp(46px,7.4vw,104px);line-height:.96;font-weight:800;font-variation-settings:var(--cond);letter-spacing:-.01em}
-    .hero .bajada{margin-top:22px;font-size:clamp(20px,2.1vw,26px);font-variation-settings:var(--exp);font-weight:600;line-height:1.2}
-    .hero p.intro{margin-top:18px;max-width:46ch;color:var(--ruta)}
-    .hero .acciones{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px}
-    .quien{margin-top:34px;padding-top:18px;border-top:1px solid var(--linea);font-size:15px;color:var(--ruta);max-width:46ch}
-    .quien strong{color:var(--asfalto)}
-    .escenario{position:relative}
-    .escenario .foto-grande{border-radius:32px;aspect-ratio:5/4;display:grid;place-items:end center;overflow:hidden;background:
-      linear-gradient(180deg,rgba(255,255,255,0) 55%,rgba(24,32,43,.35)),
-      url("https://images.unsplash.com/photo-1615657071655-3748ccc3340c?auto=format&fit=crop&w=1400&q=70") center/cover no-repeat,
-      linear-gradient(170deg,#d7e8f0 0%,#a9cbda 50%,#6f8ea0 100%)}
-    .escenario .foto-grande img{width:96%;margin-bottom:23%;filter:drop-shadow(0 22px 18px rgba(10,20,30,.38))}
-    .escenario .sello{position:absolute;top:-22px;left:-22px;width:124px;height:124px;border-radius:50%;background:var(--senal);color:var(--asfalto);display:grid;place-content:center;text-align:center;font-weight:800;font-variation-settings:var(--cond);font-size:20px;line-height:1;transform:rotate(-10deg);box-shadow:0 0 0 6px var(--hielo)}
-    .escenario .sello b{font-size:40px;display:block}
-    .escenario .cuenta{margin:-150px 0 0 auto;width:min(100%,470px);box-shadow:0 30px 60px -30px rgba(24,32,43,.45)}
-    .franja{height:22px;background:repeating-linear-gradient(115deg,var(--senal) 0 22px,#f6c445 22px 44px,#2f6fde 44px 66px,#24956a 66px 88px,#d7263d 88px 110px,#12a3a6 110px 132px)}
+    /* Portada: showroom */
+    .hero{background:var(--noche);color:#fff;position:relative;overflow:hidden}
+    .escenario{position:relative;aspect-ratio:16/9;width:100%}
+    .fondo{position:absolute;inset:0;background:url("assets/showroom.jpg") 50% 50%/cover no-repeat,var(--noche)}
+    .fondo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,18,25,.92) 0%,rgba(13,18,25,.55) 38%,rgba(13,18,25,0) 62%),linear-gradient(0deg,var(--noche) 0%,rgba(13,18,25,0) 22%);pointer-events:none}
+    .auto-portada{position:absolute;z-index:1;left:42%;width:49%;bottom:35%;filter:drop-shadow(0 26px 22px rgba(0,0,0,.6))}
+    .auto-portada img{width:100%}
+    .precio-flotante{position:absolute;z-index:2;right:4%;top:20%;padding:14px 18px;border-radius:18px;background:rgba(13,18,25,.6);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(10px);font-size:14px;color:var(--niebla)}
+    .precio-flotante strong{display:block;color:#fff;font-size:15px}
+    .precio-flotante b{display:block;color:#fff;font-size:30px;font-weight:800;font-variation-settings:var(--cond);line-height:1.05;margin-top:2px}
+    .hero-texto{position:absolute;z-index:3;inset:0;display:flex;align-items:center}
+    .hero-texto .wrap>div{max-width:560px;padding-top:40px}
+    .hero h1{font-size:clamp(52px,7vw,108px);line-height:.92;font-weight:800;font-variation-settings:var(--cond);letter-spacing:-.01em}
+    .hero h1 .script{display:block;font-size:1.02em;line-height:.95;margin-top:.04em;transform:rotate(-3deg);transform-origin:left center}
+    .hero .bajada{margin-top:22px;font-size:clamp(19px,1.9vw,24px);font-variation-settings:var(--exp);font-weight:600;line-height:1.25}
+    .hero .intro{margin-top:12px;color:var(--niebla);max-width:44ch}
+    .hero .acciones{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px}
+    .garantias{list-style:none;display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:30px;font-size:14px;color:var(--niebla)}
+    .garantias li{display:flex;align-items:center;gap:10px}
+    .garantias svg{width:34px;height:34px;flex:none;padding:7px;border-radius:50%;border:1px solid rgba(242,84,27,.6);color:var(--senal)}
 
     /* La cuenta */
-    .cuenta{background:var(--papel);border-radius:28px;padding:26px 28px 22px;position:relative;overflow:hidden}
-    .cuenta::before{content:"";position:absolute;inset:0 0 auto 0;height:8px;background:repeating-linear-gradient(115deg,var(--senal) 0 18px,transparent 18px 36px)}
-    .cuenta header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:6px 0 18px}
-    .cuenta header h2{font-size:22px;font-variation-settings:var(--exp);font-weight:700}
-    .cuenta header span{font-size:14px;color:var(--ruta)}
-    .linea-cuenta{display:grid;grid-template-columns:34px 1fr auto;align-items:baseline;gap:6px 10px;padding:10px 0;border-bottom:1px dashed var(--linea)}
-    .linea-cuenta .op{font-size:30px;font-weight:800;color:var(--senal);line-height:1}
-    .linea-cuenta .que{font-size:15px;color:var(--ruta)}
-    .linea-cuenta .cuanto{font-size:clamp(24px,2.6vw,32px);font-weight:700;font-variation-settings:var(--cond);line-height:1}
-    .linea-cuenta.total{border-bottom:0;padding-top:16px}
-    .linea-cuenta.total .que{color:var(--asfalto);font-weight:700}
-    .linea-cuenta.total .cuanto{font-size:clamp(42px,4.8vw,64px);font-weight:800;color:var(--asfalto)}
-    .aparte{margin-top:10px;padding:14px 16px;background:var(--hielo);border-radius:14px;font-size:14px;color:var(--ruta);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
-    .aparte strong{color:var(--asfalto)}
-    @media (prefers-reduced-motion:no-preference){
-      .linea-cuenta{animation:entra .5s cubic-bezier(.2,.7,.2,1) both}
-      .linea-cuenta:nth-of-type(2){animation-delay:.12s}
-      .linea-cuenta:nth-of-type(3){animation-delay:.24s}
-      .linea-cuenta:nth-of-type(4){animation-delay:.42s}
-      @keyframes entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-    }
+    .cuenta-banda{background:var(--noche);color:#fff;padding:10px 0 70px}
+    .cuenta-banda .wrap{display:grid;grid-template-columns:.8fr 2fr;gap:40px;align-items:center}
+    .cuenta-banda h2{font-size:clamp(30px,3.4vw,44px);line-height:1;font-weight:800;font-variation-settings:var(--cond)}
+    .cuenta-banda h2+p{margin-top:12px;color:var(--niebla);font-size:15px}
+    .ecuacion{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1.25fr;align-items:center;gap:10px;padding:24px;border-radius:26px;background:linear-gradient(135deg,var(--grafito),#141b25);border:1px solid rgba(255,255,255,.1)}
+    .termino span{display:block;font-size:13px;color:var(--niebla)}
+    .termino b{display:block;font-size:clamp(22px,2.2vw,30px);font-weight:700;font-variation-settings:var(--cond);line-height:1.1}
+    .ecuacion .op{font-size:30px;font-weight:800;color:var(--senal)}
+    .termino.total{padding:12px 16px;border-radius:18px;background:var(--senal);color:var(--noche)}
+    .termino.total span{color:var(--noche);font-weight:600}
+    .termino.total b{font-size:clamp(28px,2.8vw,40px);font-weight:800}
+    .ecuacion .aparte{grid-column:1/-1;font-size:14px;color:var(--niebla);border-top:1px dashed rgba(255,255,255,.18);padding-top:12px}
+    .ecuacion .aparte strong{color:#fff}
 
-    /* Aviso de lista */
-    .lista-vigente{background:var(--asfalto);color:#dfe7ec}
-    .lista-vigente .wrap{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:center;padding:16px 0;font-size:15px}
-    .lista-vigente strong{color:#fff;font-weight:700}
-    .lista-vigente .marca-lista{display:inline-flex;align-items:center;gap:10px}
-    .lista-vigente .marca-lista::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--senal)}
+    /* Aviso */
+    .lista-vigente{background:var(--senal);color:var(--noche);font-size:15px}
+    .lista-vigente .wrap{display:flex;flex-wrap:wrap;gap:4px 24px;padding:12px 0}
+    .lista-vigente strong{font-weight:800}
+
+    /* Categorías */
+    [data-cat=ciudad]{--c:#f6c445;--c2:#b8860b}
+    [data-cat=sedan]{--c:#4f86f7;--c2:#1b3f9a}
+    [data-cat=suv]{--c:#3cc489;--c2:#13603f}
+    [data-cat=hibrido]{--c:#2fd0c8;--c2:#0b6a6c}
+    [data-cat=utilitarios]{--c:#ff7a45;--c2:#a6330a}
+    [data-cat=pickups]{--c:#f2445c;--c2:#86101f}
+    .seccion{padding:84px 0}
+    .titulo-seccion{display:flex;justify-content:space-between;align-items:end;gap:24px 40px;flex-wrap:wrap;margin-bottom:30px}
+    .titulo-seccion h2{font-size:clamp(38px,5vw,64px);line-height:.95;font-weight:800;font-variation-settings:var(--cond)}
+    .titulo-seccion h2 .script{font-size:1.05em}
+    .titulo-seccion p{max-width:44ch;color:var(--ruta)}
+    .tipos{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+    .tipo{position:relative;overflow:hidden;border:0;border-radius:24px;aspect-ratio:3/4;padding:18px;text-align:left;font:inherit;color:#fff;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(120% 70% at 50% 75%,var(--c) 0%,var(--c2) 55%,var(--noche) 100%);transition:transform .2s}
+    .tipo:hover{transform:translateY(-4px)}
+    .tipo[aria-pressed=true]{box-shadow:0 0 0 3px var(--hielo),0 0 0 6px var(--c)}
+    .tipo b{font-size:clamp(20px,1.8vw,26px);font-weight:800;font-variation-settings:var(--exp);line-height:1;position:relative;z-index:1}
+    .tipo small{display:block;font-size:14px;font-weight:600;opacity:.85;margin-top:6px;font-variation-settings:normal}
+    .tipo img{position:absolute;left:2%;width:96%;height:46%;object-fit:contain;object-position:50% 100%;bottom:20%;filter:drop-shadow(0 14px 12px rgba(0,0,0,.45))}
+    .tipo .flecha{position:relative;z-index:1;align-self:flex-end;width:38px;height:38px;border-radius:50%;background:#fff;color:var(--noche);display:grid;place-items:center}
+    .tipo .flecha svg{width:16px;height:16px}
 
     /* Catálogo */
-    .catalogo{padding:76px 0 40px}
-    .titulo-seccion{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:28px}
-    .titulo-seccion h2{font-size:clamp(38px,5vw,64px);line-height:.95;font-weight:800;font-variation-settings:var(--cond)}
-    .titulo-seccion p{max-width:44ch;color:var(--ruta)}
-    .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-    .chips button{font:inherit;font-size:15px;font-weight:700;min-height:42px;padding:8px 16px 8px 12px;border-radius:999px;border:2px solid var(--asfalto);background:var(--papel);color:var(--asfalto);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
-    .chips button::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--c,var(--asfalto))}
-    .chips button[aria-pressed=true]{background:var(--c,var(--asfalto));color:var(--t,#fff);border-color:var(--c,var(--asfalto))}
-    .chips button[aria-pressed=true]::before{background:currentColor}
-    .filtros{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin-bottom:6px}
-    .filtros label{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--ruta)}
-    .filtros input,.filtros select{font:inherit;font-size:16px;color:var(--asfalto);background:var(--papel);border:1px solid var(--linea);border-radius:12px;padding:12px 14px;min-height:48px}
-    #conteo{font-size:15px;color:var(--ruta);margin:14px 0 18px}
-    .modelos{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:26px}
-    .modelo{background:var(--papel);border-radius:30px;overflow:hidden;display:flex;flex-direction:column}
-    .escena{background:var(--patron),var(--c);color:var(--t);padding:24px 26px 0;min-height:340px;display:flex;flex-direction:column}
-    .escena-top{display:flex;justify-content:space-between;align-items:start;gap:12px}
-    .modelo h3{font-size:clamp(40px,4.6vw,64px);line-height:.9;font-weight:800;font-variation-settings:var(--exp);letter-spacing:-.03em}
-    .escena .tipo{font-size:15px;font-weight:600;margin-top:10px;opacity:.9}
-    .escena .cuantas{font-size:14px;font-weight:700;border:2px solid currentColor;border-radius:999px;padding:5px 12px;white-space:nowrap}
-    .escena .auto{margin-top:auto;position:relative;display:grid;place-items:end center;min-height:220px}
-    .escena .auto::before{content:"";position:absolute;left:-26px;right:-26px;bottom:0;height:34px;background:var(--asfalto);background-image:linear-gradient(90deg,#fff 0 40px,transparent 40px 80px);background-size:80px 4px;background-repeat:repeat-x;background-position:0 50%}
-    .escena .auto img{position:relative;width:92%;max-height:250px;object-fit:contain;margin-bottom:14px;filter:drop-shadow(0 16px 12px rgba(0,0,0,.35))}
-    .escena .sin-foto{position:relative;margin-bottom:60px;font-size:14px;font-weight:600;color:var(--asfalto);background:rgba(255,255,255,.85);padding:6px 12px;border-radius:999px}
-    .datos{padding:22px 26px 26px;display:grid;gap:16px}
+    .catalogo{background:var(--papel);border-radius:40px 40px 0 0}
+    .controles{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin:34px 0 8px}
+    .controles label{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--ruta)}
+    .controles input,.controles select{font:inherit;font-size:16px;color:var(--asfalto);background:var(--hielo);border:1px solid var(--linea);border-radius:14px;padding:12px 16px;min-height:50px}
+    .estado{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:10px 0 22px;font-size:15px;color:var(--ruta)}
+    .estado button{font:inherit;font-weight:700;background:none;border:0;color:#b83a0c;text-decoration:underline;cursor:pointer}
+    .modelos{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .modelo{border-radius:28px;overflow:hidden;background:var(--hielo);display:flex;flex-direction:column}
+    .vitrina{position:relative;aspect-ratio:4/3;padding:20px 22px;color:#fff;background:radial-gradient(90% 60% at 50% 78%,var(--c) 0%,var(--c2) 52%,var(--noche) 100%);display:flex;flex-direction:column}
+    .vitrina-top{display:flex;justify-content:space-between;gap:12px;align-items:start;position:relative;z-index:2}
+    .modelo h3{font-size:clamp(32px,2.8vw,42px);line-height:.92;font-weight:800;font-variation-settings:var(--exp);letter-spacing:-.03em}
+    .vitrina .tipo-txt{font-size:14px;font-weight:600;opacity:.85;margin-top:6px}
+    .vitrina .cuantas{font-size:13px;font-weight:700;border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:5px 11px;white-space:nowrap;background:rgba(13,18,25,.25)}
+    .pedestal{position:absolute;left:12%;right:12%;bottom:9%;height:16%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.22),rgba(13,18,25,.55));box-shadow:0 0 0 2px rgba(255,255,255,.35),0 0 26px 4px var(--c)}
+    .vitrina .auto{position:absolute;z-index:1;left:6%;right:6%;bottom:15%;top:34%}
+    .vitrina .auto img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 16px 12px rgba(0,0,0,.5))}
+    .vitrina .sin-foto{position:absolute;z-index:1;left:50%;bottom:30%;transform:translateX(-50%);font-size:14px;font-weight:600;color:var(--noche);background:rgba(255,255,255,.88);padding:6px 12px;border-radius:999px;white-space:nowrap}
+    .datos{padding:18px 22px 22px;display:grid;gap:14px;flex:1;align-content:start}
     .version-base{font-size:15px;color:var(--ruta)}
     .version-base b{color:var(--asfalto)}
-    .desglose{font-size:14px;color:var(--ruta);display:grid;gap:4px}
+    .desglose{font-size:14px;color:var(--ruta);display:grid;gap:3px}
     .desglose div{display:flex;justify-content:space-between;gap:14px}
     .desglose b{color:var(--asfalto);font-weight:600}
-    .desglose .sub{border-top:2px solid var(--asfalto);padding-top:8px;margin-top:4px;color:var(--asfalto);align-items:baseline}
+    .desglose .sub{border-top:2px solid var(--asfalto);padding-top:8px;margin-top:5px;color:var(--asfalto);align-items:baseline}
     .desglose .sub span{font-weight:700}
-    .desglose .sub b{font-size:clamp(30px,3vw,40px);font-weight:800;font-variation-settings:var(--cond);line-height:1}
-    .acciones-modelo{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-    .acciones-modelo .btn{min-height:46px;font-size:15px;padding:10px 14px}
-    .vacio{padding:30px 0;color:var(--ruta)}
-    .vacio button{font:inherit;font-weight:700;background:none;border:0;color:var(--senal-osc);text-decoration:underline;cursor:pointer}
+    .desglose .sub b{font-size:clamp(28px,2.4vw,34px);font-weight:800;font-variation-settings:var(--cond);line-height:1}
+    .acciones-modelo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}
+    .acciones-modelo .btn{min-height:46px;font-size:15px;padding:10px 12px;box-shadow:none}
+    .nota{font-size:14px;color:var(--ruta);margin-top:24px}
+
+    /* Destacado */
+    .destacado{background:var(--papel);padding:0 0 90px}
+    .destacado .panel{position:relative;overflow:hidden;border-radius:36px;color:#fff;background:radial-gradient(60% 90% at 72% 70%,rgba(242,84,27,.35) 0%,rgba(13,18,25,0) 60%),linear-gradient(120deg,#0d1219 0%,#1b2533 100%);display:grid;grid-template-columns:1fr 1.15fr;align-items:center;min-height:440px}
+    .destacado .panel::before{content:"";position:absolute;width:520px;height:520px;right:6%;top:50%;transform:translateY(-50%);border-radius:50%;border:2px solid rgba(242,84,27,.55);box-shadow:0 0 60px rgba(242,84,27,.25),inset 0 0 60px rgba(242,84,27,.15)}
+    .destacado .texto{position:relative;z-index:2;padding:50px 0 50px 54px}
+    .destacado .etiqueta{font-size:15px;font-weight:700;color:var(--senal)}
+    .destacado h2{margin-top:8px;font-size:clamp(40px,4.6vw,66px);line-height:.95;font-weight:800;font-variation-settings:var(--cond)}
+    .destacado h2 .script{display:block;font-size:1.05em;transform:rotate(-3deg);transform-origin:left}
+    .destacado p{margin-top:16px;color:var(--niebla);max-width:40ch}
+    .destacado .desde{margin-top:18px;font-size:15px;color:var(--niebla)}
+    .destacado .desde b{display:block;color:#fff;font-size:40px;font-weight:800;font-variation-settings:var(--cond);line-height:1.05}
+    .destacado .acciones{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+    .destacado .escena{position:relative;z-index:1;height:100%;min-height:380px}
+    .destacado .pedestal{left:10%;right:8%;bottom:14%;height:17%;background:radial-gradient(closest-side,#2b3644,#0d1219);box-shadow:0 0 0 2px rgba(242,84,27,.9),0 0 40px 6px rgba(242,84,27,.55)}
+    .destacado .auto{position:absolute;left:4%;right:2%;bottom:20%}
+    .destacado .auto img{width:100%;filter:drop-shadow(0 24px 18px rgba(0,0,0,.6))}
 
     /* Detalle */
-    dialog{border:0;border-radius:28px;padding:0;width:min(980px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:var(--papel);color:var(--asfalto);margin:auto}
-    dialog::backdrop{background:rgba(24,32,43,.62)}
+    dialog{border:0;border-radius:30px;padding:0;width:min(1000px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:var(--papel);color:var(--asfalto);margin:auto}
+    dialog::backdrop{background:rgba(13,18,25,.72);backdrop-filter:blur(4px)}
     @media (prefers-reduced-motion:no-preference){dialog[open]{animation:abre .22s ease-out}@keyframes abre{from{opacity:0;transform:translateY(14px)}}}
     .detalle{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
-    .detalle-izq{background:var(--patron),var(--c,var(--hielo));color:var(--t,var(--asfalto));padding:28px;display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:16px}
-    .detalle-izq .foto{overflow:hidden;background:rgba(255,255,255,.18);border-radius:22px;aspect-ratio:16/10;display:grid;place-items:center}
-    .detalle-izq .foto img{width:94%;height:auto;max-height:100%;object-fit:contain;filter:drop-shadow(0 14px 12px rgba(0,0,0,.35))}
-    .detalle-izq h2{font-size:clamp(34px,4vw,52px);line-height:.95;font-weight:800;font-variation-settings:var(--exp);letter-spacing:-.02em}
-    .detalle-izq p{font-size:15px;opacity:.9}
+    .detalle-izq{position:relative;color:#fff;padding:28px;display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:14px;background:radial-gradient(90% 55% at 50% 40%,var(--c,#334) 0%,var(--c2,#223) 55%,var(--noche) 100%)}
+    .detalle-izq .vista{position:relative;aspect-ratio:16/10}
+    .detalle-izq .vista .pedestal{bottom:6%}
+    .detalle-izq .vista img{position:absolute;left:4%;right:4%;bottom:12%;width:92%;filter:drop-shadow(0 16px 12px rgba(0,0,0,.5))}
+    .detalle-izq h2{font-size:clamp(36px,4vw,54px);line-height:.95;font-weight:800;font-variation-settings:var(--exp);letter-spacing:-.02em}
+    .detalle-izq p{font-size:15px;opacity:.85}
     .detalle-izq .links{display:grid;gap:6px;font-size:15px;font-weight:700}
     .detalle-der{padding:76px 30px 30px;display:grid;gap:18px;align-content:start}
-    .cerrar{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:var(--asfalto);color:#fff;font-size:24px;line-height:1;cursor:pointer;z-index:2}
+    .cerrar{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:var(--asfalto);color:#fff;font-size:24px;line-height:1;cursor:pointer;z-index:3}
     fieldset{border:0}
     legend{font-weight:700;margin-bottom:10px}
     .versiones{display:grid;gap:8px}
@@ -175,159 +190,213 @@
     .versiones input{accent-color:var(--senal);width:18px;height:18px;flex:none}
     .versiones .nom{flex:1}
     .versiones .pre{font-weight:700;white-space:nowrap}
-    .cuenta-detalle{border:1px solid var(--linea)}
-    .cuenta-detalle .linea-cuenta{animation:none}
-    .cuenta-detalle .linea-cuenta .cuanto{font-size:28px}
-    .cuenta-detalle .linea-cuenta.total .cuanto{font-size:clamp(40px,5vw,56px)}
-    .nota{font-size:14px;color:var(--ruta)}
+    .cuenta{border-radius:22px;padding:20px 22px;background:var(--hielo)}
+    .cuenta h3{font-size:20px;font-variation-settings:var(--exp);font-weight:700;margin-bottom:8px}
+    .linea-cuenta{display:grid;grid-template-columns:26px 1fr auto;align-items:baseline;gap:4px 10px;padding:9px 0;border-bottom:1px dashed var(--linea)}
+    .linea-cuenta .op{font-size:24px;font-weight:800;color:var(--senal);line-height:1}
+    .linea-cuenta .que{font-size:15px;color:var(--ruta)}
+    .linea-cuenta .cuanto{font-size:26px;font-weight:700;font-variation-settings:var(--cond);line-height:1}
+    .linea-cuenta.total{border-bottom:0;padding-top:14px}
+    .linea-cuenta.total .que{color:var(--asfalto);font-weight:700}
+    .linea-cuenta.total .cuanto{font-size:clamp(38px,4.4vw,52px);font-weight:800}
+    .cuenta .aparte{margin-top:8px;font-size:14px;color:var(--ruta)}
+    .cuenta .aparte strong{color:var(--asfalto)}
 
     /* Financiación */
-    .financiacion{padding:84px 0;background:radial-gradient(rgba(24,32,43,.13) 1.6px,transparent 1.8px) 0 0/16px 16px,#f6c445}
-    .financiacion .wrap{display:grid;grid-template-columns:1fr 1.3fr;gap:56px}
-    .financiacion h2,.contacto h2{font-size:clamp(38px,5vw,64px);line-height:.95;font-weight:800;font-variation-settings:var(--cond)}
+    .financiacion{background:linear-gradient(135deg,#f6c445 0%,#ff9a3c 100%);padding:84px 0;position:relative;overflow:hidden}
+    .financiacion::before{content:"";position:absolute;inset:0;background:radial-gradient(rgba(24,32,43,.12) 1.6px,transparent 1.8px) 0 0/16px 16px;pointer-events:none}
+    .financiacion .wrap{position:relative;display:grid;grid-template-columns:1fr 1.3fr;gap:56px}
+    .financiacion h2,.contacto h2{font-size:clamp(40px,5vw,66px);line-height:.95;font-weight:800;font-variation-settings:var(--cond)}
+    .financiacion h2 .script{color:var(--noche);display:block;transform:rotate(-3deg);transform-origin:left}
     .financiacion .wrap>div>p{margin-top:16px;max-width:42ch}
-    .formas{list-style:none;border-top:2px solid var(--asfalto)}
-    .formas li{display:grid;grid-template-columns:1fr 1.4fr;gap:24px;padding:22px 0;border-bottom:1px solid var(--linea)}
-    .formas h3{font-size:22px;font-variation-settings:var(--exp);font-weight:700;line-height:1.15}
-    .formas li{border-bottom-color:rgba(24,32,43,.3)}
-    .formas p{color:var(--asfalto)}
-    .formas h3{display:flex;gap:12px;align-items:center}
-    .formas h3::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;background:var(--asfalto);box-shadow:inset 0 0 0 5px #f6c445,0 0 0 2px var(--asfalto)}
+    .formas{list-style:none;display:grid;gap:12px}
+    .formas li{display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:start;padding:20px 22px;border-radius:22px;background:rgba(255,255,255,.55);backdrop-filter:blur(4px)}
+    .formas svg{width:52px;height:52px;padding:12px;border-radius:50%;background:var(--noche);color:#f6c445}
+    .formas h3{font-size:21px;font-variation-settings:var(--exp);font-weight:700;line-height:1.15}
+    .formas p{margin-top:4px}
 
     /* Contacto */
-    .contacto{background:var(--asfalto);color:#fff;padding:80px 0;position:relative;overflow:hidden}
-    .contacto::before{content:"";position:absolute;right:-200px;top:-210px;width:420px;height:420px;border-radius:50%;border:56px solid var(--senal);opacity:.95}
-    .contacto .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.3fr 1fr;gap:56px;align-items:end}
-    .contacto p{margin-top:18px;color:#c9d4db;max-width:52ch}
-    .contacto .lema{margin-top:22px;font-size:20px;font-weight:700;font-variation-settings:var(--exp);color:#fff}
-    .contacto .btn-senal{font-size:18px;min-height:58px;padding:14px 28px}
-    .contacto .dire{font-size:15px;color:#c9d4db;margin-top:14px}
-
-    footer{background:#0f151d;color:#aab6bf;font-size:14px}
+    .contacto{background:radial-gradient(70% 120% at 100% 0%,rgba(242,84,27,.35),rgba(13,18,25,0) 60%),var(--noche);color:#fff;padding:90px 0;position:relative;overflow:hidden}
+    .contacto .wrap{position:relative;display:grid;grid-template-columns:1.3fr 1fr;gap:56px;align-items:end}
+    .contacto h2 .script{display:block;transform:rotate(-3deg);transform-origin:left}
+    .contacto p{margin-top:18px;color:var(--niebla);max-width:52ch}
+    .contacto .lema{margin-top:22px;font-size:22px;font-weight:700;font-variation-settings:var(--exp);color:#fff}
+    .contacto .btn-senal{font-size:18px;min-height:60px;padding:14px 30px}
+    .contacto .dire{font-size:15px;color:var(--niebla);margin-top:16px}
+    footer{background:#080b10;color:#8f9ba6;font-size:14px}
     footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:24px 0}
     footer a{color:#fff}
 
-    @media (max-width:980px){
-      .modelos{grid-template-columns:1fr}
-      .hero .wrap,.financiacion .wrap,.contacto .wrap{grid-template-columns:1fr;gap:36px}
-      .escenario{max-width:620px}
-      .detalle{grid-template-columns:minmax(0,1fr)}
+    @media (prefers-reduced-motion:no-preference){
+      .auto-portada{animation:llega 1.1s cubic-bezier(.2,.7,.2,1) .15s both}
+      @keyframes llega{from{opacity:0;transform:translateX(8%)}to{opacity:1;transform:none}}
+    }
+    @media (max-width:1100px){
+      .escenario{aspect-ratio:auto;display:flex;flex-direction:column;padding-top:110px}
+      .hero-texto{position:relative;inset:auto}
+      .hero-texto .wrap>div{padding-top:0;max-width:640px}
+      .fondo{position:relative;inset:auto;aspect-ratio:4/3;max-height:80vh;background-size:auto 100%;background-position:100% 50%;margin-top:10px}
+      .fondo::after{background:linear-gradient(180deg,var(--noche) 0%,rgba(13,18,25,0) 30%,rgba(13,18,25,0) 75%,var(--noche) 100%)}
+      .auto-portada{left:23%;width:65%;bottom:35%}
+      .precio-flotante{right:auto;left:20px;top:8%;bottom:auto;padding:10px 14px}
+      .precio-flotante b{font-size:24px}
+      .tipos{grid-template-columns:repeat(3,1fr)}
+      .tipo{aspect-ratio:4/3}
+      .tipo img{width:70%;left:15%;height:50%;bottom:14%}
+      .modelos{grid-template-columns:repeat(2,1fr)}
+      .cuenta-banda .wrap{grid-template-columns:1fr}
+    }
+    @media (max-width:900px){
+      .top nav a:not(.btn){display:none}
+      .ecuacion{grid-template-columns:1fr auto 1fr;}
+      .ecuacion .op:nth-of-type(3){display:none}
+      .termino.total{grid-column:1/-1}
+      .destacado .panel,.financiacion .wrap,.contacto .wrap,.detalle{grid-template-columns:minmax(0,1fr)}
+      .destacado .texto{padding:40px 26px 0}
+      .destacado .escena{min-height:280px}
+      .destacado .panel::before{width:340px;height:340px;right:-40px;top:auto;bottom:-60px;transform:none}
     }
     @media (max-width:640px){
       body{font-size:16px}
-      .top nav a:not(.btn){display:none}
-      .marca{font-size:16px;white-space:nowrap}
-      .linea-cuenta.total .cuanto{font-size:38px}
-      .detalle-izq .foto{aspect-ratio:16/8}
-      .detalle-der{padding-top:22px}
-      .hero{padding:40px 0 44px}
-      .cuenta{padding:24px 18px 18px;border-radius:22px}
-      .linea-cuenta{grid-template-columns:24px 1fr auto}
-      .linea-cuenta .op{font-size:24px}
-      .modelos{grid-template-columns:1fr;gap:18px}
-      .escena{min-height:290px;padding:20px 20px 0}
-      .escena .auto::before{left:-20px;right:-20px}
-      .datos{padding:18px 20px 22px}
-      .filtros{grid-template-columns:1fr}
-      .escenario .sello{width:96px;height:96px;font-size:16px;top:-14px;left:-6px}
-      .escenario .sello b{font-size:30px}
-      .escenario .cuenta{margin-top:-40px;width:calc(100% - 16px)}
-      .escena .auto{min-height:170px}
-      .escenario .foto-grande img{margin-bottom:16%}
-      .formas li{grid-template-columns:1fr;gap:6px}
+      .marca{font-size:15px;gap:8px}
+      .marca i{width:18px;height:18px;border-width:2px}
+      .top .btn{padding:8px 14px;font-size:14px;min-height:40px}
+      .top{top:10px}
+      .top .barra{padding-left:16px}
+      .tipos{grid-template-columns:repeat(2,1fr);gap:10px}
+      .modelos{grid-template-columns:1fr}
+      .controles{grid-template-columns:1fr}
+      .seccion{padding:64px 0}
+      .catalogo{border-radius:28px 28px 0 0}
+      .ecuacion{grid-template-columns:1fr;gap:6px;padding:18px}
+      .ecuacion .op{display:none}
+      .termino{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
       .detalle-izq,.detalle-der{padding:22px 18px}
-      .contacto::before{width:260px;height:260px;border-width:36px;right:-110px;top:-110px}
+      .detalle-der{padding-top:22px}
+      .formas li{grid-template-columns:1fr}
     }
   </style>
 </head>
 <body>
   <header class="top">
-    <div class="wrap">
+    <div class="wrap barra">
       <a class="marca" href="#inicio"><i aria-hidden="true"></i>Autos Transparentes</a>
       <nav aria-label="Navegación principal">
         <a href="#vehiculos">Vehículos</a>
         <a href="#financiacion">Financiación</a>
         <a href="#contacto">Contacto</a>
-        <a class="btn btn-wa" href="https://wa.me/5491168347348?text=Hola%20Manuel%2C%20vi%20tu%20p%C3%A1gina%20y%20quiero%20consultar%20por%20un%20Fiat%200%20km." target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a class="btn btn-senal" href="https://wa.me/5491168347348?text=Hola%20Manuel%2C%20vi%20tu%20p%C3%A1gina%20y%20quiero%20consultar%20por%20un%20Fiat%200%20km." target="_blank" rel="noopener noreferrer">WhatsApp</a>
       </nav>
     </div>
   </header>
 
   <main>
-    <section class="hero grano" id="inicio">
-      <div class="wrap">
-        <div>
-          <h1>Los precios de verdad.</h1>
-          <p class="bajada">Tu próximo Fiat, sin vueltas.</p>
-          <p class="intro">Cada versión con su cuenta completa: el precio del vehículo, el flete y los formularios, el patentamiento y lo que se paga aparte al retirar.</p>
-          <div class="acciones">
-            <a class="btn btn-senal" href="#vehiculos">Ver los 10 modelos</a>
-            <a class="btn btn-borde" href="#contacto">Hablar con Manuel</a>
-          </div>
-          <p class="quien"><strong>Manuel Bossi</strong>, asesor de Fiat 0 km en AutoGenerali S.A. Venta convencional y atención personalizada.</p>
+    <section class="hero" id="inicio">
+      <div class="escenario">
+        <div class="hero-texto">
+          <div class="wrap"><div>
+            <h1>Los precios <span class="script">de verdad.</span></h1>
+            <p class="bajada">Tu próximo Fiat, sin vueltas.</p>
+            <p class="intro">Cada versión con su cuenta completa: vehículo, flete, formularios, patentamiento y lo que se paga aparte al retirar.</p>
+            <div class="acciones">
+              <a class="btn btn-senal" href="#vehiculos">Ver los modelos</a>
+              <a class="btn btn-vidrio" href="#contacto">Hablar con Manuel</a>
+            </div>
+            <ul class="garantias">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>Precio desglosado</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Atención personalizada</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l4 4L19 6"/></svg>Venta convencional</li>
+            </ul>
+          </div></div>
         </div>
-
-        <div class="escenario">
-          <div class="foto-grande"><img id="portada-img" alt="" width="640" height="400"></div>
-          <p class="sello" aria-hidden="true"><b>10</b>modelos Fiat</p>
-        <section class="cuenta" aria-labelledby="cuenta-titulo" id="cuenta-portada">
-          <header><h2 id="cuenta-titulo">Fiat Mobi Trekking 1.0</h2><span>Así se arma el precio</span></header>
-          <div class="linea-cuenta"><span class="op" aria-hidden="true"></span><span class="que">Precio del vehículo</span><span class="cuanto" data-c="price">$ 26.206.651</span></div>
-          <div class="linea-cuenta"><span class="op" aria-hidden="true">+</span><span class="que">Flete, formularios y alistamiento</span><span class="cuanto" data-c="freight">$ 1.886.374</span></div>
-          <div class="linea-cuenta"><span class="op" aria-hidden="true">+</span><span class="que">Patentamiento</span><span class="cuanto" data-c="registration">$ 315.400</span></div>
-          <div class="linea-cuenta total"><span class="op" aria-hidden="true">=</span><span class="que">Subtotal</span><span class="cuanto" data-c="subtotal">$ 28.408.425</span></div>
-          <p class="aparte"><span>Al retirar, aparte: <strong>sellado <span data-c="stamp">$ 946.200</span></strong> y primera patente.</span><span>Lista 56</span></p>
-        </section>
+        <div class="fondo">
+          <div class="auto-portada"><img id="portada-img" alt="" width="640" height="400" fetchpriority="high"></div>
+          <p class="precio-flotante" id="portada-precio"></p>
         </div>
       </div>
     </section>
-    <div class="franja" aria-hidden="true"></div>
+
+    <section class="cuenta-banda" aria-labelledby="cuenta-titulo">
+      <div class="wrap">
+        <div>
+          <h2 id="cuenta-titulo">Así se arma el precio</h2>
+          <p id="cuenta-modelo"></p>
+        </div>
+        <div class="ecuacion" id="ecuacion"></div>
+      </div>
+    </section>
 
     <div class="lista-vigente">
       <div class="wrap">
-        <span class="marca-lista"><strong>Precios de referencia al 14/12/2026, Lista 56.</strong></span>
+        <strong>Precios de referencia al 14/12/2026, Lista 56.</strong>
         <span>Disponibilidad, color y condiciones se confirman antes de reservar.</span>
       </div>
     </div>
 
-    <section class="catalogo" id="vehiculos">
+    <section class="seccion" aria-labelledby="tipos-titulo">
       <div class="wrap">
         <div class="titulo-seccion">
-          <h2>Todos los modelos</h2>
-          <p>Cada modelo muestra su versión más económica. Abrí el detalle para comparar versiones y ver la cuenta completa.</p>
+          <h2 id="tipos-titulo">Elegí por <span class="script">tipo</span></h2>
+          <p>Tocá un tipo para ver solo esos modelos.</p>
         </div>
-
-        <div class="chips" role="group" aria-label="Filtrar por tipo" id="chips"></div>
-        <div class="filtros">
-          <label>Buscar modelo o versión<input id="buscar" type="search" placeholder="Cronos, CVT, 4x4…" autocomplete="off"></label>
-          <label>Ordenar<select id="orden"><option value="default">Por modelo</option><option value="low">Menor precio</option><option value="high">Mayor precio</option></select></label>
-        </div>
-        <p id="conteo" role="status"></p>
-        <ul class="modelos" id="modelos"></ul>
-        <p class="vacio" id="vacio" hidden>Ningún modelo coincide con la búsqueda. <button type="button" id="limpiar">Ver todos</button></p>
-        <noscript><p class="vacio">Para ver los precios activá JavaScript, o escribime por WhatsApp al +54 9 11 6834-7348.</p></noscript>
-        <p class="nota" style="margin-top:18px">El subtotal incluye vehículo, flete, formularios, alistamiento y patentamiento. El sellado (3%) y la primera patente se abonan al retirar; la patente se confirma según la radicación. Imágenes ilustrativas: pueden corresponder a otra versión.</p>
+        <div class="tipos" id="tipos" role="group" aria-label="Filtrar por tipo"></div>
       </div>
     </section>
 
-    <section class="financiacion grano" id="financiacion">
+    <section class="seccion catalogo" id="vehiculos">
+      <div class="wrap">
+        <div class="titulo-seccion">
+          <h2>Todos los <span class="script">modelos</span></h2>
+          <p>Cada modelo muestra su versión más económica. Abrí el detalle para comparar versiones y ver la cuenta completa.</p>
+        </div>
+        <div class="controles">
+          <label>Buscar modelo o versión<input id="buscar" type="search" placeholder="Cronos, CVT, 4x4…" autocomplete="off"></label>
+          <label>Ordenar<select id="orden"><option value="default">Por modelo</option><option value="low">Menor precio</option><option value="high">Mayor precio</option></select></label>
+        </div>
+        <div class="estado"><p id="conteo" role="status"></p><button type="button" id="limpiar" hidden>Ver todos los modelos</button></div>
+        <ul class="modelos" id="modelos"></ul>
+        <p class="estado" id="vacio" hidden>Ningún modelo coincide con la búsqueda.</p>
+        <noscript><p class="nota">Para ver los precios activá JavaScript, o escribime por WhatsApp al +54 9 11 6834-7348.</p></noscript>
+        <p class="nota">El subtotal incluye vehículo, flete, formularios, alistamiento y patentamiento. El sellado (3%) y la primera patente se abonan al retirar; la patente se confirma según la radicación. Imágenes ilustrativas: pueden corresponder a otra versión.</p>
+      </div>
+    </section>
+
+    <section class="destacado" aria-labelledby="dest-titulo">
+      <div class="wrap">
+        <div class="panel">
+          <div class="texto">
+            <p class="etiqueta">Modelo destacado</p>
+            <h2 id="dest-titulo">Fiat Toro, <span class="script">para todo.</span></h2>
+            <p>La pick-up para el trabajo y la familia, en tres versiones. Te paso la cuenta completa de la que elijas.</p>
+            <p class="desde">Desde <b id="dest-precio"></b></p>
+            <div class="acciones">
+              <button type="button" class="btn btn-senal" id="dest-abrir">Comparar versiones</button>
+              <a class="btn btn-vidrio" id="dest-wa" target="_blank" rel="noopener noreferrer">Consultar</a>
+            </div>
+          </div>
+          <div class="escena"><div class="pedestal"></div><div class="auto"><img id="dest-img" alt="Fiat Toro" loading="lazy" width="640" height="400"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="financiacion" id="financiacion">
       <div class="wrap">
         <div>
-          <h2>Tu operación, a tu manera.</h2>
+          <h2>Tu operación, <span class="script">a tu manera.</span></h2>
           <p>Cada operación se evalúa según el vehículo y las condiciones vigentes. Si financiás, los gastos del crédito se cotizan por separado.</p>
         </div>
         <ul class="formas">
-          <li><h3>Financiación</h3><p>Te paso las opciones disponibles para tu versión y armamos la que mejor se adapte a tu operación.</p></li>
-          <li><h3>Venta convencional</h3><p>Comprás tu 0 km directo, sin plan de ahorro, con asesoramiento en cada paso.</p></li>
-          <li><h3>Negociación personalizada</h3><p>Escribime con tu propuesta y conversamos el precio.</p></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg><div><h3>Financiación</h3><p>Te paso las opciones disponibles para tu versión y armamos la que mejor se adapte a tu operación.</p></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 13l1.5-5A2 2 0 0 1 8.4 6.5h7.2a2 2 0 0 1 1.9 1.5L19 13M4 13h16v4H4zM7 17v2M17 17v2"/></svg><div><h3>Venta convencional</h3><p>Comprás tu 0 km directo, sin plan de ahorro, con asesoramiento en cada paso.</p></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg><div><h3>Negociación personalizada</h3><p>Escribime con tu propuesta y conversamos el precio.</p></div></li>
         </ul>
       </div>
     </section>
 
-    <section class="contacto grano" id="contacto">
+    <section class="contacto" id="contacto">
       <div class="wrap">
         <div>
-          <h2>El próximo paso lo damos juntos.</h2>
+          <h2>El próximo paso <span class="script">lo damos juntos.</span></h2>
           <p>Soy Manuel Bossi. Te asesoro en la compra de tu Fiat 0 km a través de AutoGenerali S.A. Autos Transparentes es mi marca personal de contenido y asesoramiento.</p>
           <p class="lema">Vendemos autos, no problemas.</p>
         </div>
@@ -349,12 +418,9 @@
   <dialog id="detalle" aria-labelledby="det-titulo">
     <button class="cerrar" type="button" aria-label="Cerrar">×</button>
     <div class="detalle">
-      <div class="detalle-izq grano" id="det-izq">
-        <div class="foto"><img id="det-img" alt="" width="640" height="400"></div>
-        <div>
-          <p id="det-tipo"></p>
-          <h2 id="det-titulo"></h2>
-        </div>
+      <div class="detalle-izq" id="det-izq">
+        <div class="vista"><div class="pedestal"></div><img id="det-img" alt="" width="640" height="400"></div>
+        <div><p id="det-tipo"></p><h2 id="det-titulo"></h2></div>
         <div class="links">
           <a id="det-oficial" target="_blank" rel="noopener noreferrer">Información oficial del modelo</a>
           <a id="det-ficha" target="_blank" rel="noopener noreferrer" hidden>Ficha técnica oficial (PDF)</a>
@@ -366,9 +432,9 @@
           <legend id="det-leyenda">Elegí la versión</legend>
           <div class="versiones" id="det-versiones"></div>
         </fieldset>
-        <section class="cuenta cuenta-detalle" aria-label="Cuenta de la versión elegida" id="det-cuenta"></section>
-        <a id="det-wa" class="btn btn-wa" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>Consultar esta versión</a>
-        <p class="nota">Precios de referencia al 14/12/2026. Disponibilidad y condiciones sujetas a confirmación.</p>
+        <div class="cuenta" id="det-cuenta"></div>
+        <a id="det-wa" class="btn btn-oscuro" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>Consultar esta versión</a>
+        <p class="nota" style="margin-top:0">Precios de referencia al 14/12/2026. Disponibilidad y condiciones sujetas a confirmación.</p>
       </div>
     </div>
   </dialog>
@@ -376,58 +442,76 @@
 <script>
 const MODELS=[{"name":"Mobi","image":"https://www.fiat.com.ar/content/dam/fiat/nova-home/carrossel/Jelly-mobi-2026.png","url":"https://mobi.fiat.com.ar/","category":"Ciudad","variants":[{"model":"Mobi","version":"Trekking 1.0","code":"341AB10","listPrice":31540000,"price":26206651,"registration":315400,"freight":1886374}]},{"name":"Argo","image":"https://www.fiat.com.ar/content/dam/fiat/nova-home/carrossel/Argo-carrusel.png","url":"https://argo.fiat.com.ar/","category":"Ciudad","variants":[{"model":"Argo","version":"Drive 1.3 MT","code":"358AF21","listPrice":38570000,"price":27304921,"registration":385700,"freight":2249122},{"model":"Argo","version":"Drive 1.3 CVT","code":"358AFK1","listPrice":40220000,"price":30308638,"registration":402200,"freight":2334262}]},{"name":"Cronos","image":"https://www.fiat.com.ar/content/dam/fiat/nova-home/carrossel/Cronos-carrusel.png","url":"https://cronos.fiat.com.ar/","category":"Sedán","variants":[{"model":"Cronos","version":"Drive 1.3 MT · MY26","code":"359AF21","listPrice":43117200,"price":29515879,"registration":431172,"freight":2483758},{"model":"Cronos","version":"Drive 1.3 Plus MT · MY27","code":"359AK21","listPrice":43220000,"price":30879147,"registration":432200,"freight":2489062},{"model":"Cronos","version":"Like 1.3 MT · MY27","code":"359AL21","listPrice":39680000,"price":31129653,"registration":396800,"freight":2306398},{"model":"Cronos","version":"Drive 1.3 CVT · MY27","code":"359AFK1","listPrice":48460000,"price":32948273,"registration":484600,"freight":2759446},{"model":"Cronos","version":"Precision 1.3 CVT · MY27","code":"359AHK1","listPrice":49020000,"price":33531428,"registration":490200,"freight":2788342}]},{"name":"Pulse","image":"https://www.fiat.com.ar/content/dam/fiat/nova-home/carrossel/Pulse-2025.png","url":"https://pulse.fiat.com.ar/","category":"SUV","variants":[{"model":"Pulse","version":"Drive 1.3 MT","code":"363BM41","listPrice":48460000,"price":32027207,"registration":484600,"freight":2759446},{"model":"Pulse","version":"Drive 1.3 CVT","code":"363BN61","listPrice":49150000,"price":33588744,"registration":491500,"freight":2795050},{"model":"Pulse","version":"Impetus 1.0 Turbo CVT","code":"363BR21","listPrice":53320000,"price":38881660,"registration":533200,"freight":3010222},{"model":"Pulse","version":"Audace 1.0 Turbo CVT","code":"363BP21","listPrice":51550000,"price":40794174,"registration":515500,"freight":2918890},{"model":"Pulse","version":"Abarth Turbo 270 AT6","code":"363BSY1","listPrice":54310000,"price":41460918,"registration":543100,"freight":3061306}]},{"name":"Fastback","image":"https://www.fiat.com.ar/content/dam/fiat/nova-home/carrossel/Fatsback-2025.png","url":"https://fastback.fiat.com.ar/","category":"SUV","variants":[{"model":"Fastback","version":"1.3 Turbo","code":"376BM81","listPrice":59850000,"price":40004736,"registration":598500,"freight":3347170},{"model":"Fastback","version":"Abarth 1.3 Turbo","code":"376BN81","listPrice":60310000,"price":42329436,"registration":603100,"freight":3370906}]},{"name":"600 Hybrid","image":"https://www.fiat.com.ar/content/dam/fiat/nova-home/carrossel/600-Jellie-Fiat.png","url":"https://600.fiat.com.ar/","category":"Híbrido","variants":[{"model":"600 Hybrid","version":"1.2 Naranja · venta directa","code":"364B242","listPrice":49340000,"price":35314551,"registration":493400,"freight":0},{"model":"600 Hybrid","version":"1.2 · precio con financiación","code":"364B242","listPrice":49340000,"price":39261751,"registration":493400,"freight":0}]},{"name":"Fiorino","image":"https://www.fiat.com.ar/content/dam/fiat/nova-home/carrossel/Friorino-carrusel.png","url":"https://fiorino.fiat.com.ar/","category":"Utilitarios","variants":[{"model":"Fiorino","version":"Endurance 1.3 Firefly","code":"2654PN1","listPrice":38040000,"price":27594900,"registration":380400,"freight":2203819}],"sheet":"https://fiorino.fiat.com.ar/content/dam/fiat/argentina/ficha-tecnica/FT_Fiorino_MY27.pdf"},{"name":"Strada","image":"https://www.fiat.com.ar/content/dam/fiat/nova-home/carrossel/Strada-carrusel.png","url":"https://nuevastrada.fiat.com.ar/","category":"Pick-ups","variants":[{"model":"Strada","version":"Freedom 1.3 CS","code":"281CKV1","listPrice":41300000,"price":31363548,"registration":413000,"freight":2372035},{"model":"Strada","version":"Freedom 1.3 CD","code":"281DKV1","listPrice":48820000,"price":32681108,"registration":488200,"freight":2760067},{"model":"Strada","version":"Volcano 1.3 CD CVT","code":"281DLW1","listPrice":51100000,"price":34880914,"registration":511000,"freight":2877715},{"model":"Strada","version":"Ultra 1.0 CD CVT","code":"281DMX1","listPrice":57060000,"price":36511481,"registration":570600,"freight":3185251}]},{"name":"Toro","image":"https://www.fiat.com.ar/content/dam/fiat/nova-home/carrossel/fiat-toro-volcano-carrusel.png","url":"https://toro.fiat.com.ar/","category":"Pick-ups","variants":[{"model":"Toro","version":"Freedom 1.3 Nafta 4x2 AT6","code":"2265R92","listPrice":61430000,"price":41385654,"registration":614300,"freight":3410743},{"model":"Toro","version":"Volcano 1.3 Nafta 4x2 AT6","code":"2265S92","listPrice":66300000,"price":45626000,"registration":663000,"freight":3662035},{"model":"Toro","version":"Volcano 2.2 Multijet 4x4 AT9","code":"2265ST2","listPrice":69390000,"price":54069267,"registration":693900,"freight":3821479}]},{"name":"Titano","image":"https://www.fiat.com.ar/content/dam/fiat/nova-home/carrossel/fiat_carrusel_titano.png","url":"https://titano.fiat.com.ar/","category":"Pick-ups","variants":[{"model":"Titano","version":"Endurance MT 4x2","code":"5791C43","listPrice":55000000,"price":42029186,"registration":550000,"freight":3073225},{"model":"Titano","version":"Freedom 4WD MT","code":"5791H53","listPrice":72080000,"price":48694892,"registration":720800,"freight":3954553},{"model":"Titano","version":"Freedom Plus 4WD AT8","code":"5791H63","listPrice":72510000,"price":54438535,"registration":725100,"freight":3976741},{"model":"Titano","version":"Endurance 4WD MT","code":"5791C53","listPrice":65470000,"price":55187529,"registration":654700,"freight":3613477},{"model":"Titano","version":"Ranch 4WD AT8","code":"5791N63","listPrice":75990000,"price":56715938,"registration":759900,"freight":4156309}]}];
 const WA='https://wa.me/5491168347348?text=';
+const PORTADA='Fastback',DESTACADO='Toro';
 const money=n=>new Intl.NumberFormat('es-AR',{style:'currency',currency:'ARS',maximumFractionDigits:0}).format(n);
 const subtotal=v=>v.price+v.freight+v.registration;
 const stamp=v=>Math.round(v.listPrice*0.03);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const CAT={'Ciudad':'ciudad','Sedán':'sedan','SUV':'suv','Híbrido':'hibrido','Utilitarios':'utilitarios','Pick-ups':'pickups'};
 const waText=(m,v)=>WA+encodeURIComponent(`Hola Manuel, me interesa el Fiat ${m.name} ${v.version}. Vi el vehículo a ${money(v.price)} y el subtotal con ${v.freight?'flete/formularios/alistamiento y patentamiento':'patentamiento'} a ${money(subtotal(v))}, sin sellado ni primera patente. ¿Me confirmás disponibilidad y condiciones?`);
 const waIcon=document.querySelector('#det-wa svg').outerHTML;
+const flecha='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>';
+const idx=name=>Math.max(0,MODELS.findIndex(m=>m.name===name));
+const sinFoto=img=>img.addEventListener('error',()=>{img.hidden=true;},{once:true});
 
-/* Portada: la cuenta del modelo más económico */
-(()=>{const m=MODELS[0],v=m.variants[0],box=document.getElementById('cuenta-portada');
-  box.querySelector('h2').textContent=`Fiat ${m.name} ${v.version}`;
-  const vals={price:v.price,freight:v.freight,registration:v.registration,subtotal:subtotal(v),stamp:stamp(v)};
-  box.querySelectorAll('[data-c]').forEach(el=>el.textContent=money(vals[el.dataset.c]));
-  const img=document.getElementById('portada-img');img.src=m.image;img.alt='Fiat '+m.name;img.addEventListener('error',()=>img.hidden=true,{once:true});
-  document.querySelector('.sello b').textContent=MODELS.length;})();
-const CAT={'Ciudad':'ciudad','Sedán':'sedan','SUV':'suv','Híbrido':'hibrido','Utilitarios':'utilitarios','Pick-ups':'pickups'};
+/* Portada */
+(()=>{const i=idx(PORTADA),m=MODELS[i],v=m.variants[0],img=document.getElementById('portada-img');
+  img.src=m.image;img.alt='Fiat '+m.name;sinFoto(img);
+  document.getElementById('portada-precio').innerHTML=`<strong>Fiat ${esc(m.name)} ${esc(v.version)}</strong>desde<b>${money(subtotal(v))}</b>`;
+  const b=MODELS[0],bv=b.variants[0];
+  document.getElementById('cuenta-modelo').textContent=`Ejemplo real: Fiat ${b.name} ${bv.version}, el 0 km más accesible de la lista.`;
+  const t=(q,val,cls='')=>`<div class="termino ${cls}"><span>${q}</span><b>${money(val)}</b></div>`;
+  document.getElementById('ecuacion').innerHTML=t('Vehículo',bv.price)+'<span class="op" aria-hidden="true">+</span>'+t('Flete y formularios',bv.freight)+'<span class="op" aria-hidden="true">+</span>'+t('Patentamiento',bv.registration)+'<span class="op" aria-hidden="true">=</span>'+t('Subtotal',subtotal(bv),'total')+`<p class="aparte">Al retirar se abona aparte el <strong>sellado (${money(stamp(bv))})</strong> y la primera patente.</p>`;})();
+
+/* Tipos */
 let tipo='';
-const chips=document.getElementById('chips');
-chips.innerHTML=['',...new Set(MODELS.map(m=>m.category))].map(c=>`<button type="button" aria-pressed="${c?'false':'true'}" data-tipo="${esc(c)}" ${c?`data-cat="${CAT[c]}"`:''}>${c?esc(c):'Todos'}</button>`).join('');
-chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tipo=b.dataset.tipo;chips.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));filtrar();});
+const tipos=document.getElementById('tipos');
+const cats=[...new Set(MODELS.map(m=>m.category))];
+tipos.innerHTML=cats.map(c=>{const ms=MODELS.filter(m=>m.category===c),rep=ms[0];return `<button type="button" class="tipo" data-cat="${CAT[c]}" data-tipo="${esc(c)}" aria-pressed="false"><b>${esc(c)}<small>${ms.length} ${ms.length===1?'modelo':'modelos'}</small></b><img src="${esc(rep.image)}" alt="" loading="lazy" width="640" height="400"><span class="flecha">${flecha}</span></button>`}).join('');
+tipos.querySelectorAll('img').forEach(sinFoto);
+tipos.addEventListener('click',e=>{const b=e.target.closest('.tipo');if(!b)return;tipo=b.getAttribute('aria-pressed')==='true'?'':b.dataset.tipo;tipos.querySelectorAll('.tipo').forEach(x=>x.setAttribute('aria-pressed',x.dataset.tipo===tipo));filtrar();if(tipo)document.getElementById('vehiculos').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});
 
 /* Catálogo */
 const lista=document.getElementById('modelos');
-lista.innerHTML=MODELS.map((m,i)=>{const v=m.variants[0],n=m.variants.length;return `<li class="modelo" data-i="${i}">
-  <div class="escena grano" data-cat="${CAT[m.category]}"><div class="escena-top"><div><h3>${esc(m.name)}</h3><p class="tipo">${esc(m.category)}</p></div><span class="cuantas">${n} ${n===1?'versión':'versiones'}</span></div>
-  <div class="auto"><img src="${esc(m.image)}" alt="Fiat ${esc(m.name)}" loading="lazy" width="640" height="400"></div></div>
+lista.innerHTML=MODELS.map((m,i)=>{const v=m.variants[0],n=m.variants.length;return `<li class="modelo" data-i="${i}" data-cat="${CAT[m.category]}">
+  <div class="vitrina"><div class="vitrina-top"><div><h3>${esc(m.name)}</h3><p class="tipo-txt">${esc(m.category)}</p></div><span class="cuantas">${n} ${n===1?'versión':'versiones'}</span></div>
+  <div class="pedestal"></div><div class="auto"><img src="${esc(m.image)}" alt="Fiat ${esc(m.name)}" loading="lazy" width="640" height="400"></div></div>
   <div class="datos"><p class="version-base">Desde <b>${esc(v.version)}</b></p>
   <div class="desglose"><div><span>Vehículo</span><b>${money(v.price)}</b></div>${v.freight?`<div><span>Flete y formularios</span><b>${money(v.freight)}</b></div>`:''}<div><span>Patentamiento</span><b>${money(v.registration)}</b></div><div class="sub"><span>Subtotal</span><b>${money(subtotal(v))}</b></div></div>
-  <div class="acciones-modelo"><button type="button" class="btn btn-senal" data-abrir="${i}">${n===1?'Ver la cuenta':'Comparar versiones'}</button><a class="btn btn-wa" href="${waText(m,v)}" target="_blank" rel="noopener noreferrer">${waIcon}Consultar</a></div></div>
+  <div class="acciones-modelo"><button type="button" class="btn btn-senal" data-abrir="${i}">${n===1?'Ver la cuenta':'Ver versiones'}</button><a class="btn btn-oscuro" href="${waText(m,v)}" target="_blank" rel="noopener noreferrer">${waIcon}Consultar</a></div></div>
 </li>`}).join('');
-lista.querySelectorAll('img').forEach(img=>img.addEventListener('error',()=>{const s=document.createElement('span');s.className='sin-foto';s.textContent=img.alt;img.replaceWith(s);},{once:true}));
+lista.querySelectorAll('img').forEach(img=>img.addEventListener('error',()=>{const s=document.createElement('span');s.className='sin-foto';s.textContent=img.alt;img.parentElement.replaceWith(s);},{once:true}));
 
 function filtrar(){const t=norm(document.getElementById('buscar').value.trim()),orden=document.getElementById('orden').value;let mods=0,vers=0;
   const items=[...lista.children];
   items.forEach(li=>{const m=MODELS[+li.dataset.i];li.hidden=!(norm(m.name+' '+m.variants.map(v=>v.version).join(' ')).includes(t)&&(!tipo||m.category===tipo));if(!li.hidden){mods++;vers+=m.variants.length;}});
   items.sort((a,b)=>{const ia=+a.dataset.i,ib=+b.dataset.i;return orden==='default'?ia-ib:(subtotal(MODELS[ia].variants[0])-subtotal(MODELS[ib].variants[0]))*(orden==='high'?-1:1);}).forEach(li=>lista.append(li));
-  document.getElementById('conteo').textContent=`${mods} ${mods===1?'modelo':'modelos'}, ${vers} ${vers===1?'versión':'versiones'}`;
+  document.getElementById('conteo').textContent=`${tipo?tipo+': ':''}${mods} ${mods===1?'modelo':'modelos'}, ${vers} ${vers===1?'versión':'versiones'}`;
+  document.getElementById('limpiar').hidden=!(tipo||t);
   document.getElementById('vacio').hidden=mods>0;}
-['buscar','orden'].forEach(id=>document.getElementById(id).addEventListener(id==='buscar'?'input':'change',filtrar));
-document.getElementById('limpiar').addEventListener('click',()=>{document.getElementById('buscar').value='';tipo='';chips.querySelectorAll('button').forEach((x,k)=>x.setAttribute('aria-pressed',k===0));filtrar();document.getElementById('buscar').focus();});
+document.getElementById('buscar').addEventListener('input',filtrar);
+document.getElementById('orden').addEventListener('change',filtrar);
+document.getElementById('limpiar').addEventListener('click',()=>{document.getElementById('buscar').value='';tipo='';tipos.querySelectorAll('.tipo').forEach(x=>x.setAttribute('aria-pressed','false'));filtrar();});
 filtrar();
+
+/* Destacado */
+(()=>{const i=idx(DESTACADO),m=MODELS[i],v=m.variants[0],img=document.getElementById('dest-img');
+  img.src=m.image;img.alt='Fiat '+m.name;sinFoto(img);
+  document.getElementById('dest-precio').textContent=money(subtotal(v));
+  document.getElementById('dest-wa').href=waText(m,v);
+  document.getElementById('dest-abrir').addEventListener('click',e=>abrir(i,e.currentTarget));})();
 
 /* Detalle */
 const dlg=document.getElementById('detalle');let actual=0,origen=null;
 const fila=(op,que,val,cls='')=>`<div class="linea-cuenta ${cls}"><span class="op" aria-hidden="true">${op}</span><span class="que">${que}</span><span class="cuanto">${money(val)}</span></div>`;
 function pintar(){const m=MODELS[actual],v=m.variants[+document.querySelector('input[name=ver]:checked').value];
-  document.getElementById('det-cuenta').innerHTML=`<header><h2>${esc(v.version)}</h2><span>Lista 56</span></header>`+fila('','Precio del vehículo',v.price)+(v.freight?fila('+','Flete, formularios y alistamiento',v.freight):'')+fila('+','Patentamiento',v.registration)+fila('=','Subtotal',subtotal(v),'total')+`<p class="aparte"><span>Al retirar, aparte: <strong>sellado ${money(stamp(v))}</strong> y primera patente (según radicación).</span></p>`;
+  document.getElementById('det-cuenta').innerHTML=`<h3>${esc(v.version)}</h3>`+fila('','Precio del vehículo',v.price)+(v.freight?fila('+','Flete, formularios y alistamiento',v.freight):'')+fila('+','Patentamiento',v.registration)+fila('=','Subtotal',subtotal(v),'total')+`<p class="aparte">Al retirar, aparte: <strong>sellado ${money(stamp(v))}</strong> y primera patente (según radicación).</p>`;
   document.getElementById('det-wa').href=waText(m,v);}
 function abrir(i,btn){actual=i;origen=btn;const m=MODELS[i];
+  document.getElementById('det-izq').dataset.cat=CAT[m.category];
   document.getElementById('det-titulo').textContent='Fiat '+m.name;
   document.getElementById('det-tipo').textContent=m.category+', 0 km';
-  document.getElementById('det-izq').dataset.cat=CAT[m.category];
   const img=document.getElementById('det-img');img.hidden=false;img.src=m.image;img.alt='Fiat '+m.name;
   document.getElementById('det-oficial').href=m.url;
   const f=document.getElementById('det-ficha');f.hidden=!m.sheet;if(m.sheet)f.href=m.sheet;
