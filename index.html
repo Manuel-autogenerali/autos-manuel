@@ -1,789 +1,393 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#292c21">
-  <meta name="description" content="Autos Transparentes, de Manuel Bossi. Catálogo Fiat 0 km con 10 modelos, 30 versiones y gastos desglosados.">
-  <title>Autos Transparentes | Catálogo Fiat 0 km · Manuel Bossi</title>
-
+  <meta name="theme-color" content="#18202b">
+  <meta name="description" content="Autos Transparentes, de Manuel Bossi. Fiat 0 km con el precio desglosado: vehículo, flete, formularios y patentamiento, versión por versión.">
+  <title>Autos Transparentes | Fiat 0 km con precios desglosados · Manuel Bossi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --forest: #292c21;
-      --forest-light: #3b4030;
-      --cream: #f4eddf;
-      --paper: #e9dfcb;
-      --bronze: #b38a52;
-      --olive: #777b56;
-      --text: #29281f;
-      --muted: #777467;
-      --white: #fffaf1;
-      --line: #d7cbb5;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: Arial, Helvetica, sans-serif;
-      background: var(--cream);
-      color: var(--text);
-      line-height: 1.5;
-    }
-
-    a { text-decoration: none; }
-
-    .container {
-      width: min(1160px, 92%);
-      margin: 0 auto;
-    }
-
-    /* NAVEGACIÓN */
-
-    header {
-      background: var(--forest);
-      color: var(--cream);
-      border-bottom: 3px solid var(--bronze);
-      position: relative;
-      z-index: 5;
-    }
-
-    .nav {
-      min-height: 76px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-    }
-
-    .brand {
-      color: var(--white);
-      font-size: 18px;
-      font-weight: 800;
-      letter-spacing: 1.5px;
-      white-space: nowrap;
-    }
-
-    .brand span { color: #d6b67f; }
-
-    .nav-links {
-      display: flex;
-      gap: 25px;
-      flex-wrap: wrap;
-    }
-
-    .nav-links a {
-      color: #e2d8c5;
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
-
-    .nav-links a:hover { color: #e5bd78; }
-
-    /* PORTADA ITALIANA */
-
-    .hero {
-      color: var(--cream);
-      padding: 76px 0 66px;
-      background:
-        linear-gradient(
-          90deg,
-          rgba(28,31,23,.86),
-          rgba(28,31,23,.60)
-        ),
-        url("https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=2000&q=85")
-        center 54% / cover no-repeat;
-      border-bottom: 5px solid var(--bronze);
-    }
-
-    .hero-inner {
-      max-width: 980px;
-      margin: 0 auto;
-      text-align: center;
-    }
-
-    .hero-brand {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 22px;
-    }
-
-    .brand-name {
-      color: #f0d29a;
-      font-size: 12px;
-      letter-spacing: 4px;
-      font-weight: 800;
-      text-transform: uppercase;
-      margin-bottom: 4px;
-    }
-
-    .hero h1 {
-      max-width: 100%;
-      color: var(--white);
-      font-family: Georgia, "Times New Roman", serif;
-      font-weight: 600;
-      font-size: clamp(34px, 5.2vw, 62px);
-      line-height: 1.04;
-      letter-spacing: .5px;
-      text-wrap: balance;
-    }
-
-    .hero h2 {
-      color: #f0d29a;
-      font-size: clamp(24px, 3.4vw, 40px);
-      line-height: 1.15;
-      font-weight: 800;
-      text-wrap: balance;
-    }
-
-    .hero-slogan {
-      color: var(--white);
-      font-size: clamp(18px, 2.2vw, 25px);
-      line-height: 1.3;
-      font-weight: 800;
-      margin-top: 5px;
-    }
-
-    .hero-description {
-      max-width: 760px;
-      margin: 0 auto 26px;
-      color: #f2eadb;
-      font-size: 16px;
-    }
-
-    .hero-note {
-      color: #f0d29a;
-      font-size: 11px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      margin-top: 25px;
-    }
-
-    /* BOTONES */
-
-    .btn {
-      display: inline-flex;
-      justify-content: center;
-      align-items: center;
-      padding: 13px 18px;
-      border: 1px solid var(--bronze);
-      border-radius: 3px;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      transition: .2s ease;
-      text-align: center;
-      cursor: pointer;
-    }
-
-    .btn-gold {
-      background: var(--bronze);
-      color: #211c15;
-    }
-
-    .btn-gold:hover {
-      background: #d0ac72;
-      border-color: #d0ac72;
-    }
-
-    .btn-dark {
-      color: var(--cream);
-      background: var(--forest);
-      border-color: var(--forest);
-    }
-
-    .btn-dark:hover { background: #454a35; }
-
-    /* CATÁLOGO */
-
-    .catalog-section {
-      padding: 62px 0 76px;
-      background:
-        radial-gradient(
-          ellipse at 15% 5%,
-          rgba(179,138,82,.10),
-          transparent 38%
-        ),
-        var(--cream);
-    }
-
-    .section-heading {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 20px;
-      margin-bottom: 28px;
-    }
-
-    .eyebrow {
-      color: var(--olive);
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 3px;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-
-    .section-heading h2,
-    .finance-title {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(32px, 4vw, 46px);
-      font-weight: 500;
-      line-height: 1.1;
-    }
-
-    .section-heading p {
-      max-width: 370px;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .catalog {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
-      align-items: stretch;
-    }
-
-    /* TARJETAS */
-
-    .car-card {
-      background: var(--white);
-      border: 1px solid var(--line);
-      border-radius: 7px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-      box-shadow: 0 5px 16px rgba(41,44,33,.08);
-      transition: transform .2s ease, box-shadow .2s ease;
-    }
-
-    .car-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 10px 24px rgba(41,44,33,.14);
-    }
-
-    .car-image {
-      position: relative;
-      height: 205px;
-      overflow: hidden;
-      background: linear-gradient(135deg, #e9dfcb, #c8c0a7);
-      border-bottom: 2px solid var(--bronze);
-    }
-
-    .car-image img {
-      width: 100%;
-      height: 100%;
-      display: block;
-      object-fit: contain;
-      object-position: center;
-      padding: 8px;
-      transition: transform .3s ease;
-    }
-
-    .car-card:hover .car-image img {
-      transform: scale(1.035);
-    }
-
-    .model-tag {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      z-index: 2;
-      padding: 5px 9px;
-      color: var(--cream);
-      background: var(--forest);
-      border: 1px solid var(--bronze);
-      border-radius: 3px;
-      font-size: 9px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
-
-    .car-content {
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      padding: 17px;
-    }
-
-    .model-name {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 30px;
-      line-height: 1.05;
-      font-weight: 600;
-      color: var(--forest);
-      margin-bottom: 4px;
-    }
-
-    .model-edition {
-      color: var(--olive);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      margin-bottom: 13px;
-    }
-
-    /* TOTAL PRIMERO: ES EL DATO PRINCIPAL */
-
-    .street-price {
-      order: 0;
-      margin: 0 0 12px;
-      padding: 15px;
-      background: var(--forest);
-      color: var(--cream);
-      border-left: 4px solid var(--bronze);
-      border-radius: 3px;
-    }
-
-    .street-price .label {
-      display: block;
-      color: #e9dfcb;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 1.1px;
-      text-transform: uppercase;
-      margin-bottom: 4px;
-    }
-
-    .street-price strong {
-      display: block;
-      color: #f0d29a;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(22px, 2vw, 27px);
-      line-height: 1.2;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .street-price small {
-      display: block;
-      margin-top: 5px;
-      color: #e0d7c6;
-      font-size: 10px;
-    }
-
-    /* DESGLOSE DE PRECIO */
-
-    .price-breakdown {
-      order: 1;
-      margin-bottom: 14px;
-    }
-
-    .breakdown-title {
-      color: var(--olive);
-      font-size: 9px;
-      font-weight: 800;
-      letter-spacing: 1.3px;
-      text-transform: uppercase;
-      margin-bottom: 2px;
-    }
-
-    .price-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 0;
-      border-bottom: 1px solid #e9dfcb;
-    }
-
-    .price-row span {
-      color: var(--muted);
-      font-size: 11px;
-    }
-
-    .price-row strong {
-      color: var(--text);
-      font-size: 12px;
-      font-weight: 700;
-      text-align: right;
-      white-space: nowrap;
-    }
-
-    .card-actions {
-      order: 2;
-      margin-top: auto;
-      display: grid;
-      gap: 8px;
-    }
-
-    .card-actions .btn {
-      width: 100%;
-      min-height: 42px;
-      padding: 11px 14px;
-      font-size: 10px;
-      letter-spacing: 1.1px;
-    }
-
-    /* FINANCIACIÓN */
-
-    .finance-section {
-      padding: 72px 0;
-      background: var(--paper);
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .finance-title { margin-bottom: 12px; }
-
-    .finance-intro {
-      max-width: 660px;
-      color: var(--muted);
-      margin-bottom: 30px;
-    }
-
-    .info-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    .info-card {
-      padding: 23px;
-      background: rgba(255,250,241,.72);
-      border: 1px solid #d3c4a9;
-      border-top: 3px solid var(--olive);
-      border-radius: 4px;
-    }
-
-    .info-card h3 {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 21px;
-      font-weight: 500;
-      margin-bottom: 10px;
-    }
-
-    .info-card p {
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    /* CONTACTO */
-
-    .contact-section {
-      padding: 72px 0;
-      background: var(--forest);
-      color: var(--cream);
-    }
-
-    .contact-panel {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 30px;
-    }
-
-    .contact-panel h2 {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(30px, 4vw, 45px);
-      line-height: 1.1;
-      font-weight: 500;
-      margin-bottom: 13px;
-    }
-
-    .contact-panel p {
-      color: #d5cdbd;
-      font-size: 14px;
-    }
-
-    footer {
-      background: #1e2019;
-      color: #c8c0b0;
-      padding: 23px 0;
-      font-size: 11px;
-    }
-
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .footer-brand {
-      font-weight: 800;
-      letter-spacing: 1.5px;
-      color: var(--cream);
-    }
-
-
-    /* FONDOS POR TIPO (fotos de Unsplash, licencia libre; dibujo de respaldo) Y LÍNEAS FESTIVAL */
-    .car-card[data-cat=ciudad] .car-image, #detail-image[data-cat=ciudad] { background: linear-gradient(rgba(255,250,241,.16), rgba(20,20,12,.10)), url("https://images.unsplash.com/photo-1615657071655-3748ccc3340c?auto=format&fit=crop&w=800&q=60") center / cover no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 400' preserveAspectRatio='xMidYMax slice'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23f9c79a'/%3E%3Cstop offset='1' stop-color='%23fbe8d2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='640' height='400' fill='url(%23s)'/%3E%3Ccircle cx='520' cy='95' r='38' fill='%23ffd9a0'/%3E%3Crect x='0' y='195' width='43' height='123' fill='%23d9c3b0'/%3E%3Crect x='46' y='163' width='70' height='155' fill='%23d9c3b0'/%3E%3Crect x='119' y='171' width='43' height='147' fill='%23d9c3b0'/%3E%3Crect x='165' y='250' width='42' height='68' fill='%23d9c3b0'/%3E%3Crect x='210' y='257' width='67' height='61' fill='%23d9c3b0'/%3E%3Crect x='280' y='174' width='60' height='144' fill='%23d9c3b0'/%3E%3Crect x='343' y='244' width='43' height='74' fill='%23d9c3b0'/%3E%3Crect x='389' y='178' width='63' height='140' fill='%23d9c3b0'/%3E%3Crect x='455' y='255' width='55' height='63' fill='%23d9c3b0'/%3E%3Crect x='513' y='174' width='60' height='144' fill='%23d9c3b0'/%3E%3Crect x='576' y='223' width='61' height='95' fill='%23d9c3b0'/%3E%3Crect x='0' y='221' width='55' height='97' fill='%23a99582'/%3E%3Crect x='7' y='231' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='19' y='231' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='31' y='231' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='43' y='231' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='7' y='249' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='19' y='249' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='31' y='249' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='43' y='249' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='7' y='267' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='19' y='267' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='31' y='267' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='43' y='267' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='7' y='285' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='19' y='285' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='31' y='285' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='43' y='285' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='7' y='303' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='19' y='303' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='31' y='303' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='43' y='303' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='58' y='251' width='39' height='67' fill='%23a99582'/%3E%3Crect x='65' y='261' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='77' y='261' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='65' y='279' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='77' y='279' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='65' y='297' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='77' y='297' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='100' y='182' width='57' height='136' fill='%23a99582'/%3E%3Crect x='107' y='192' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='119' y='192' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='131' y='192' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='143' y='192' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='107' y='210' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='119' y='210' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='131' y='210' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='143' y='210' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='107' y='228' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='119' y='228' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='131' y='228' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='143' y='228' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='107' y='246' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='119' y='246' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='131' y='246' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='143' y='246' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='107' y='264' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='119' y='264' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='131' y='264' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='143' y='264' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='107' y='282' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='119' y='282' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='131' y='282' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='143' y='282' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='107' y='300' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='119' y='300' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='131' y='300' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='143' y='300' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='160' y='248' width='66' height='70' fill='%23a99582'/%3E%3Crect x='167' y='258' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='179' y='258' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='191' y='258' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='203' y='258' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='215' y='258' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='167' y='276' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='179' y='276' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='191' y='276' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='203' y='276' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='215' y='276' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='167' y='294' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='179' y='294' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='191' y='294' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='203' y='294' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='215' y='294' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='229' y='225' width='69' height='93' fill='%23a99582'/%3E%3Crect x='236' y='235' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='248' y='235' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='260' y='235' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='272' y='235' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='284' y='235' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='236' y='253' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='248' y='253' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='260' y='253' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='272' y='253' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='284' y='253' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='236' y='271' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='248' y='271' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='260' y='271' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='272' y='271' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='284' y='271' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='236' y='289' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='248' y='289' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='260' y='289' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='272' y='289' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='284' y='289' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='236' y='307' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='248' y='307' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='260' y='307' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='272' y='307' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='284' y='307' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='301' y='240' width='67' height='78' fill='%23a99582'/%3E%3Crect x='308' y='250' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='320' y='250' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='332' y='250' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='344' y='250' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='356' y='250' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='308' y='268' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='320' y='268' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='332' y='268' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='344' y='268' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='356' y='268' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='308' y='286' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='320' y='286' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='332' y='286' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='344' y='286' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='356' y='286' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='308' y='304' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='320' y='304' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='332' y='304' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='344' y='304' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='356' y='304' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='371' y='242' width='56' height='76' fill='%23a99582'/%3E%3Crect x='378' y='252' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='390' y='252' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='402' y='252' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='414' y='252' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='378' y='270' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='390' y='270' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='402' y='270' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='414' y='270' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='378' y='288' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='390' y='288' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='402' y='288' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='414' y='288' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='378' y='306' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='390' y='306' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='402' y='306' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='414' y='306' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='430' y='226' width='35' height='92' fill='%23a99582'/%3E%3Crect x='437' y='236' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='449' y='236' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='437' y='254' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='449' y='254' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='437' y='272' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='449' y='272' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='437' y='290' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='449' y='290' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='437' y='308' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='449' y='308' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='468' y='231' width='41' height='87' fill='%23a99582'/%3E%3Crect x='475' y='241' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='487' y='241' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='499' y='241' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='475' y='259' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='487' y='259' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='499' y='259' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='475' y='277' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='487' y='277' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='499' y='277' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='475' y='295' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='487' y='295' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='499' y='295' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='512' y='212' width='67' height='106' fill='%23a99582'/%3E%3Crect x='519' y='222' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='531' y='222' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='543' y='222' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='555' y='222' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='567' y='222' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='519' y='240' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='531' y='240' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='543' y='240' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='555' y='240' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='567' y='240' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='519' y='258' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='531' y='258' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='543' y='258' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='555' y='258' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='567' y='258' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='519' y='276' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='531' y='276' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='543' y='276' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='555' y='276' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='567' y='276' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='519' y='294' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='531' y='294' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='543' y='294' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='555' y='294' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='567' y='294' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='582' y='205' width='56' height='113' fill='%23a99582'/%3E%3Crect x='589' y='215' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='601' y='215' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='613' y='215' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='625' y='215' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='589' y='233' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='601' y='233' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='613' y='233' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='625' y='233' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='589' y='251' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='601' y='251' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='613' y='251' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='625' y='251' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='589' y='269' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='601' y='269' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='613' y='269' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='625' y='269' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='589' y='287' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='601' y='287' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='613' y='287' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='625' y='287' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='589' y='305' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='601' y='305' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='613' y='305' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect x='625' y='305' width='5' height='8' fill='%23f6e3c6'/%3E%3Crect y='318' width='640' height='82' fill='%235b5c55'/%3E%3Crect y='312' width='640' height='8' fill='%23c9c0ad'/%3E%3Crect x='10' y='360' width='38' height='5' fill='%23efe6d2'/%3E%3Crect x='90' y='360' width='38' height='5' fill='%23efe6d2'/%3E%3Crect x='170' y='360' width='38' height='5' fill='%23efe6d2'/%3E%3Crect x='250' y='360' width='38' height='5' fill='%23efe6d2'/%3E%3Crect x='330' y='360' width='38' height='5' fill='%23efe6d2'/%3E%3Crect x='410' y='360' width='38' height='5' fill='%23efe6d2'/%3E%3Crect x='490' y='360' width='38' height='5' fill='%23efe6d2'/%3E%3Crect x='570' y='360' width='38' height='5' fill='%23efe6d2'/%3E%3C/svg%3E") center bottom / cover no-repeat; }
-    .car-card[data-cat=sedan] .car-image, #detail-image[data-cat=sedan] { background: linear-gradient(rgba(255,250,241,.16), rgba(20,20,12,.10)), url("https://images.unsplash.com/photo-1615657071655-3748ccc3340c?auto=format&fit=crop&w=800&q=60") center / cover no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 400' preserveAspectRatio='xMidYMax slice'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23bfd9e6'/%3E%3Cstop offset='1' stop-color='%23eef3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='640' height='400' fill='url(%23s)'/%3E%3Crect x='0' y='236' width='71' height='82' fill='%23cfd3cf'/%3E%3Crect x='74' y='185' width='61' height='133' fill='%23cfd3cf'/%3E%3Crect x='138' y='160' width='69' height='158' fill='%23cfd3cf'/%3E%3Crect x='210' y='209' width='58' height='109' fill='%23cfd3cf'/%3E%3Crect x='271' y='179' width='58' height='139' fill='%23cfd3cf'/%3E%3Crect x='332' y='218' width='46' height='100' fill='%23cfd3cf'/%3E%3Crect x='381' y='246' width='63' height='72' fill='%23cfd3cf'/%3E%3Crect x='447' y='240' width='51' height='78' fill='%23cfd3cf'/%3E%3Crect x='501' y='169' width='62' height='149' fill='%23cfd3cf'/%3E%3Crect x='566' y='246' width='46' height='72' fill='%23cfd3cf'/%3E%3Crect x='615' y='198' width='59' height='120' fill='%23cfd3cf'/%3E%3Crect x='0' y='263' width='69' height='55' fill='%23a7aea6'/%3E%3Crect x='7' y='273' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='19' y='273' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='31' y='273' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='43' y='273' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='55' y='273' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='7' y='291' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='19' y='291' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='31' y='291' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='43' y='291' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='55' y='291' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='7' y='309' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='19' y='309' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='31' y='309' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='43' y='309' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='55' y='309' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='72' y='262' width='58' height='56' fill='%23a7aea6'/%3E%3Crect x='79' y='272' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='91' y='272' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='103' y='272' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='115' y='272' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='79' y='290' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='91' y='290' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='103' y='290' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='115' y='290' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='79' y='308' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='91' y='308' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='103' y='308' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='115' y='308' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='133' y='265' width='70' height='53' fill='%23a7aea6'/%3E%3Crect x='140' y='275' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='152' y='275' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='164' y='275' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='176' y='275' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='188' y='275' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='140' y='293' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='152' y='293' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='164' y='293' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='176' y='293' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='188' y='293' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='206' y='249' width='34' height='69' fill='%23a7aea6'/%3E%3Crect x='213' y='259' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='225' y='259' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='213' y='277' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='225' y='277' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='213' y='295' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='225' y='295' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='243' y='241' width='68' height='77' fill='%23a7aea6'/%3E%3Crect x='250' y='251' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='262' y='251' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='274' y='251' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='286' y='251' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='298' y='251' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='250' y='269' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='262' y='269' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='274' y='269' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='286' y='269' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='298' y='269' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='250' y='287' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='262' y='287' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='274' y='287' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='286' y='287' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='298' y='287' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='250' y='305' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='262' y='305' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='274' y='305' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='286' y='305' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='298' y='305' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='314' y='207' width='67' height='111' fill='%23a7aea6'/%3E%3Crect x='321' y='217' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='333' y='217' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='345' y='217' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='357' y='217' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='369' y='217' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='321' y='235' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='333' y='235' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='345' y='235' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='357' y='235' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='369' y='235' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='321' y='253' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='333' y='253' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='345' y='253' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='357' y='253' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='369' y='253' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='321' y='271' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='333' y='271' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='345' y='271' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='357' y='271' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='369' y='271' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='321' y='289' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='333' y='289' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='345' y='289' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='357' y='289' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='369' y='289' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='321' y='307' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='333' y='307' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='345' y='307' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='357' y='307' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='369' y='307' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='384' y='188' width='66' height='130' fill='%23a7aea6'/%3E%3Crect x='391' y='198' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='403' y='198' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='415' y='198' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='427' y='198' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='439' y='198' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='391' y='216' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='403' y='216' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='415' y='216' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='427' y='216' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='439' y='216' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='391' y='234' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='403' y='234' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='415' y='234' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='427' y='234' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='439' y='234' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='391' y='252' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='403' y='252' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='415' y='252' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='427' y='252' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='439' y='252' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='391' y='270' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='403' y='270' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='415' y='270' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='427' y='270' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='439' y='270' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='391' y='288' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='403' y='288' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='415' y='288' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='427' y='288' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='439' y='288' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='391' y='306' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='403' y='306' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='415' y='306' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='427' y='306' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='439' y='306' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='453' y='257' width='49' height='61' fill='%23a7aea6'/%3E%3Crect x='460' y='267' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='472' y='267' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='484' y='267' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='460' y='285' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='472' y='285' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='484' y='285' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='460' y='303' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='472' y='303' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='484' y='303' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='505' y='243' width='48' height='75' fill='%23a7aea6'/%3E%3Crect x='512' y='253' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='524' y='253' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='536' y='253' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='512' y='271' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='524' y='271' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='536' y='271' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='512' y='289' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='524' y='289' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='536' y='289' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='512' y='307' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='524' y='307' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='536' y='307' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='556' y='248' width='67' height='70' fill='%23a7aea6'/%3E%3Crect x='563' y='258' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='575' y='258' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='587' y='258' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='599' y='258' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='611' y='258' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='563' y='276' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='575' y='276' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='587' y='276' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='599' y='276' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='611' y='276' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='563' y='294' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='575' y='294' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='587' y='294' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='599' y='294' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='611' y='294' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='626' y='214' width='55' height='104' fill='%23a7aea6'/%3E%3Crect x='633' y='224' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='645' y='224' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='657' y='224' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='669' y='224' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='633' y='242' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='645' y='242' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='657' y='242' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='669' y='242' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='633' y='260' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='645' y='260' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='657' y='260' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='669' y='260' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='633' y='278' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='645' y='278' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='657' y='278' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='669' y='278' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='633' y='296' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='645' y='296' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='657' y='296' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='669' y='296' width='5' height='8' fill='%23eef0e6'/%3E%3Crect x='14' y='270' width='6' height='45' fill='%235d5a3e'/%3E%3Ccircle cx='17' cy='258' r='26' fill='%237f8a55'/%3E%3Ccircle cx='8' cy='268' r='17' fill='%236d7848'/%3E%3Crect x='124' y='270' width='6' height='45' fill='%235d5a3e'/%3E%3Ccircle cx='127' cy='258' r='26' fill='%237f8a55'/%3E%3Ccircle cx='118' cy='268' r='17' fill='%236d7848'/%3E%3Crect x='234' y='270' width='6' height='45' fill='%235d5a3e'/%3E%3Ccircle cx='237' cy='258' r='26' fill='%237f8a55'/%3E%3Ccircle cx='228' cy='268' r='17' fill='%236d7848'/%3E%3Crect x='344' y='270' width='6' height='45' fill='%235d5a3e'/%3E%3Ccircle cx='347' cy='258' r='26' fill='%237f8a55'/%3E%3Ccircle cx='338' cy='268' r='17' fill='%236d7848'/%3E%3Crect x='454' y='270' width='6' height='45' fill='%235d5a3e'/%3E%3Ccircle cx='457' cy='258' r='26' fill='%237f8a55'/%3E%3Ccircle cx='448' cy='268' r='17' fill='%236d7848'/%3E%3Crect x='564' y='270' width='6' height='45' fill='%235d5a3e'/%3E%3Ccircle cx='567' cy='258' r='26' fill='%237f8a55'/%3E%3Ccircle cx='558' cy='268' r='17' fill='%236d7848'/%3E%3Crect y='318' width='640' height='82' fill='%235b5c55'/%3E%3Crect y='312' width='640' height='8' fill='%23c9c0ad'/%3E%3Crect x='10' y='360' width='38' height='5' fill='%23efe6d2'/%3E%3Crect x='90' y='360' width='38' height='5' fill='%23efe6d2'/%3E%3Crect x='170' y='360' width='38' height='5' fill='%23efe6d2'/%3E%3Crect x='250' y='360' width='38' height='5' fill='%23efe6d2'/%3E%3Crect x='330' y='360' width='38' height='5' fill='%23efe6d2'/%3E%3Crect x='410' y='360' width='38' height='5' fill='%23efe6d2'/%3E%3Crect x='490' y='360' width='38' height='5' fill='%23efe6d2'/%3E%3Crect x='570' y='360' width='38' height='5' fill='%23efe6d2'/%3E%3C/svg%3E") center bottom / cover no-repeat; }
-    .car-card[data-cat=suv] .car-image, #detail-image[data-cat=suv] { background: linear-gradient(rgba(255,250,241,.16), rgba(20,20,12,.10)), url("https://images.unsplash.com/photo-1615657071655-3748ccc3340c?auto=format&fit=crop&w=800&q=60") center / cover no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 400' preserveAspectRatio='xMidYMax slice'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23a9cbe0'/%3E%3Cstop offset='1' stop-color='%23e9f0ea'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='640' height='400' fill='url(%23s)'/%3E%3Ccircle cx='130' cy='90' r='30' fill='%23fff2d4'/%3E%3Cpath d='M0 250 L110 140 L190 210 L290 110 L400 220 L500 150 L640 240 L640 400 L0 400Z' fill='%23b9c3c8'/%3E%3Cpath d='M290 110 L320 140 L300 145 L275 125Z' fill='%23fff'/%3E%3Cpath d='M0 290 L140 200 L260 270 L380 190 L520 270 L640 220 L640 400 L0 400Z' fill='%238d9a82'/%3E%3Cpath d='M0 320 Q320 280 640 320 L640 400 L0 400Z' fill='%236f7b5d'/%3E%3Crect y='318' width='640' height='82' fill='%235b5c55'/%3E%3Crect y='312' width='640' height='8' fill='%23c9c0ad'/%3E%3Crect x='10' y='360' width='38' height='5' fill='%23efe6d2'/%3E%3Crect x='90' y='360' width='38' height='5' fill='%23efe6d2'/%3E%3Crect x='170' y='360' width='38' height='5' fill='%23efe6d2'/%3E%3Crect x='250' y='360' width='38' height='5' fill='%23efe6d2'/%3E%3Crect x='330' y='360' width='38' height='5' fill='%23efe6d2'/%3E%3Crect x='410' y='360' width='38' height='5' fill='%23efe6d2'/%3E%3Crect x='490' y='360' width='38' height='5' fill='%23efe6d2'/%3E%3Crect x='570' y='360' width='38' height='5' fill='%23efe6d2'/%3E%3C/svg%3E") center bottom / cover no-repeat; }
-    .car-card[data-cat=hibrido] .car-image, #detail-image[data-cat=hibrido] { background: linear-gradient(rgba(255,250,241,.16), rgba(20,20,12,.10)), url("https://images.unsplash.com/photo-1615657071655-3748ccc3340c?auto=format&fit=crop&w=800&q=60") center / cover no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 400' preserveAspectRatio='xMidYMax slice'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23bfe3e6'/%3E%3Cstop offset='1' stop-color='%23eef7ec'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='640' height='400' fill='url(%23s)'/%3E%3Cg transform='translate(120 160)'%3E%3Crect x='-2' y='0' width='4' height='120' fill='%23f4f1e8'/%3E%3Cg fill='%23f4f1e8'%3E%3Cpath d='M0 0 L-3 -40 L3 -40Z'/%3E%3Cpath d='M0 0 L-3 -40 L3 -40Z' transform='rotate(120)'/%3E%3Cpath d='M0 0 L-3 -40 L3 -40Z' transform='rotate(240)'/%3E%3C/g%3E%3Ccircle r='4' fill='%23dcd7c8'/%3E%3C/g%3E%3Cg transform='translate(250 185)'%3E%3Crect x='-2' y='0' width='4' height='95' fill='%23f4f1e8'/%3E%3Cg fill='%23f4f1e8'%3E%3Cpath d='M0 0 L-3 -40 L3 -40Z'/%3E%3Cpath d='M0 0 L-3 -40 L3 -40Z' transform='rotate(120)'/%3E%3Cpath d='M0 0 L-3 -40 L3 -40Z' transform='rotate(240)'/%3E%3C/g%3E%3Ccircle r='4' fill='%23dcd7c8'/%3E%3C/g%3E%3Cg transform='translate(470 150)'%3E%3Crect x='-2' y='0' width='4' height='130' fill='%23f4f1e8'/%3E%3Cg fill='%23f4f1e8'%3E%3Cpath d='M0 0 L-3 -40 L3 -40Z'/%3E%3Cpath d='M0 0 L-3 -40 L3 -40Z' transform='rotate(120)'/%3E%3Cpath d='M0 0 L-3 -40 L3 -40Z' transform='rotate(240)'/%3E%3C/g%3E%3Ccircle r='4' fill='%23dcd7c8'/%3E%3C/g%3E%3Cg transform='translate(580 190)'%3E%3Crect x='-2' y='0' width='4' height='90' fill='%23f4f1e8'/%3E%3Cg fill='%23f4f1e8'%3E%3Cpath d='M0 0 L-3 -40 L3 -40Z'/%3E%3Cpath d='M0 0 L-3 -40 L3 -40Z' transform='rotate(120)'/%3E%3Cpath d='M0 0 L-3 -40 L3 -40Z' transform='rotate(240)'/%3E%3C/g%3E%3Ccircle r='4' fill='%23dcd7c8'/%3E%3C/g%3E%3Cpath d='M0 260 Q160 200 330 250 T640 230 L640 400 L0 400Z' fill='%23a9c58b'/%3E%3Cpath d='M0 300 Q200 250 420 295 T640 285 L640 400 L0 400Z' fill='%237fa564'/%3E%3Crect y='318' width='640' height='82' fill='%235b5c55'/%3E%3Crect y='312' width='640' height='8' fill='%23c9c0ad'/%3E%3Crect x='10' y='360' width='38' height='5' fill='%23efe6d2'/%3E%3Crect x='90' y='360' width='38' height='5' fill='%23efe6d2'/%3E%3Crect x='170' y='360' width='38' height='5' fill='%23efe6d2'/%3E%3Crect x='250' y='360' width='38' height='5' fill='%23efe6d2'/%3E%3Crect x='330' y='360' width='38' height='5' fill='%23efe6d2'/%3E%3Crect x='410' y='360' width='38' height='5' fill='%23efe6d2'/%3E%3Crect x='490' y='360' width='38' height='5' fill='%23efe6d2'/%3E%3Crect x='570' y='360' width='38' height='5' fill='%23efe6d2'/%3E%3C/svg%3E") center bottom / cover no-repeat; }
-    .car-card[data-cat=utilitarios] .car-image, #detail-image[data-cat=utilitarios] { background: linear-gradient(rgba(255,250,241,.16), rgba(20,20,12,.10)), url("https://images.unsplash.com/photo-1615657071655-3748ccc3340c?auto=format&fit=crop&w=800&q=60") center / cover no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 400' preserveAspectRatio='xMidYMax slice'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23d6dde0'/%3E%3Cstop offset='1' stop-color='%23f1efe8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='640' height='400' fill='url(%23s)'/%3E%3Cpath d='M180 200 L320 150 L460 200 L460 312 L180 312Z' fill='%23cbc4b6'/%3E%3Crect x='220' y='230' width='70' height='82' fill='%239e978a'/%3E%3Crect x='350' y='230' width='70' height='82' fill='%239e978a'/%3E%3Crect x='220' y='238' width='70' height='3' fill='%238a8376'/%3E%3Crect x='350' y='238' width='70' height='3' fill='%238a8376'/%3E%3Crect x='220' y='248' width='70' height='3' fill='%238a8376'/%3E%3Crect x='350' y='248' width='70' height='3' fill='%238a8376'/%3E%3Crect x='220' y='258' width='70' height='3' fill='%238a8376'/%3E%3Crect x='350' y='258' width='70' height='3' fill='%238a8376'/%3E%3Crect x='220' y='268' width='70' height='3' fill='%238a8376'/%3E%3Crect x='350' y='268' width='70' height='3' fill='%238a8376'/%3E%3Crect x='220' y='278' width='70' height='3' fill='%238a8376'/%3E%3Crect x='350' y='278' width='70' height='3' fill='%238a8376'/%3E%3Crect x='220' y='288' width='70' height='3' fill='%238a8376'/%3E%3Crect x='350' y='288' width='70' height='3' fill='%238a8376'/%3E%3Crect x='220' y='298' width='70' height='3' fill='%238a8376'/%3E%3Crect x='350' y='298' width='70' height='3' fill='%238a8376'/%3E%3Crect x='220' y='308' width='70' height='3' fill='%238a8376'/%3E%3Crect x='350' y='308' width='70' height='3' fill='%238a8376'/%3E%3Crect x='30' y='270' width='92' height='40' fill='%23b5674a'/%3E%3Crect x='36' y='275' width='4' height='30' fill='%2300000018'/%3E%3Crect x='46' y='275' width='4' height='30' fill='%2300000018'/%3E%3Crect x='56' y='275' width='4' height='30' fill='%2300000018'/%3E%3Crect x='66' y='275' width='4' height='30' fill='%2300000018'/%3E%3Crect x='76' y='275' width='4' height='30' fill='%2300000018'/%3E%3Crect x='86' y='275' width='4' height='30' fill='%2300000018'/%3E%3Crect x='96' y='275' width='4' height='30' fill='%2300000018'/%3E%3Crect x='106' y='275' width='4' height='30' fill='%2300000018'/%3E%3Crect x='126' y='270' width='92' height='40' fill='%235f7f8c'/%3E%3Crect x='132' y='275' width='4' height='30' fill='%2300000018'/%3E%3Crect x='142' y='275' width='4' height='30' fill='%2300000018'/%3E%3Crect x='152' y='275' width='4' height='30' fill='%2300000018'/%3E%3Crect x='162' y='275' width='4' height='30' fill='%2300000018'/%3E%3Crect x='172' y='275' width='4' height='30' fill='%2300000018'/%3E%3Crect x='182' y='275' width='4' height='30' fill='%2300000018'/%3E%3Crect x='192' y='275' width='4' height='30' fill='%2300000018'/%3E%3Crect x='202' y='275' width='4' height='30' fill='%2300000018'/%3E%3Crect x='78' y='230' width='92' height='40' fill='%23c79a4c'/%3E%3Crect x='84' y='235' width='4' height='30' fill='%2300000018'/%3E%3Crect x='94' y='235' width='4' height='30' fill='%2300000018'/%3E%3Crect x='104' y='235' width='4' height='30' fill='%2300000018'/%3E%3Crect x='114' y='235' width='4' height='30' fill='%2300000018'/%3E%3Crect x='124' y='235' width='4' height='30' fill='%2300000018'/%3E%3Crect x='134' y='235' width='4' height='30' fill='%2300000018'/%3E%3Crect x='144' y='235' width='4' height='30' fill='%2300000018'/%3E%3Crect x='154' y='235' width='4' height='30' fill='%2300000018'/%3E%3Crect x='450' y='270' width='92' height='40' fill='%236f8a5e'/%3E%3Crect x='456' y='275' width='4' height='30' fill='%2300000018'/%3E%3Crect x='466' y='275' width='4' height='30' fill='%2300000018'/%3E%3Crect x='476' y='275' width='4' height='30' fill='%2300000018'/%3E%3Crect x='486' y='275' width='4' height='30' fill='%2300000018'/%3E%3Crect x='496' y='275' width='4' height='30' fill='%2300000018'/%3E%3Crect x='506' y='275' width='4' height='30' fill='%2300000018'/%3E%3Crect x='516' y='275' width='4' height='30' fill='%2300000018'/%3E%3Crect x='526' y='275' width='4' height='30' fill='%2300000018'/%3E%3Crect x='546' y='270' width='92' height='40' fill='%23b5674a'/%3E%3Crect x='552' y='275' width='4' height='30' fill='%2300000018'/%3E%3Crect x='562' y='275' width='4' height='30' fill='%2300000018'/%3E%3Crect x='572' y='275' width='4' height='30' fill='%2300000018'/%3E%3Crect x='582' y='275' width='4' height='30' fill='%2300000018'/%3E%3Crect x='592' y='275' width='4' height='30' fill='%2300000018'/%3E%3Crect x='602' y='275' width='4' height='30' fill='%2300000018'/%3E%3Crect x='612' y='275' width='4' height='30' fill='%2300000018'/%3E%3Crect x='622' y='275' width='4' height='30' fill='%2300000018'/%3E%3Crect x='498' y='230' width='92' height='40' fill='%235f7f8c'/%3E%3Crect x='504' y='235' width='4' height='30' fill='%2300000018'/%3E%3Crect x='514' y='235' width='4' height='30' fill='%2300000018'/%3E%3Crect x='524' y='235' width='4' height='30' fill='%2300000018'/%3E%3Crect x='534' y='235' width='4' height='30' fill='%2300000018'/%3E%3Crect x='544' y='235' width='4' height='30' fill='%2300000018'/%3E%3Crect x='554' y='235' width='4' height='30' fill='%2300000018'/%3E%3Crect x='564' y='235' width='4' height='30' fill='%2300000018'/%3E%3Crect x='574' y='235' width='4' height='30' fill='%2300000018'/%3E%3Crect y='318' width='640' height='82' fill='%235b5c55'/%3E%3Crect y='312' width='640' height='8' fill='%23c9c0ad'/%3E%3Crect x='10' y='360' width='38' height='5' fill='%23efe6d2'/%3E%3Crect x='90' y='360' width='38' height='5' fill='%23efe6d2'/%3E%3Crect x='170' y='360' width='38' height='5' fill='%23efe6d2'/%3E%3Crect x='250' y='360' width='38' height='5' fill='%23efe6d2'/%3E%3Crect x='330' y='360' width='38' height='5' fill='%23efe6d2'/%3E%3Crect x='410' y='360' width='38' height='5' fill='%23efe6d2'/%3E%3Crect x='490' y='360' width='38' height='5' fill='%23efe6d2'/%3E%3Crect x='570' y='360' width='38' height='5' fill='%23efe6d2'/%3E%3C/svg%3E") center bottom / cover no-repeat; }
-    .car-card[data-cat=pickups] .car-image, #detail-image[data-cat=pickups] { background: linear-gradient(rgba(255,250,241,.16), rgba(20,20,12,.10)), url("https://images.unsplash.com/photo-1615657071655-3748ccc3340c?auto=format&fit=crop&w=800&q=60") center / cover no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 400' preserveAspectRatio='xMidYMax slice'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23f7c58c'/%3E%3Cstop offset='1' stop-color='%23fbe6c8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='640' height='400' fill='url(%23s)'/%3E%3Ccircle cx='480' cy='120' r='46' fill='%23ffcf7a'/%3E%3Cpath d='M0 250 L60 250 L80 205 L190 205 L210 250 L400 250 L420 220 L520 220 L540 250 L640 250 L640 400 L0 400Z' fill='%23d79b6a'/%3E%3Cpath d='M0 275 Q320 255 640 275 L640 400 L0 400Z' fill='%23c8a46a'/%3E%3Crect x='0' y='292' width='4' height='24' fill='%237a5a3a'/%3E%3Crect x='46' y='292' width='4' height='24' fill='%237a5a3a'/%3E%3Crect x='92' y='292' width='4' height='24' fill='%237a5a3a'/%3E%3Crect x='138' y='292' width='4' height='24' fill='%237a5a3a'/%3E%3Crect x='184' y='292' width='4' height='24' fill='%237a5a3a'/%3E%3Crect x='230' y='292' width='4' height='24' fill='%237a5a3a'/%3E%3Crect x='276' y='292' width='4' height='24' fill='%237a5a3a'/%3E%3Crect x='322' y='292' width='4' height='24' fill='%237a5a3a'/%3E%3Crect x='368' y='292' width='4' height='24' fill='%237a5a3a'/%3E%3Crect x='414' y='292' width='4' height='24' fill='%237a5a3a'/%3E%3Crect x='460' y='292' width='4' height='24' fill='%237a5a3a'/%3E%3Crect x='506' y='292' width='4' height='24' fill='%237a5a3a'/%3E%3Crect x='552' y='292' width='4' height='24' fill='%237a5a3a'/%3E%3Crect x='598' y='292' width='4' height='24' fill='%237a5a3a'/%3E%3Crect y='296' width='640' height='3' fill='%237a5a3a'/%3E%3Cpath d='M0 318 L640 318 L640 400 L0 400Z' fill='%23a8835a'/%3E%3Cpath d='M0 318 L640 318 L640 324 L0 324Z' fill='%238f6e4a'/%3E%3C/svg%3E") center bottom / cover no-repeat; }
-    .car-image { border-bottom-color: #f28a2e; }
-    .car-image img { filter: drop-shadow(0 10px 8px rgba(30,25,15,.35)); }
-    #detail-image { border-radius: 4px; }
-    .catalog-section, .finance-section {
-      background: repeating-linear-gradient(-55deg, var(--cream) 0 140px, #f28a2e 140px 174px, var(--cream) 174px 192px, #ffb65c 192px 206px, var(--cream) 206px 420px);
-    }
-    .section-heading > div, .section-heading p, #catalog-count, .finance-title, .finance-intro {
-      background: rgba(244,237,223,.94); padding: 6px 12px; border-radius: 4px; width: fit-content;
-    }
-    .finance-intro, .section-heading p { color: #4f4c40; }
-    .car-card, .info-card { box-shadow: 0 8px 22px rgba(41,44,33,.18); }
-    .info-card { background: var(--white); }
-
-    /* TABLETS */
-
-    @media (max-width: 950px) {
-      .catalog {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .info-grid { grid-template-columns: 1fr; }
-
-      .section-heading {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-
-      .street-price strong { font-size: 25px; }
-    }
-
-    /* CELULARES */
-
-    @media (max-width: 620px) {
-      .nav {
-        padding: 17px 0;
-        align-items: flex-start;
-        flex-direction: column;
-      }
-
-      .brand { font-size: 16px; }
-
-      .nav-links { gap: 15px; }
-
-      .nav-links a { font-size: 11px; }
-
-      .hero { padding: 58px 0 48px; }
-
-      .hero-brand { gap: 12px; }
-
-      .brand-name {
-        font-size: 10px;
-        letter-spacing: 3px;
-      }
-
-      .hero-description { font-size: 14px; }
-
-      .catalog { grid-template-columns: 1fr; }
-
-      .car-image { height: 225px; }
-
-      .car-content { padding: 16px; }
-
-      .street-price strong { font-size: 25px; }
-
-      .contact-panel {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-
-      .contact-panel .btn { width: 100%; }
-
-      .footer-inner { flex-direction: column; }
-    }
-  
-.catalog-notice{padding:20px 24px;border:1px solid var(--line);border-left:4px solid var(--bronze);border-radius:6px;margin-bottom:24px;background:var(--white);font-size:13px}.catalog-notice p{margin-top:8px;color:#5d5a4f}.catalog-tools{display:grid;grid-template-columns:2fr 1fr 1fr;gap:16px;margin:24px 0 16px}.catalog-tools label,.version-label{display:flex;flex-direction:column;gap:7px;font-size:12px;font-weight:700;color:var(--forest)}input,select{font:inherit;width:100%;min-height:46px;padding:10px 12px;border:1px solid #bfb095;border-radius:4px;background:var(--white);color:var(--text)}:focus-visible{outline:3px solid #926b37;outline-offset:3px}#catalog-count{font-size:12px;color:#5d5a4f;margin-bottom:18px}.car-card[hidden],[hidden]{display:none!important}.model-edition{min-height:30px}.price-row span{color:#5d5a4f}.car-image img{padding:24px}.car-image.image-failed{display:flex;align-items:center;justify-content:center}.image-unavailable{padding:30px;color:var(--forest);font-family:Georgia,serif;font-size:25px}.text-link{display:block;color:#68502e;text-decoration:underline;margin:14px 0;font-size:13px}dialog{border:1px solid var(--line);border-radius:10px;padding:42px;width:min(1020px,94vw);max-height:90vh;margin:auto;background:var(--cream);color:var(--text);overflow:auto}dialog::backdrop{background:rgba(20,24,17,.75)}.dialog-close{position:absolute;right:12px;top:8px;border:0;background:transparent;font-size:32px;color:var(--forest);cursor:pointer;width:44px;height:44px}.detail-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:30px}.detail-grid img{width:100%;height:270px;object-fit:contain}.detail-grid h2{font:38px Georgia,serif;margin-bottom:20px}.detail-note{font-size:12px;color:#5d5a4f;margin:18px 0 0}.version-label{margin-bottom:8px}#upgrade-hint{font-weight:400;font-size:11px;color:#6e694e}#detail-prices{margin:20px 0}.detail-total{background:var(--forest);color:var(--cream);padding:18px;border-left:4px solid var(--bronze);margin:16px 0;border-radius:4px}.detail-total strong{display:block;font:30px Georgia,serif;color:#f0d29a}.detail-total small{display:block;color:#e0d7c6;margin-top:6px}.excluded{padding:12px;background:var(--paper);font-size:12px;border:1px solid var(--line)}.excluded p{margin-top:5px}#detail-whatsapp{width:100%}#empty-catalog{padding:35px;text-align:center}
-@media(max-width:650px){.catalog-tools{grid-template-columns:1fr}.detail-grid{grid-template-columns:1fr}dialog{padding:40px 20px 20px}.detail-grid img{height:180px}.brand{white-space:normal}.detail-grid{gap:8px}}
-</style>
+    :root{
+      --hielo:#edf1f3;
+      --papel:#ffffff;
+      --asfalto:#18202b;
+      --ruta:#526070;
+      --glaciar:#a9cbda;
+      --senal:#f2541b;
+      --senal-osc:#b83a0c;
+      --linea:#c8d3da;
+      --wa:#1f8a4c;
+      --cond:"wdth" 68;
+      --exp:"wdth" 118;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+    body{font-family:"Archivo",Arial,sans-serif;background:var(--hielo);color:var(--asfalto);font-size:17px;line-height:1.5;font-variant-numeric:tabular-nums}
+    img{max-width:100%;display:block}
+    a{color:inherit}
+    :focus-visible{outline:3px solid var(--senal);outline-offset:3px;border-radius:2px}
+    .wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+    [hidden]{display:none!important}
+    .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+    /* Botones */
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:999px;font:inherit;font-weight:700;font-size:16px;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background-color .15s,color .15s,border-color .15s}
+    .btn-senal{background:var(--senal);color:var(--asfalto)}
+    .btn-senal:hover{background:#ff6a35}
+    .btn-wa{background:var(--asfalto);color:#fff}
+    .btn-wa:hover{background:#2c3746}
+    .btn-wa svg{width:18px;height:18px;flex:none}
+    .btn-borde{border-color:var(--asfalto);color:var(--asfalto);background:transparent}
+    .btn-borde:hover{background:var(--asfalto);color:#fff}
+
+    /* Cabecera */
+    .top{position:sticky;top:0;z-index:20;background:rgba(237,241,243,.92);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--linea)}
+    .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:64px}
+    .marca{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:18px;font-variation-settings:var(--exp);letter-spacing:-.01em}
+    .marca i{display:inline-block;width:22px;height:22px;border-radius:50%;border:3px solid var(--asfalto);position:relative}
+    .marca i::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--senal)}
+    .top nav{display:flex;align-items:center;gap:26px}
+    .top nav a{text-decoration:none;font-weight:600;font-size:15px}
+    .top nav a:not(.btn):hover{color:var(--senal-osc)}
+    .top .btn{min-height:40px;padding:8px 16px;font-size:15px}
+
+    /* Portada */
+    .hero{padding:72px 0 64px}
+    .hero .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:end}
+    .hero h1{font-size:clamp(46px,7.4vw,104px);line-height:.96;font-weight:800;font-variation-settings:var(--cond);letter-spacing:-.01em;text-transform:none}
+    .hero .bajada{margin-top:22px;font-size:clamp(20px,2.1vw,26px);font-variation-settings:var(--exp);font-weight:600;line-height:1.2}
+    .hero p.intro{margin-top:18px;max-width:46ch;color:var(--ruta)}
+    .hero .acciones{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px}
+    .quien{margin-top:34px;padding-top:18px;border-top:1px solid var(--linea);font-size:15px;color:var(--ruta);max-width:46ch}
+    .quien strong{color:var(--asfalto)}
+
+    /* La cuenta */
+    .cuenta{background:var(--papel);border-radius:28px;padding:30px 32px 26px;position:relative;overflow:hidden}
+    .cuenta::before{content:"";position:absolute;inset:0 0 auto 0;height:8px;background:repeating-linear-gradient(115deg,var(--senal) 0 18px,transparent 18px 36px)}
+    .cuenta header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:6px 0 18px}
+    .cuenta header h2{font-size:22px;font-variation-settings:var(--exp);font-weight:700}
+    .cuenta header span{font-size:14px;color:var(--ruta)}
+    .linea-cuenta{display:grid;grid-template-columns:34px 1fr auto;align-items:baseline;gap:6px 10px;padding:10px 0;border-bottom:1px dashed var(--linea)}
+    .linea-cuenta .op{font-size:30px;font-weight:800;color:var(--senal);line-height:1}
+    .linea-cuenta .que{font-size:15px;color:var(--ruta)}
+    .linea-cuenta .cuanto{font-size:clamp(26px,3.2vw,40px);font-weight:700;font-variation-settings:var(--cond);line-height:1}
+    .linea-cuenta.total{border-bottom:0;padding-top:16px}
+    .linea-cuenta.total .que{color:var(--asfalto);font-weight:700}
+    .linea-cuenta.total .cuanto{font-size:clamp(46px,6.2vw,84px);font-weight:800;color:var(--asfalto)}
+    .aparte{margin-top:10px;padding:14px 16px;background:var(--hielo);border-radius:14px;font-size:14px;color:var(--ruta);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+    .aparte strong{color:var(--asfalto)}
+    @media (prefers-reduced-motion:no-preference){
+      .linea-cuenta{animation:entra .5s cubic-bezier(.2,.7,.2,1) both}
+      .linea-cuenta:nth-of-type(2){animation-delay:.12s}
+      .linea-cuenta:nth-of-type(3){animation-delay:.24s}
+      .linea-cuenta:nth-of-type(4){animation-delay:.42s}
+      @keyframes entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+    }
+
+    /* Aviso de lista */
+    .lista-vigente{background:var(--asfalto);color:#dfe7ec}
+    .lista-vigente .wrap{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:center;padding:16px 0;font-size:15px}
+    .lista-vigente strong{color:#fff;font-weight:700}
+    .lista-vigente .marca-lista{display:inline-flex;align-items:center;gap:10px}
+    .lista-vigente .marca-lista::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--senal)}
+
+    /* Catálogo */
+    .catalogo{padding:76px 0 40px}
+    .titulo-seccion{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:28px}
+    .titulo-seccion h2{font-size:clamp(38px,5vw,64px);line-height:.95;font-weight:800;font-variation-settings:var(--cond)}
+    .titulo-seccion p{max-width:44ch;color:var(--ruta)}
+    .filtros{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:12px;margin-bottom:14px}
+    .filtros label{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--ruta)}
+    .filtros input,.filtros select{font:inherit;font-size:16px;color:var(--asfalto);background:var(--papel);border:1px solid var(--linea);border-radius:12px;padding:12px 14px;min-height:48px}
+    #conteo{font-size:15px;color:var(--ruta);margin:18px 0 10px}
+    .modelos{list-style:none;border-top:2px solid var(--asfalto)}
+    .modelo{display:grid;grid-template-columns:250px 1.15fr 1fr auto;gap:28px;align-items:center;padding:22px 0;border-bottom:1px solid var(--linea)}
+    .foto{aspect-ratio:16/10;border-radius:18px;overflow:hidden;display:grid;place-items:center;background:
+      linear-gradient(rgba(255,255,255,.12),rgba(24,32,43,.12)),
+      url("https://images.unsplash.com/photo-1615657071655-3748ccc3340c?auto=format&fit=crop&w=800&q=60") center/cover no-repeat,
+      linear-gradient(170deg,#cfe1ea 0%,#a9cbda 55%,#7f9aa8 100%)}
+    .foto img{width:94%;height:auto;object-fit:contain;filter:drop-shadow(0 10px 10px rgba(10,20,30,.28))}
+    .foto .sin-foto{font-size:14px;font-weight:600;color:var(--asfalto);background:rgba(255,255,255,.8);padding:6px 12px;border-radius:999px}
+    .modelo h3{font-size:clamp(30px,3.4vw,44px);line-height:1;font-weight:800;font-variation-settings:var(--exp);letter-spacing:-.02em}
+    .modelo .tipo{font-size:15px;color:var(--ruta);margin-top:8px}
+    .modelo .version-base{font-size:15px;margin-top:2px}
+    .desglose{font-size:14px;color:var(--ruta);display:grid;gap:4px}
+    .desglose div{display:flex;justify-content:space-between;gap:14px}
+    .desglose b{color:var(--asfalto);font-weight:600}
+    .desglose .sub{border-top:1px solid var(--asfalto);padding-top:6px;margin-top:2px;color:var(--asfalto);align-items:baseline}
+    .desglose .sub b{font-size:clamp(26px,2.6vw,34px);font-weight:800;font-variation-settings:var(--cond);line-height:1}
+    .acciones-modelo{display:grid;gap:8px;min-width:200px}
+    .acciones-modelo .btn{min-height:44px;font-size:15px;padding:10px 18px}
+    .vacio{padding:30px 0;color:var(--ruta)}
+    .vacio button{font:inherit;font-weight:700;background:none;border:0;color:var(--senal-osc);text-decoration:underline;cursor:pointer}
+
+    /* Detalle */
+    dialog{border:0;border-radius:28px;padding:0;width:min(980px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:var(--papel);color:var(--asfalto);margin:auto}
+    dialog::backdrop{background:rgba(24,32,43,.62)}
+    @media (prefers-reduced-motion:no-preference){dialog[open]{animation:abre .22s ease-out}@keyframes abre{from{opacity:0;transform:translateY(14px)}}}
+    .detalle{display:grid;grid-template-columns:1fr 1.1fr}
+    .detalle-izq{background:var(--hielo);padding:28px;display:grid;align-content:start;gap:16px}
+    .detalle-izq .foto{border-radius:18px}
+    .detalle-izq h2{font-size:clamp(34px,4vw,52px);line-height:.95;font-weight:800;font-variation-settings:var(--exp);letter-spacing:-.02em}
+    .detalle-izq p{font-size:15px;color:var(--ruta)}
+    .detalle-izq .links{display:grid;gap:6px;font-size:15px;font-weight:600}
+    .detalle-der{padding:76px 30px 30px;display:grid;gap:18px;align-content:start}
+    .cerrar{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:var(--asfalto);color:#fff;font-size:24px;line-height:1;cursor:pointer;z-index:2}
+    fieldset{border:0}
+    legend{font-weight:700;margin-bottom:10px}
+    .versiones{display:grid;gap:8px}
+    .versiones label{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--linea);border-radius:14px;cursor:pointer;font-size:15px}
+    .versiones label:has(input:checked){border-color:var(--asfalto);box-shadow:inset 0 0 0 1px var(--asfalto);background:var(--hielo)}
+    .versiones input{accent-color:var(--senal);width:18px;height:18px;flex:none}
+    .versiones .nom{flex:1}
+    .versiones .pre{font-weight:700;white-space:nowrap}
+    .cuenta-detalle{border:1px solid var(--linea)}
+    .cuenta-detalle .linea-cuenta{animation:none}
+    .cuenta-detalle .linea-cuenta .cuanto{font-size:28px}
+    .cuenta-detalle .linea-cuenta.total .cuanto{font-size:clamp(40px,5vw,56px)}
+    .nota{font-size:14px;color:var(--ruta)}
+
+    /* Financiación */
+    .financiacion{padding:80px 0}
+    .financiacion .wrap{display:grid;grid-template-columns:1fr 1.3fr;gap:56px}
+    .financiacion h2,.contacto h2{font-size:clamp(38px,5vw,64px);line-height:.95;font-weight:800;font-variation-settings:var(--cond)}
+    .financiacion .wrap>div>p{margin-top:16px;color:var(--ruta);max-width:42ch}
+    .formas{list-style:none;border-top:2px solid var(--asfalto)}
+    .formas li{display:grid;grid-template-columns:1fr 1.4fr;gap:24px;padding:22px 0;border-bottom:1px solid var(--linea)}
+    .formas h3{font-size:22px;font-variation-settings:var(--exp);font-weight:700;line-height:1.15}
+    .formas p{color:var(--ruta)}
+
+    /* Contacto */
+    .contacto{background:var(--asfalto);color:#fff;padding:80px 0;position:relative;overflow:hidden}
+    .contacto::after{content:"";position:absolute;right:-200px;top:-210px;width:420px;height:420px;border-radius:50%;border:56px solid var(--senal);opacity:.95}
+    .contacto .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.3fr 1fr;gap:56px;align-items:end}
+    .contacto p{margin-top:18px;color:#c9d4db;max-width:52ch}
+    .contacto .lema{margin-top:22px;font-size:20px;font-weight:700;font-variation-settings:var(--exp);color:#fff}
+    .contacto .btn-senal{font-size:18px;min-height:58px;padding:14px 28px}
+    .contacto .dire{font-size:15px;color:#c9d4db;margin-top:14px}
+
+    footer{background:#0f151d;color:#aab6bf;font-size:14px}
+    footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:24px 0}
+    footer a{color:#fff}
+
+    @media (max-width:980px){
+      .hero .wrap,.financiacion .wrap,.contacto .wrap{grid-template-columns:1fr;gap:36px}
+      .modelo{grid-template-columns:200px 1fr;gap:18px 24px}
+      .modelo .desglose,.modelo .acciones-modelo{grid-column:2}
+      .acciones-modelo{grid-template-columns:1fr 1fr;min-width:0}
+      .detalle{grid-template-columns:1fr}
+    }
+    @media (max-width:640px){
+      body{font-size:16px}
+      .top nav a:not(.btn){display:none}
+      .marca{font-size:16px;white-space:nowrap}
+      .linea-cuenta.total .cuanto{font-size:38px}
+      .detalle-izq .foto{aspect-ratio:16/8}
+      .detalle-der{padding-top:22px}
+      .hero{padding:40px 0 44px}
+      .cuenta{padding:24px 18px 18px;border-radius:22px}
+      .linea-cuenta{grid-template-columns:24px 1fr auto}
+      .linea-cuenta .op{font-size:24px}
+      .filtros{grid-template-columns:1fr 1fr}
+      .filtros label:first-child{grid-column:1/-1}
+      .modelo{grid-template-columns:1fr;gap:14px}
+      .modelo .desglose,.modelo .acciones-modelo{grid-column:auto}
+      .acciones-modelo{grid-template-columns:1fr}
+      .formas li{grid-template-columns:1fr;gap:6px}
+      .detalle-izq,.detalle-der{padding:22px 18px}
+      .contacto::after{width:260px;height:260px;border-width:36px;right:-110px;top:-110px}
+    }
+  </style>
 </head>
-
 <body>
-  <header>
-    <div class="container nav">
-      <a class="brand" href="#inicio">AUTOS <span>TRANSPARENTES</span></a>
-
-      <nav class="nav-links" aria-label="Navegación principal">
+  <header class="top">
+    <div class="wrap">
+      <a class="marca" href="#inicio"><i aria-hidden="true"></i>Autos Transparentes</a>
+      <nav aria-label="Navegación principal">
         <a href="#vehiculos">Vehículos</a>
         <a href="#financiacion">Financiación</a>
         <a href="#contacto">Contacto</a>
+        <a class="btn btn-wa" href="https://wa.me/5491168347348?text=Hola%20Manuel%2C%20vi%20tu%20p%C3%A1gina%20y%20quiero%20consultar%20por%20un%20Fiat%200%20km." target="_blank" rel="noopener noreferrer">WhatsApp</a>
       </nav>
     </div>
   </header>
 
   <main>
-    <!-- PORTADA -->
-
     <section class="hero" id="inicio">
-      <div class="container hero-inner">
-        <div class="hero-brand">
-          <span class="brand-name">MANUEL BOSSI · ASESORAMIENTO 0 KM</span>
-          <h1>LOS PRECIOS DE VERDAD</h1>
-          <h2>Tu próximo Fiat, sin vueltas.</h2>
-          <p class="hero-slogan">VENDEMOS AUTOS, NO PROBLEMAS.</p>
-        </div>
-
-        <p class="hero-description">
-          Una forma diferente de elegir tu próximo 0 km.
-          Conocé el precio del vehículo, qué gastos incluye y cuáles
-          se abonan al retirar. Todas las versiones en un solo lugar.
-        </p>
-
-        <a class="btn btn-gold" href="#vehiculos">Explorar modelos</a>
-
-        <div class="hero-note">
-          Atención personalizada · Venta convencional
-        </div>
-      </div>
-    </section>
-
-    <!-- VEHÍCULOS -->
-
-<section class="catalog-section" id="vehiculos"><div class="container">
-<div class="section-heading"><div><div class="eyebrow">10 modelos · 30 versiones · Fiat 0 km</div><h2>El catálogo completo.</h2></div><p>Empezá por la versión más económica de cada modelo. Abrí el detalle para comparar versiones y ver todos los importes.</p></div>
-<div class="catalog-notice"><strong>Precios de referencia al 14/12/2026 · Lista 56.</strong><p>El subtotal incluye vehículo, flete/formularios/alistamiento y patentamiento. El sellado (3%) y la primera patente se abonan al retirar y no están incluidos. La primera patente se confirma según la radicación.</p><p>Disponibilidad, color, precio y condiciones a confirmar antes de reservar. Imágenes ilustrativas: pueden corresponder a otra versión.</p></div>
-<div class="catalog-tools"><label>Buscar modelo o versión<input id="catalog-search" type="search" placeholder="Ej.: Cronos, CVT, 4x4…"></label><label>Tipo<select id="catalog-type"><option value="">Todos los modelos</option><option>Ciudad</option><option>Sedán</option><option>SUV</option><option>Híbrido</option><option>Utilitarios</option><option>Pick-ups</option></select></label><label>Ordenar<select id="catalog-sort"><option value="default">Por modelo</option><option value="low">Menor subtotal</option><option value="high">Mayor subtotal</option></select></label></div>
-<p id="catalog-count" role="status">10 modelos · 30 versiones</p><div class="catalog"><article class="car-card" data-model="0" data-cat="ciudad">
-<div class="car-image"><span class="model-tag">Fiat · Ciudad</span><img src="https://www.fiat.com.ar/content/dam/fiat/nova-home/carrossel/Jelly-mobi-2026.png" alt="Fiat Mobi, imagen ilustrativa" loading="lazy" width="640" height="400"></div>
-<div class="car-content"><h3 class="model-name">Mobi</h3><p class="model-edition">Trekking 1.0 · 0 km</p>
-<div class="street-price"><span class="label">Desde · vehículo + gastos detallados</span><strong>$ 28.408.425</strong><small>Sellado y primera patente aparte</small></div>
-<div class="price-breakdown"><div class="price-row"><span>Vehículo</span><strong>$ 26.206.651</strong></div><div class="price-row"><span>Flete, formularios y alistamiento</span><strong>$ 1.886.374</strong></div><div class="price-row"><span>Patentamiento</span><strong>$ 315.400</strong></div></div><div class="card-actions"><button type="button" class="btn btn-gold" data-open="0">Ver modelo · 1 versión</button><a class="btn btn-dark" href="https://wa.me/5491168347348?text=Hola%20Manuel%2C%20me%20interesa%20el%20Fiat%20Mobi%20Trekking%201.0.%20Vi%20el%20veh%C3%ADculo%20a%20%24%2026.206.651%20y%20el%20subtotal%20con%20flete%2Fformularios%2Falistamiento%20y%20patentamiento%20a%20%24%2028.408.425%2C%20sin%20sellado%20ni%20primera%20patente.%20%C2%BFMe%20confirm%C3%A1s%20disponibilidad%20y%20condiciones%3F" target="_blank" rel="noopener noreferrer">Consultar y negociar</a></div></div></article><article class="car-card" data-model="1" data-cat="ciudad">
-<div class="car-image"><span class="model-tag">Fiat · Ciudad</span><img src="https://www.fiat.com.ar/content/dam/fiat/nova-home/carrossel/Argo-carrusel.png" alt="Fiat Argo, imagen ilustrativa" loading="lazy" width="640" height="400"></div>
-<div class="car-content"><h3 class="model-name">Argo</h3><p class="model-edition">Drive 1.3 MT · 0 km</p>
-<div class="street-price"><span class="label">Desde · vehículo + gastos detallados</span><strong>$ 29.939.743</strong><small>Sellado y primera patente aparte</small></div>
-<div class="price-breakdown"><div class="price-row"><span>Vehículo</span><strong>$ 27.304.921</strong></div><div class="price-row"><span>Flete, formularios y alistamiento</span><strong>$ 2.249.122</strong></div><div class="price-row"><span>Patentamiento</span><strong>$ 385.700</strong></div></div><div class="card-actions"><button type="button" class="btn btn-gold" data-open="1">Ver modelo · 2 versiones</button><a class="btn btn-dark" href="https://wa.me/5491168347348?text=Hola%20Manuel%2C%20me%20interesa%20el%20Fiat%20Argo%20Drive%201.3%20MT.%20Vi%20el%20veh%C3%ADculo%20a%20%24%2027.304.921%20y%20el%20subtotal%20con%20flete%2Fformularios%2Falistamiento%20y%20patentamiento%20a%20%24%2029.939.743%2C%20sin%20sellado%20ni%20primera%20patente.%20%C2%BFMe%20confirm%C3%A1s%20disponibilidad%20y%20condiciones%3F" target="_blank" rel="noopener noreferrer">Consultar y negociar</a></div></div></article><article class="car-card" data-model="2" data-cat="sedan">
-<div class="car-image"><span class="model-tag">Fiat · Sedán</span><img src="https://www.fiat.com.ar/content/dam/fiat/nova-home/carrossel/Cronos-carrusel.png" alt="Fiat Cronos, imagen ilustrativa" loading="lazy" width="640" height="400"></div>
-<div class="car-content"><h3 class="model-name">Cronos</h3><p class="model-edition">Drive 1.3 MT · MY26 · 0 km</p>
-<div class="street-price"><span class="label">Desde · vehículo + gastos detallados</span><strong>$ 32.430.809</strong><small>Sellado y primera patente aparte</small></div>
-<div class="price-breakdown"><div class="price-row"><span>Vehículo</span><strong>$ 29.515.879</strong></div><div class="price-row"><span>Flete, formularios y alistamiento</span><strong>$ 2.483.758</strong></div><div class="price-row"><span>Patentamiento</span><strong>$ 431.172</strong></div></div><div class="card-actions"><button type="button" class="btn btn-gold" data-open="2">Ver modelo · 5 versiones</button><a class="btn btn-dark" href="https://wa.me/5491168347348?text=Hola%20Manuel%2C%20me%20interesa%20el%20Fiat%20Cronos%20Drive%201.3%20MT%20%C2%B7%20MY26.%20Vi%20el%20veh%C3%ADculo%20a%20%24%2029.515.879%20y%20el%20subtotal%20con%20flete%2Fformularios%2Falistamiento%20y%20patentamiento%20a%20%24%2032.430.809%2C%20sin%20sellado%20ni%20primera%20patente.%20%C2%BFMe%20confirm%C3%A1s%20disponibilidad%20y%20condiciones%3F" target="_blank" rel="noopener noreferrer">Consultar y negociar</a></div></div></article><article class="car-card" data-model="3" data-cat="suv">
-<div class="car-image"><span class="model-tag">Fiat · SUV</span><img src="https://www.fiat.com.ar/content/dam/fiat/nova-home/carrossel/Pulse-2025.png" alt="Fiat Pulse, imagen ilustrativa" loading="lazy" width="640" height="400"></div>
-<div class="car-content"><h3 class="model-name">Pulse</h3><p class="model-edition">Drive 1.3 MT · 0 km</p>
-<div class="street-price"><span class="label">Desde · vehículo + gastos detallados</span><strong>$ 35.271.253</strong><small>Sellado y primera patente aparte</small></div>
-<div class="price-breakdown"><div class="price-row"><span>Vehículo</span><strong>$ 32.027.207</strong></div><div class="price-row"><span>Flete, formularios y alistamiento</span><strong>$ 2.759.446</strong></div><div class="price-row"><span>Patentamiento</span><strong>$ 484.600</strong></div></div><div class="card-actions"><button type="button" class="btn btn-gold" data-open="3">Ver modelo · 5 versiones</button><a class="btn btn-dark" href="https://wa.me/5491168347348?text=Hola%20Manuel%2C%20me%20interesa%20el%20Fiat%20Pulse%20Drive%201.3%20MT.%20Vi%20el%20veh%C3%ADculo%20a%20%24%2032.027.207%20y%20el%20subtotal%20con%20flete%2Fformularios%2Falistamiento%20y%20patentamiento%20a%20%24%2035.271.253%2C%20sin%20sellado%20ni%20primera%20patente.%20%C2%BFMe%20confirm%C3%A1s%20disponibilidad%20y%20condiciones%3F" target="_blank" rel="noopener noreferrer">Consultar y negociar</a></div></div></article><article class="car-card" data-model="4" data-cat="suv">
-<div class="car-image"><span class="model-tag">Fiat · SUV</span><img src="https://www.fiat.com.ar/content/dam/fiat/nova-home/carrossel/Fatsback-2025.png" alt="Fiat Fastback, imagen ilustrativa" loading="lazy" width="640" height="400"></div>
-<div class="car-content"><h3 class="model-name">Fastback</h3><p class="model-edition">1.3 Turbo · 0 km</p>
-<div class="street-price"><span class="label">Desde · vehículo + gastos detallados</span><strong>$ 43.950.406</strong><small>Sellado y primera patente aparte</small></div>
-<div class="price-breakdown"><div class="price-row"><span>Vehículo</span><strong>$ 40.004.736</strong></div><div class="price-row"><span>Flete, formularios y alistamiento</span><strong>$ 3.347.170</strong></div><div class="price-row"><span>Patentamiento</span><strong>$ 598.500</strong></div></div><div class="card-actions"><button type="button" class="btn btn-gold" data-open="4">Ver modelo · 2 versiones</button><a class="btn btn-dark" href="https://wa.me/5491168347348?text=Hola%20Manuel%2C%20me%20interesa%20el%20Fiat%20Fastback%201.3%20Turbo.%20Vi%20el%20veh%C3%ADculo%20a%20%24%2040.004.736%20y%20el%20subtotal%20con%20flete%2Fformularios%2Falistamiento%20y%20patentamiento%20a%20%24%2043.950.406%2C%20sin%20sellado%20ni%20primera%20patente.%20%C2%BFMe%20confirm%C3%A1s%20disponibilidad%20y%20condiciones%3F" target="_blank" rel="noopener noreferrer">Consultar y negociar</a></div></div></article><article class="car-card" data-model="5" data-cat="hibrido">
-<div class="car-image"><span class="model-tag">Fiat · Híbrido</span><img src="https://www.fiat.com.ar/content/dam/fiat/nova-home/carrossel/600-Jellie-Fiat.png" alt="Fiat 600 Hybrid, imagen ilustrativa" loading="lazy" width="640" height="400"></div>
-<div class="car-content"><h3 class="model-name">600 Hybrid</h3><p class="model-edition">1.2 Naranja · venta directa · 0 km</p>
-<div class="street-price"><span class="label">Desde · vehículo + gastos detallados</span><strong>$ 35.807.951</strong><small>Sellado y primera patente aparte</small></div>
-<div class="price-breakdown"><div class="price-row"><span>Vehículo</span><strong>$ 35.314.551</strong></div><div class="price-row"><span>Patentamiento</span><strong>$ 493.400</strong></div></div><div class="card-actions"><button type="button" class="btn btn-gold" data-open="5">Ver modelo · 2 versiones</button><a class="btn btn-dark" href="https://wa.me/5491168347348?text=Hola%20Manuel%2C%20me%20interesa%20el%20Fiat%20600%20Hybrid%201.2%20Naranja%20%C2%B7%20venta%20directa.%20Vi%20el%20veh%C3%ADculo%20a%20%24%2035.314.551%20y%20el%20subtotal%20con%20patentamiento%20a%20%24%2035.807.951%2C%20sin%20sellado%20ni%20primera%20patente.%20%C2%BFMe%20confirm%C3%A1s%20disponibilidad%20y%20condiciones%3F" target="_blank" rel="noopener noreferrer">Consultar y negociar</a></div></div></article><article class="car-card" data-model="6" data-cat="utilitarios">
-<div class="car-image"><span class="model-tag">Fiat · Utilitarios</span><img src="https://www.fiat.com.ar/content/dam/fiat/nova-home/carrossel/Friorino-carrusel.png" alt="Fiat Fiorino, imagen ilustrativa" loading="lazy" width="640" height="400"></div>
-<div class="car-content"><h3 class="model-name">Fiorino</h3><p class="model-edition">Endurance 1.3 Firefly · 0 km</p>
-<div class="street-price"><span class="label">Desde · vehículo + gastos detallados</span><strong>$ 30.179.119</strong><small>Sellado y primera patente aparte</small></div>
-<div class="price-breakdown"><div class="price-row"><span>Vehículo</span><strong>$ 27.594.900</strong></div><div class="price-row"><span>Flete, formularios y alistamiento</span><strong>$ 2.203.819</strong></div><div class="price-row"><span>Patentamiento</span><strong>$ 380.400</strong></div></div><div class="card-actions"><button type="button" class="btn btn-gold" data-open="6">Ver modelo · 1 versión</button><a class="btn btn-dark" href="https://wa.me/5491168347348?text=Hola%20Manuel%2C%20me%20interesa%20el%20Fiat%20Fiorino%20Endurance%201.3%20Firefly.%20Vi%20el%20veh%C3%ADculo%20a%20%24%2027.594.900%20y%20el%20subtotal%20con%20flete%2Fformularios%2Falistamiento%20y%20patentamiento%20a%20%24%2030.179.119%2C%20sin%20sellado%20ni%20primera%20patente.%20%C2%BFMe%20confirm%C3%A1s%20disponibilidad%20y%20condiciones%3F" target="_blank" rel="noopener noreferrer">Consultar y negociar</a></div></div></article><article class="car-card" data-model="7" data-cat="pickups">
-<div class="car-image"><span class="model-tag">Fiat · Pick-ups</span><img src="https://www.fiat.com.ar/content/dam/fiat/nova-home/carrossel/Strada-carrusel.png" alt="Fiat Strada, imagen ilustrativa" loading="lazy" width="640" height="400"></div>
-<div class="car-content"><h3 class="model-name">Strada</h3><p class="model-edition">Freedom 1.3 CS · 0 km</p>
-<div class="street-price"><span class="label">Desde · vehículo + gastos detallados</span><strong>$ 34.148.583</strong><small>Sellado y primera patente aparte</small></div>
-<div class="price-breakdown"><div class="price-row"><span>Vehículo</span><strong>$ 31.363.548</strong></div><div class="price-row"><span>Flete, formularios y alistamiento</span><strong>$ 2.372.035</strong></div><div class="price-row"><span>Patentamiento</span><strong>$ 413.000</strong></div></div><div class="card-actions"><button type="button" class="btn btn-gold" data-open="7">Ver modelo · 4 versiones</button><a class="btn btn-dark" href="https://wa.me/5491168347348?text=Hola%20Manuel%2C%20me%20interesa%20el%20Fiat%20Strada%20Freedom%201.3%20CS.%20Vi%20el%20veh%C3%ADculo%20a%20%24%2031.363.548%20y%20el%20subtotal%20con%20flete%2Fformularios%2Falistamiento%20y%20patentamiento%20a%20%24%2034.148.583%2C%20sin%20sellado%20ni%20primera%20patente.%20%C2%BFMe%20confirm%C3%A1s%20disponibilidad%20y%20condiciones%3F" target="_blank" rel="noopener noreferrer">Consultar y negociar</a></div></div></article><article class="car-card" data-model="8" data-cat="pickups">
-<div class="car-image"><span class="model-tag">Fiat · Pick-ups</span><img src="https://www.fiat.com.ar/content/dam/fiat/nova-home/carrossel/fiat-toro-volcano-carrusel.png" alt="Fiat Toro, imagen ilustrativa" loading="lazy" width="640" height="400"></div>
-<div class="car-content"><h3 class="model-name">Toro</h3><p class="model-edition">Freedom 1.3 Nafta 4x2 AT6 · 0 km</p>
-<div class="street-price"><span class="label">Desde · vehículo + gastos detallados</span><strong>$ 45.410.697</strong><small>Sellado y primera patente aparte</small></div>
-<div class="price-breakdown"><div class="price-row"><span>Vehículo</span><strong>$ 41.385.654</strong></div><div class="price-row"><span>Flete, formularios y alistamiento</span><strong>$ 3.410.743</strong></div><div class="price-row"><span>Patentamiento</span><strong>$ 614.300</strong></div></div><div class="card-actions"><button type="button" class="btn btn-gold" data-open="8">Ver modelo · 3 versiones</button><a class="btn btn-dark" href="https://wa.me/5491168347348?text=Hola%20Manuel%2C%20me%20interesa%20el%20Fiat%20Toro%20Freedom%201.3%20Nafta%204x2%20AT6.%20Vi%20el%20veh%C3%ADculo%20a%20%24%2041.385.654%20y%20el%20subtotal%20con%20flete%2Fformularios%2Falistamiento%20y%20patentamiento%20a%20%24%2045.410.697%2C%20sin%20sellado%20ni%20primera%20patente.%20%C2%BFMe%20confirm%C3%A1s%20disponibilidad%20y%20condiciones%3F" target="_blank" rel="noopener noreferrer">Consultar y negociar</a></div></div></article><article class="car-card" data-model="9" data-cat="pickups">
-<div class="car-image"><span class="model-tag">Fiat · Pick-ups</span><img src="https://www.fiat.com.ar/content/dam/fiat/nova-home/carrossel/fiat_carrusel_titano.png" alt="Fiat Titano, imagen ilustrativa" loading="lazy" width="640" height="400"></div>
-<div class="car-content"><h3 class="model-name">Titano</h3><p class="model-edition">Endurance MT 4x2 · 0 km</p>
-<div class="street-price"><span class="label">Desde · vehículo + gastos detallados</span><strong>$ 45.652.411</strong><small>Sellado y primera patente aparte</small></div>
-<div class="price-breakdown"><div class="price-row"><span>Vehículo</span><strong>$ 42.029.186</strong></div><div class="price-row"><span>Flete, formularios y alistamiento</span><strong>$ 3.073.225</strong></div><div class="price-row"><span>Patentamiento</span><strong>$ 550.000</strong></div></div><div class="card-actions"><button type="button" class="btn btn-gold" data-open="9">Ver modelo · 5 versiones</button><a class="btn btn-dark" href="https://wa.me/5491168347348?text=Hola%20Manuel%2C%20me%20interesa%20el%20Fiat%20Titano%20Endurance%20MT%204x2.%20Vi%20el%20veh%C3%ADculo%20a%20%24%2042.029.186%20y%20el%20subtotal%20con%20flete%2Fformularios%2Falistamiento%20y%20patentamiento%20a%20%24%2045.652.411%2C%20sin%20sellado%20ni%20primera%20patente.%20%C2%BFMe%20confirm%C3%A1s%20disponibilidad%20y%20condiciones%3F" target="_blank" rel="noopener noreferrer">Consultar y negociar</a></div></div></article></div><p id="empty-catalog" hidden>No encontramos ese modelo o versión. Probá con otro nombre.</p>
-<noscript><p>Para comparar las 30 versiones, activá JavaScript o consultame por WhatsApp.</p></noscript></div></section>
-<dialog id="model-dialog" aria-labelledby="detail-title"><button class="dialog-close" type="button" aria-label="Cerrar detalle">×</button><div class="detail-grid"><div><img id="detail-image" alt="" width="640" height="400"><p class="detail-note">Imagen ilustrativa del modelo; puede variar según versión y color.</p><a id="official-link" class="text-link" target="_blank" rel="noopener noreferrer">Información oficial del modelo ↗</a><a id="sheet-link" class="text-link" target="_blank" rel="noopener noreferrer" hidden>Ver / descargar ficha técnica oficial ↗</a></div><div><p class="eyebrow" id="detail-category"></p><h2 id="detail-title"></h2><label class="version-label" for="version-select">Elegí tu versión <span id="upgrade-hint"></span></label><select id="version-select"></select><div id="detail-prices" aria-live="polite"></div><a id="detail-whatsapp" class="btn btn-dark" target="_blank" rel="noopener noreferrer">Consultar y negociar esta versión</a></div></div><p class="detail-note">Precios de referencia al 14/12/2026. Disponibilidad y condiciones sujetas a confirmación. Los gastos de crédito, si financiás, se suman a la operación y se cotizan por separado.</p></dialog>
-    <!-- FINANCIACIÓN -->
-
-    <section class="finance-section" id="financiacion">
-      <div class="container">
-        <div class="eyebrow">Opciones a tu medida</div>
-
-        <h2 class="finance-title">Tu operación, a tu manera.</h2>
-
-        <p class="finance-intro">
-          Consultá alternativas de financiación para tu próximo Fiat.
-          Cada operación se evalúa según el vehículo y las condiciones vigentes.
-        </p>
-
-        <div class="info-grid">
-          <div class="info-card">
-            <h3>Financiación</h3>
-            <p>
-              Consultá opciones disponibles y encontrá una alternativa
-              acorde a tu operación.
-            </p>
-          </div>
-
-          <div class="info-card">
-            <h3>Venta convencional</h3>
-            <p>
-              Asesoramiento personalizado para comprar tu 0 km
-              sin plan de ahorro.
-            </p>
-          </div>
-
-          <div class="info-card">
-            <h3>Negociación personalizada</h3>
-            <p>
-              Escribime para evaluar tu propuesta y conversar sobre el precio.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACTO -->
-
-    <section class="contact-section" id="contacto">
-      <div class="container contact-panel">
+      <div class="wrap">
         <div>
-          <div class="eyebrow">Hablemos</div>
-
-          <h2>El próximo paso<br>lo damos juntos.</h2>
-
-          <p>
-            Soy Manuel Bossi. Te asesoro en la compra de Fiat 0 km a través de AutoGenerali S.A., Casa Central, Av. Triunvirato 3470, CABA. Autos Transparentes es mi marca personal de contenido y asesoramiento.
-          </p>
+          <h1>Los precios de verdad.</h1>
+          <p class="bajada">Tu próximo Fiat, sin vueltas.</p>
+          <p class="intro">Cada versión con su cuenta completa: el precio del vehículo, el flete y los formularios, el patentamiento y lo que se paga aparte al retirar.</p>
+          <div class="acciones">
+            <a class="btn btn-senal" href="#vehiculos">Ver los 10 modelos</a>
+            <a class="btn btn-borde" href="#contacto">Hablar con Manuel</a>
+          </div>
+          <p class="quien"><strong>Manuel Bossi</strong>, asesor de Fiat 0 km en AutoGenerali S.A. Venta convencional y atención personalizada.</p>
         </div>
 
-        <a
-          class="btn btn-gold"
-          href="https://wa.me/5491168347348?text=Hola%2C%20vi%20tu%20cat%C3%A1logo%20de%20Fiat%200%20km%20y%20quiero%20conversar%20sobre%20una%20propuesta."
-          target="_blank"
-          rel="noopener noreferrer"
-        >Negociar por WhatsApp</a>
+        <section class="cuenta" aria-labelledby="cuenta-titulo" id="cuenta-portada">
+          <header><h2 id="cuenta-titulo">Fiat Mobi Trekking 1.0</h2><span>Así se arma el precio</span></header>
+          <div class="linea-cuenta"><span class="op" aria-hidden="true"></span><span class="que">Precio del vehículo</span><span class="cuanto" data-c="price">$ 26.206.651</span></div>
+          <div class="linea-cuenta"><span class="op" aria-hidden="true">+</span><span class="que">Flete, formularios y alistamiento</span><span class="cuanto" data-c="freight">$ 1.886.374</span></div>
+          <div class="linea-cuenta"><span class="op" aria-hidden="true">+</span><span class="que">Patentamiento</span><span class="cuanto" data-c="registration">$ 315.400</span></div>
+          <div class="linea-cuenta total"><span class="op" aria-hidden="true">=</span><span class="que">Subtotal</span><span class="cuanto" data-c="subtotal">$ 28.408.425</span></div>
+          <p class="aparte"><span>Al retirar, aparte: <strong>sellado <span data-c="stamp">$ 946.200</span></strong> y primera patente.</span><span>Lista 56</span></p>
+        </section>
+      </div>
+    </section>
+
+    <div class="lista-vigente">
+      <div class="wrap">
+        <span class="marca-lista"><strong>Precios de referencia al 14/12/2026, Lista 56.</strong></span>
+        <span>Disponibilidad, color y condiciones se confirman antes de reservar.</span>
+      </div>
+    </div>
+
+    <section class="catalogo" id="vehiculos">
+      <div class="wrap">
+        <div class="titulo-seccion">
+          <h2>Todos los modelos</h2>
+          <p>Cada modelo muestra su versión más económica. Abrí el detalle para comparar versiones y ver la cuenta completa.</p>
+        </div>
+
+        <div class="filtros">
+          <label>Buscar modelo o versión<input id="buscar" type="search" placeholder="Cronos, CVT, 4x4…" autocomplete="off"></label>
+          <label>Tipo<select id="tipo"><option value="">Todos</option><option>Ciudad</option><option>Sedán</option><option>SUV</option><option>Híbrido</option><option>Utilitarios</option><option>Pick-ups</option></select></label>
+          <label>Ordenar<select id="orden"><option value="default">Por modelo</option><option value="low">Menor precio</option><option value="high">Mayor precio</option></select></label>
+        </div>
+        <p id="conteo" role="status"></p>
+        <ul class="modelos" id="modelos"></ul>
+        <p class="vacio" id="vacio" hidden>Ningún modelo coincide con la búsqueda. <button type="button" id="limpiar">Ver todos</button></p>
+        <noscript><p class="vacio">Para ver los precios activá JavaScript, o escribime por WhatsApp al +54 9 11 6834-7348.</p></noscript>
+        <p class="nota" style="margin-top:18px">El subtotal incluye vehículo, flete, formularios, alistamiento y patentamiento. El sellado (3%) y la primera patente se abonan al retirar; la patente se confirma según la radicación. Imágenes ilustrativas: pueden corresponder a otra versión.</p>
+      </div>
+    </section>
+
+    <section class="financiacion" id="financiacion">
+      <div class="wrap">
+        <div>
+          <h2>Tu operación, a tu manera.</h2>
+          <p>Cada operación se evalúa según el vehículo y las condiciones vigentes. Si financiás, los gastos del crédito se cotizan por separado.</p>
+        </div>
+        <ul class="formas">
+          <li><h3>Financiación</h3><p>Te paso las opciones disponibles para tu versión y armamos la que mejor se adapte a tu operación.</p></li>
+          <li><h3>Venta convencional</h3><p>Comprás tu 0 km directo, sin plan de ahorro, con asesoramiento en cada paso.</p></li>
+          <li><h3>Negociación personalizada</h3><p>Escribime con tu propuesta y conversamos el precio.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="contacto" id="contacto">
+      <div class="wrap">
+        <div>
+          <h2>El próximo paso lo damos juntos.</h2>
+          <p>Soy Manuel Bossi. Te asesoro en la compra de tu Fiat 0 km a través de AutoGenerali S.A. Autos Transparentes es mi marca personal de contenido y asesoramiento.</p>
+          <p class="lema">Vendemos autos, no problemas.</p>
+        </div>
+        <div>
+          <a class="btn btn-senal" href="https://wa.me/5491168347348?text=Hola%2C%20vi%20tu%20cat%C3%A1logo%20de%20Fiat%200%20km%20y%20quiero%20conversar%20sobre%20una%20propuesta." target="_blank" rel="noopener noreferrer">Escribime por WhatsApp</a>
+          <p class="dire">AutoGenerali S.A., Casa Central<br>Av. Triunvirato 3470, CABA</p>
+        </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="container footer-inner">
-      <span class="footer-brand">AUTOS TRANSPARENTES</span>
-      <span>
-        Precios y condiciones sujetos a confirmación al momento de la operación.
-        <a href="privacidad.html" style="color:#f0d29a; margin-left:12px; text-decoration:underline;">Política de privacidad</a>
-      </span>
+    <div class="wrap">
+      <span>Autos Transparentes · Manuel Bossi</span>
+      <span>Precios y condiciones sujetos a confirmación al momento de la operación. <a href="privacidad.html">Política de privacidad</a></span>
     </div>
   </footer>
+
+  <dialog id="detalle" aria-labelledby="det-titulo">
+    <button class="cerrar" type="button" aria-label="Cerrar">×</button>
+    <div class="detalle">
+      <div class="detalle-izq">
+        <div class="foto"><img id="det-img" alt="" width="640" height="400"></div>
+        <div>
+          <p id="det-tipo"></p>
+          <h2 id="det-titulo"></h2>
+        </div>
+        <div class="links">
+          <a id="det-oficial" target="_blank" rel="noopener noreferrer">Información oficial del modelo</a>
+          <a id="det-ficha" target="_blank" rel="noopener noreferrer" hidden>Ficha técnica oficial (PDF)</a>
+        </div>
+        <p>Imagen ilustrativa; puede variar según versión y color.</p>
+      </div>
+      <div class="detalle-der">
+        <fieldset>
+          <legend id="det-leyenda">Elegí la versión</legend>
+          <div class="versiones" id="det-versiones"></div>
+        </fieldset>
+        <section class="cuenta cuenta-detalle" aria-label="Cuenta de la versión elegida" id="det-cuenta"></section>
+        <a id="det-wa" class="btn btn-wa" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>Consultar esta versión</a>
+        <p class="nota">Precios de referencia al 14/12/2026. Disponibilidad y condiciones sujetas a confirmación.</p>
+      </div>
+    </div>
+  </dialog>
+
 <script>
 const MODELS=[{"name":"Mobi","image":"https://www.fiat.com.ar/content/dam/fiat/nova-home/carrossel/Jelly-mobi-2026.png","url":"https://mobi.fiat.com.ar/","category":"Ciudad","variants":[{"model":"Mobi","version":"Trekking 1.0","code":"341AB10","listPrice":31540000,"price":26206651,"registration":315400,"freight":1886374}]},{"name":"Argo","image":"https://www.fiat.com.ar/content/dam/fiat/nova-home/carrossel/Argo-carrusel.png","url":"https://argo.fiat.com.ar/","category":"Ciudad","variants":[{"model":"Argo","version":"Drive 1.3 MT","code":"358AF21","listPrice":38570000,"price":27304921,"registration":385700,"freight":2249122},{"model":"Argo","version":"Drive 1.3 CVT","code":"358AFK1","listPrice":40220000,"price":30308638,"registration":402200,"freight":2334262}]},{"name":"Cronos","image":"https://www.fiat.com.ar/content/dam/fiat/nova-home/carrossel/Cronos-carrusel.png","url":"https://cronos.fiat.com.ar/","category":"Sedán","variants":[{"model":"Cronos","version":"Drive 1.3 MT · MY26","code":"359AF21","listPrice":43117200,"price":29515879,"registration":431172,"freight":2483758},{"model":"Cronos","version":"Drive 1.3 Plus MT · MY27","code":"359AK21","listPrice":43220000,"price":30879147,"registration":432200,"freight":2489062},{"model":"Cronos","version":"Like 1.3 MT · MY27","code":"359AL21","listPrice":39680000,"price":31129653,"registration":396800,"freight":2306398},{"model":"Cronos","version":"Drive 1.3 CVT · MY27","code":"359AFK1","listPrice":48460000,"price":32948273,"registration":484600,"freight":2759446},{"model":"Cronos","version":"Precision 1.3 CVT · MY27","code":"359AHK1","listPrice":49020000,"price":33531428,"registration":490200,"freight":2788342}]},{"name":"Pulse","image":"https://www.fiat.com.ar/content/dam/fiat/nova-home/carrossel/Pulse-2025.png","url":"https://pulse.fiat.com.ar/","category":"SUV","variants":[{"model":"Pulse","version":"Drive 1.3 MT","code":"363BM41","listPrice":48460000,"price":32027207,"registration":484600,"freight":2759446},{"model":"Pulse","version":"Drive 1.3 CVT","code":"363BN61","listPrice":49150000,"price":33588744,"registration":491500,"freight":2795050},{"model":"Pulse","version":"Impetus 1.0 Turbo CVT","code":"363BR21","listPrice":53320000,"price":38881660,"registration":533200,"freight":3010222},{"model":"Pulse","version":"Audace 1.0 Turbo CVT","code":"363BP21","listPrice":51550000,"price":40794174,"registration":515500,"freight":2918890},{"model":"Pulse","version":"Abarth Turbo 270 AT6","code":"363BSY1","listPrice":54310000,"price":41460918,"registration":543100,"freight":3061306}]},{"name":"Fastback","image":"https://www.fiat.com.ar/content/dam/fiat/nova-home/carrossel/Fatsback-2025.png","url":"https://fastback.fiat.com.ar/","category":"SUV","variants":[{"model":"Fastback","version":"1.3 Turbo","code":"376BM81","listPrice":59850000,"price":40004736,"registration":598500,"freight":3347170},{"model":"Fastback","version":"Abarth 1.3 Turbo","code":"376BN81","listPrice":60310000,"price":42329436,"registration":603100,"freight":3370906}]},{"name":"600 Hybrid","image":"https://www.fiat.com.ar/content/dam/fiat/nova-home/carrossel/600-Jellie-Fiat.png","url":"https://600.fiat.com.ar/","category":"Híbrido","variants":[{"model":"600 Hybrid","version":"1.2 Naranja · venta directa","code":"364B242","listPrice":49340000,"price":35314551,"registration":493400,"freight":0},{"model":"600 Hybrid","version":"1.2 · precio con financiación","code":"364B242","listPrice":49340000,"price":39261751,"registration":493400,"freight":0}]},{"name":"Fiorino","image":"https://www.fiat.com.ar/content/dam/fiat/nova-home/carrossel/Friorino-carrusel.png","url":"https://fiorino.fiat.com.ar/","category":"Utilitarios","variants":[{"model":"Fiorino","version":"Endurance 1.3 Firefly","code":"2654PN1","listPrice":38040000,"price":27594900,"registration":380400,"freight":2203819}],"sheet":"https://fiorino.fiat.com.ar/content/dam/fiat/argentina/ficha-tecnica/FT_Fiorino_MY27.pdf"},{"name":"Strada","image":"https://www.fiat.com.ar/content/dam/fiat/nova-home/carrossel/Strada-carrusel.png","url":"https://nuevastrada.fiat.com.ar/","category":"Pick-ups","variants":[{"model":"Strada","version":"Freedom 1.3 CS","code":"281CKV1","listPrice":41300000,"price":31363548,"registration":413000,"freight":2372035},{"model":"Strada","version":"Freedom 1.3 CD","code":"281DKV1","listPrice":48820000,"price":32681108,"registration":488200,"freight":2760067},{"model":"Strada","version":"Volcano 1.3 CD CVT","code":"281DLW1","listPrice":51100000,"price":34880914,"registration":511000,"freight":2877715},{"model":"Strada","version":"Ultra 1.0 CD CVT","code":"281DMX1","listPrice":57060000,"price":36511481,"registration":570600,"freight":3185251}]},{"name":"Toro","image":"https://www.fiat.com.ar/content/dam/fiat/nova-home/carrossel/fiat-toro-volcano-carrusel.png","url":"https://toro.fiat.com.ar/","category":"Pick-ups","variants":[{"model":"Toro","version":"Freedom 1.3 Nafta 4x2 AT6","code":"2265R92","listPrice":61430000,"price":41385654,"registration":614300,"freight":3410743},{"model":"Toro","version":"Volcano 1.3 Nafta 4x2 AT6","code":"2265S92","listPrice":66300000,"price":45626000,"registration":663000,"freight":3662035},{"model":"Toro","version":"Volcano 2.2 Multijet 4x4 AT9","code":"2265ST2","listPrice":69390000,"price":54069267,"registration":693900,"freight":3821479}]},{"name":"Titano","image":"https://www.fiat.com.ar/content/dam/fiat/nova-home/carrossel/fiat_carrusel_titano.png","url":"https://titano.fiat.com.ar/","category":"Pick-ups","variants":[{"model":"Titano","version":"Endurance MT 4x2","code":"5791C43","listPrice":55000000,"price":42029186,"registration":550000,"freight":3073225},{"model":"Titano","version":"Freedom 4WD MT","code":"5791H53","listPrice":72080000,"price":48694892,"registration":720800,"freight":3954553},{"model":"Titano","version":"Freedom Plus 4WD AT8","code":"5791H63","listPrice":72510000,"price":54438535,"registration":725100,"freight":3976741},{"model":"Titano","version":"Endurance 4WD MT","code":"5791C53","listPrice":65470000,"price":55187529,"registration":654700,"freight":3613477},{"model":"Titano","version":"Ranch 4WD AT8","code":"5791N63","listPrice":75990000,"price":56715938,"registration":759900,"freight":4156309}]}];
+const WA='https://wa.me/5491168347348?text=';
 const money=n=>new Intl.NumberFormat('es-AR',{style:'currency',currency:'ARS',maximumFractionDigits:0}).format(n);
 const subtotal=v=>v.price+v.freight+v.registration;
-const row=(a,b)=>`<div class="price-row"><span>${a}</span><strong>${money(b)}</strong></div>`;
-const dialog=document.getElementById('model-dialog');let currentModel=0;let opener=null;
-function renderVersion(){const m=MODELS[currentModel],v=m.variants[Number(document.getElementById('version-select').value)];document.getElementById('detail-prices').innerHTML=row('Precio del vehículo',v.price)+(v.freight?row('Flete, formularios y alistamiento',v.freight):'')+row('Patentamiento',v.registration)+`<div class="detail-total">Subtotal · vehículo + gastos detallados<strong>${money(subtotal(v))}</strong><small>No incluye sellado ni primera patente.</small></div><div class="excluded"><strong>Se abonan al retirar, por separado:</strong><p>Sellado de referencia (3%): ${money(Math.round(v.listPrice*0.03))}</p><p>Primera patente: a confirmar según radicación.</p></div>`;document.getElementById('detail-whatsapp').href='https://wa.me/5491168347348?text='+encodeURIComponent(`Hola Manuel, me interesa el Fiat ${m.name} ${v.version}. Vi el vehículo a ${money(v.price)} y el subtotal con ${v.freight?'flete/formularios/alistamiento y patentamiento':'patentamiento'} a ${money(subtotal(v))}, sin sellado ni primera patente. ¿Me confirmás disponibilidad y condiciones?`);}
-function openModel(index,button){currentModel=index;opener=button;const m=MODELS[index];document.getElementById('detail-title').textContent='Fiat '+m.name;document.getElementById('detail-category').textContent=m.category+' · 0 km';document.getElementById('detail-image').src=m.image;document.getElementById('detail-image').dataset.cat=({'Ciudad':'ciudad','Sedán':'sedan','SUV':'suv','Híbrido':'hibrido','Utilitarios':'utilitarios','Pick-ups':'pickups'})[m.category]||'';document.getElementById('detail-image').alt='Fiat '+m.name;document.getElementById('official-link').href=m.url;const sheet=document.getElementById('sheet-link');sheet.hidden=!m.sheet;if(m.sheet)sheet.href=m.sheet;document.getElementById('upgrade-hint').textContent=m.variants.length>1?'Compará y mejorá la versión':'Versión disponible en la lista';const select=document.getElementById('version-select');select.replaceChildren(...m.variants.map((v,i)=>new Option(v.version+' · '+money(subtotal(v)),i)));renderVersion();dialog.showModal();}
-document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>openModel(Number(b.dataset.open),b)));
-document.getElementById('version-select').addEventListener('change',renderVersion);
-document.querySelector('.dialog-close').addEventListener('click',()=>dialog.close());dialog.addEventListener('close',()=>opener?.focus());dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
-const normalized=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-function filterCatalog(){const term=normalized(document.getElementById('catalog-search').value.trim()),type=document.getElementById('catalog-type').value,sort=document.getElementById('catalog-sort').value;let shown=0,versions=0;const cards=[...document.querySelectorAll('[data-model]')];cards.forEach(c=>{const m=MODELS[Number(c.dataset.model)];c.hidden=!(normalized(m.name+' '+m.variants.map(v=>v.version).join(' ')).includes(term)&&(!type||m.category===type));if(!c.hidden){shown++;versions+=m.variants.length;}});cards.sort((a,b)=>{const ia=Number(a.dataset.model),ib=Number(b.dataset.model);return sort==='default'?ia-ib:(subtotal(MODELS[ia].variants[0])-subtotal(MODELS[ib].variants[0]))*(sort==='high'?-1:1);}).forEach(c=>document.querySelector('.catalog').append(c));document.getElementById('catalog-count').textContent=`${shown} ${shown===1?'modelo':'modelos'} · ${versions} ${versions===1?'versión':'versiones'}`;document.getElementById('empty-catalog').hidden=shown>0;}
-document.getElementById('catalog-search').addEventListener('input',filterCatalog);document.getElementById('catalog-type').addEventListener('change',filterCatalog);document.getElementById('catalog-sort').addEventListener('change',filterCatalog);
-document.querySelectorAll('.car-image img').forEach(img=>img.addEventListener('error',()=>{img.hidden=true;const t=document.createElement('p');t.className='image-unavailable';t.textContent=img.alt.split(',')[0]+' · Imagen no disponible';img.parentElement.classList.add('image-failed');img.parentElement.append(t);},{once:true}));
+const stamp=v=>Math.round(v.listPrice*0.03);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const waText=(m,v)=>WA+encodeURIComponent(`Hola Manuel, me interesa el Fiat ${m.name} ${v.version}. Vi el vehículo a ${money(v.price)} y el subtotal con ${v.freight?'flete/formularios/alistamiento y patentamiento':'patentamiento'} a ${money(subtotal(v))}, sin sellado ni primera patente. ¿Me confirmás disponibilidad y condiciones?`);
+const waIcon=document.querySelector('#det-wa svg').outerHTML;
+
+/* Portada: la cuenta del modelo más económico */
+(()=>{const m=MODELS[0],v=m.variants[0],box=document.getElementById('cuenta-portada');
+  box.querySelector('h2').textContent=`Fiat ${m.name} ${v.version}`;
+  const vals={price:v.price,freight:v.freight,registration:v.registration,subtotal:subtotal(v),stamp:stamp(v)};
+  box.querySelectorAll('[data-c]').forEach(el=>el.textContent=money(vals[el.dataset.c]));})();
+
+/* Catálogo */
+const lista=document.getElementById('modelos');
+lista.innerHTML=MODELS.map((m,i)=>{const v=m.variants[0],n=m.variants.length;return `<li class="modelo" data-i="${i}">
+  <div class="foto"><img src="${esc(m.image)}" alt="Fiat ${esc(m.name)}" loading="lazy" width="640" height="400"></div>
+  <div><h3>${esc(m.name)}</h3><p class="tipo">${esc(m.category)} · ${n} ${n===1?'versión':'versiones'}</p><p class="version-base">Desde ${esc(v.version)}</p></div>
+  <div class="desglose"><div><span>Vehículo</span><b>${money(v.price)}</b></div>${v.freight?`<div><span>Flete y formularios</span><b>${money(v.freight)}</b></div>`:''}<div><span>Patentamiento</span><b>${money(v.registration)}</b></div><div class="sub"><span>Subtotal</span><b>${money(subtotal(v))}</b></div></div>
+  <div class="acciones-modelo"><button type="button" class="btn btn-senal" data-abrir="${i}">${n===1?'Ver la cuenta':'Comparar versiones'}</button><a class="btn btn-wa" href="${waText(m,v)}" target="_blank" rel="noopener noreferrer">${waIcon}Consultar</a></div>
+</li>`}).join('');
+lista.querySelectorAll('img').forEach(img=>img.addEventListener('error',()=>{const s=document.createElement('span');s.className='sin-foto';s.textContent=img.alt;img.replaceWith(s);},{once:true}));
+
+function filtrar(){const t=norm(document.getElementById('buscar').value.trim()),tipo=document.getElementById('tipo').value,orden=document.getElementById('orden').value;let mods=0,vers=0;
+  const items=[...lista.children];
+  items.forEach(li=>{const m=MODELS[+li.dataset.i];li.hidden=!(norm(m.name+' '+m.variants.map(v=>v.version).join(' ')).includes(t)&&(!tipo||m.category===tipo));if(!li.hidden){mods++;vers+=m.variants.length;}});
+  items.sort((a,b)=>{const ia=+a.dataset.i,ib=+b.dataset.i;return orden==='default'?ia-ib:(subtotal(MODELS[ia].variants[0])-subtotal(MODELS[ib].variants[0]))*(orden==='high'?-1:1);}).forEach(li=>lista.append(li));
+  document.getElementById('conteo').textContent=`${mods} ${mods===1?'modelo':'modelos'}, ${vers} ${vers===1?'versión':'versiones'}`;
+  document.getElementById('vacio').hidden=mods>0;}
+['buscar','tipo','orden'].forEach(id=>document.getElementById(id).addEventListener(id==='buscar'?'input':'change',filtrar));
+document.getElementById('limpiar').addEventListener('click',()=>{document.getElementById('buscar').value='';document.getElementById('tipo').value='';filtrar();document.getElementById('buscar').focus();});
+filtrar();
+
+/* Detalle */
+const dlg=document.getElementById('detalle');let actual=0,origen=null;
+const fila=(op,que,val,cls='')=>`<div class="linea-cuenta ${cls}"><span class="op" aria-hidden="true">${op}</span><span class="que">${que}</span><span class="cuanto">${money(val)}</span></div>`;
+function pintar(){const m=MODELS[actual],v=m.variants[+document.querySelector('input[name=ver]:checked').value];
+  document.getElementById('det-cuenta').innerHTML=`<header><h2>${esc(v.version)}</h2><span>Lista 56</span></header>`+fila('','Precio del vehículo',v.price)+(v.freight?fila('+','Flete, formularios y alistamiento',v.freight):'')+fila('+','Patentamiento',v.registration)+fila('=','Subtotal',subtotal(v),'total')+`<p class="aparte"><span>Al retirar, aparte: <strong>sellado ${money(stamp(v))}</strong> y primera patente (según radicación).</span></p>`;
+  document.getElementById('det-wa').href=waText(m,v);}
+function abrir(i,btn){actual=i;origen=btn;const m=MODELS[i];
+  document.getElementById('det-titulo').textContent='Fiat '+m.name;
+  document.getElementById('det-tipo').textContent=m.category+', 0 km';
+  const img=document.getElementById('det-img');img.hidden=false;img.src=m.image;img.alt='Fiat '+m.name;
+  document.getElementById('det-oficial').href=m.url;
+  const f=document.getElementById('det-ficha');f.hidden=!m.sheet;if(m.sheet)f.href=m.sheet;
+  document.getElementById('det-leyenda').textContent=m.variants.length>1?`Elegí entre ${m.variants.length} versiones`:'Versión disponible';
+  document.getElementById('det-versiones').innerHTML=m.variants.map((v,j)=>`<label><input type="radio" name="ver" value="${j}" ${j?'':'checked'}><span class="nom">${esc(v.version)}</span><span class="pre">${money(subtotal(v))}</span></label>`).join('');
+  pintar();dlg.showModal();}
+document.getElementById('det-img').addEventListener('error',e=>{e.target.hidden=true;});
+document.getElementById('det-versiones').addEventListener('change',pintar);
+lista.addEventListener('click',e=>{const b=e.target.closest('[data-abrir]');if(b)abrir(+b.dataset.abrir,b);});
+dlg.querySelector('.cerrar').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('close',()=>origen?.focus());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
 </script>
 </body>
 </html>
-
