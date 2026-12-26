@@ -125,7 +125,7 @@
     .ficha{width:min(100%,21rem)}
     .ficha .nombre{font-weight:650;font-size:1.06rem}
     .ficha .monto{font-size:clamp(2rem,2.9vw,3.2rem);font-weight:700;letter-spacing:-.035em;line-height:1.1}
-    .ficha .que{font-size:.94rem}
+    .ficha .que{font-size:1rem}
     .ficha .acciones{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
     .portada .principal{background:var(--tinta);color:#fff}
     .portada.clara .principal{background:#fff;color:var(--noche)}
@@ -138,7 +138,10 @@
     @media (hover:hover){.pausa:hover{background:#fff}}
     .pausa svg{width:1.1rem;height:1.1rem}
 
-    .ficha .falta{font-size:.875rem}
+    .ficha .falta{font-size:.94rem;margin-top:.15rem}
+    @media (min-width:51.3125em){.ficha .que,.ficha .falta{max-width:17.5rem}}
+    @media (min-width:80em){.ficha .falta{max-width:20rem}}
+    @media (orientation:landscape) and (max-width:64em),(orientation:landscape) and (max-height:480px){.ficha .que,.ficha .falta{max-width:14rem;font-size:.9rem}}
     @media (min-width:51.3125em) and (max-height:720px) and (orientation:landscape){
       .top .caja{min-height:3.1rem}
       .portada{min-height:30.2rem}
@@ -407,6 +410,7 @@
       .portada .lema{max-width:15em}
       .lienzo img{-webkit-mask-image:linear-gradient(transparent,#000 17%);mask-image:linear-gradient(transparent,#000 17%)}
       .contacto img{aspect-ratio:16/9}
+      h2{font-size:3rem}
       .det-izq img,.una .det-izq img{aspect-ratio:16/9;object-position:50% 66%;margin-top:0;-webkit-mask-image:linear-gradient(transparent,#000 5%);mask-image:linear-gradient(transparent,#000 5%)}
     }
     /* Teléfonos bajos: el precio y los botones entran sin deslizar */
@@ -448,11 +452,12 @@
       .comparar tfoot td{min-width:0}
       .comparar tfoot .btn{max-width:100%;padding-inline:1rem}
       .comparar .fuerte td{font-size:1.35rem;overflow-wrap:anywhere}
-      .comparar select.campo{font-size:.92rem;padding-inline:.55rem 1.3rem;background-size:.85rem;background-position:right .3rem center}
+      .comparar select.campo{font-size:.86rem;letter-spacing:-.015em;padding-inline:.5rem 1.15rem;background-size:.85rem;background-position:right .3rem center}
     }
     @media (max-width:38.75em){
       .modelo,.modelo.grande{grid-column:1/-1}
       .modelo.media{grid-column:span 3}
+      .modelo .pie>div{flex-basis:5.5rem}
       .media .foto{aspect-ratio:4/3}
       .media .foto img{object-position:50% 100%}
       .modelo.media h3{font-size:1.35rem}
@@ -471,7 +476,8 @@
       .foto{aspect-ratio:16/10}
       .modelos{row-gap:1.9rem}
       .modelo .btn,.modelo .enlace{flex:1;justify-content:center}
-      .chips{gap:.4rem}
+      .chips{gap:.4rem;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--margen)*-1);padding:4px var(--margen);scroll-padding-inline:var(--margen);max-width:none}
+      .chips button{flex:none}
       .chips button{padding-inline:.9rem}
       .filtros,.buscar{width:100%}
       .buscar{display:grid;grid-template-columns:1fr 1fr}
@@ -483,6 +489,7 @@
     }
     /* En el celular el detalle sube desde abajo, como una hoja */
     @media (max-width:38.75em){
+      .det-izq img,.una .det-izq img{aspect-ratio:3/2;object-position:50% 78%;margin-top:-1rem}
       .det-izq::before{content:"";position:absolute;z-index:2;top:.55rem;left:50%;width:2.6rem;height:.28rem;margin-left:-1.3rem;border-radius:9px;background:currentColor;opacity:.45}
       dialog{overscroll-behavior:contain;width:100%;max-width:none;max-height:94dvh;margin:auto 0 0;border-radius:1.5rem 1.5rem 0 0;opacity:1;scale:1;translate:0 100%}
       @starting-style{dialog[open]{opacity:1;scale:1;translate:0 100%}}
@@ -504,12 +511,12 @@
       .menu summary{width:2.6rem}
       .ficha .acciones .btn{padding-inline:.6rem}
       .cobro{flex-wrap:wrap}
-      .buscar{grid-template-columns:1fr}
       .modelo.media .acciones{flex-wrap:wrap}
       .cobro .btn{padding-inline:1rem}
       .cobro strong{font-size:1.35rem}
       .comparar tbody td{font-size:.95rem}
     }
+    @media (max-width:20.5em){.buscar{grid-template-columns:minmax(0,1fr)}}
     @media (max-width:17em){.modelo.media{grid-column:1/-1}}
     @media (forced-colors:active){
       .chips button,#det-comparar,.pausa,.cerrar,.menu summary{border:1px solid ButtonText}
@@ -529,7 +536,9 @@
     ::view-transition-new(*):only-child{animation-delay:.08s;animation-duration:.24s}
     .modelo .pie,.modelo .acciones{view-transition-class:texto}
     ::view-transition-old(*.texto){animation:asoma .08s reverse both;width:auto;height:auto}
-    ::view-transition-new(*.texto){animation:asoma .2s .11s both;width:auto;height:auto}
+    ::view-transition-old(lista){animation:asoma .12s reverse both;height:auto}
+    ::view-transition-new(lista){animation:asoma .22s .1s both;height:auto}
+    ::view-transition-new(*.texto){animation:asoma .18s .18s both;width:auto;height:auto}
     /* La foto de la tarjeta se convierte en la del detalle */
     ::view-transition-group(foto){overflow:clip;border-radius:1.4rem;z-index:2}
     ::view-transition-image-pair(foto){isolation:auto}
@@ -542,9 +551,16 @@
     @keyframes crece{from{opacity:0;transform:scale(.86)}45%{opacity:1}}
     .cierra::view-transition-old(root),.cierra::view-transition-old(hoja){z-index:1}
     .cierra::view-transition-old(root){animation:asoma .3s reverse both}
-    .cierra::view-transition-old(hoja){animation:asoma .16s reverse both}
+    .cierra::view-transition-old(hoja){animation:asoma .08s reverse both}
     /* Las versiones y los importes entran cuando la foto ya se acomodó */
-    .abre .det-der>*{animation:asoma .2s .1s both}
+    .abre .det-der>*{animation:asoma .18s .22s both}
+    /* Si el panel entra entero, la foto pasa por debajo de él */
+    .panel .det-der{view-transition-name:panel;background:var(--papel);border-radius:0 1.4rem 1.4rem 0}
+    .panel .det-der>*{animation:none}
+    .panel .cerrar{view-transition-name:cerrar}
+    ::view-transition-group(panel){z-index:3}
+    ::view-transition-group(cerrar){z-index:4}
+    .panel::view-transition-new(panel),.panel::view-transition-new(cerrar){animation:asoma .18s .06s both}
     .cierra::view-transition-group(*){animation-duration:.26s}
     @keyframes asoma{from{opacity:0}}
     .abre dialog,.abre dialog::backdrop,.cierra dialog,.cierra dialog::backdrop{transition:none}
@@ -964,7 +980,23 @@ let dialogoAbierto = false,
     const a = p.animate([{ clipPath: corte(k) }, { clipPath: corte(1) }], o);
     const b = sec.animate([{ '--x': (atras ? k : 1 - k) * w + 'px' }, { '--x': (atras ? w : 0) + 'px' }], o);
     // Precio y botones cambian cuando el borde de la pared les pasa por encima
-    const cruce = ms * (movil.matches ? 0.45 : atras ? 0.34 : 0.66);
+    const c = ficha.getBoundingClientRect(),
+      medio = (c.left + Math.min(c.width, 336) / 2) / w,
+      meta = atras ? medio : 1 - medio;
+    let t0 = 0,
+      t9 = ms;
+    if (ms) {
+      a.pause();
+      for (let n = 0; n < 9; n++) {
+        const t = (t0 + t9) / 2;
+        a.currentTime = t;
+        if (k + (1 - k) * a.effect.getComputedTiming().progress < meta) t0 = t;
+        else t9 = t;
+      }
+      a.currentTime = 0;
+      a.play();
+    }
+    const cruce = t9;
     curso = [a, b];
     const t1 = setTimeout(() => sec.classList.add('pasa'), Math.max(0, cruce - 130)),
       t2 = setTimeout(() => {
@@ -1331,8 +1363,19 @@ function entender(p) {
 /* "35 millones", "menos de 35", "$35.000.000" y "barato" también se entienden */
 function presupuesto(texto) {
   let tope = 0,
+    piso = 0,
     barato = false;
   const t = norm(texto)
+    .replace(/\$?\s*\b(\d{2,3})[.,]000[.,]000\b/g, '$1 millones')
+    .replace(/\bentre\s+(\d{2,3})\s*(?:millones|palos|m)?\s+y\s+(\d{2,3})\s*(?:millones|palos|m)?\b/g, (_, a, b) => {
+      piso = Math.min(a, b);
+      tope = Math.max(a, b);
+      return ' ';
+    })
+    .replace(/\b(?:desde|mas de)\s+(\d{2,3})\s*(?:millones|palos|m)?\b/g, (_, a) => {
+      piso = +a;
+      return ' ';
+    })
     .replace(/\$?\s*\b(\d{2})[.,]?(\d{3})[.,]?(\d{3})\b/g, (_, a, b) => {
       tope = +a + b / 1000;
       return ' ';
@@ -1352,17 +1395,36 @@ function presupuesto(texto) {
       barato = true;
       return ' ';
     });
-  if (tope || barato) return { texto: t.replace(/\b(hasta|menos de|menos|maximo|max|por|pesos)\b/g, ' '), tope, barato };
-  return { texto, tope, barato };
+  if (tope || piso || barato)
+    return { texto: t.replace(/\b(hasta|menos de|menos|maximo|max|por|pesos)\b/g, ' '), tope, piso, barato };
+  return { texto, tope, piso, barato };
 }
+/* Palabras de relleno: "quiero un cronos", "el auto más barato" */
+const RELLENO = new Set(
+  'a al algo algun alguna auto autos busco coche coches como con cual cuales cuanto cuesta de del el en es esta hay la las lo los me mi modelo modelos necesito nueva nuevo para por precio precios que quiero quisiera sale tenes tienen un una unas unos vale valor vehiculo vehiculos ver y'.split(
+    ' ',
+  ),
+);
 function pintarLista() {
   const pide = presupuesto($('buscar').value),
     tope = (pide.tope || +$('hasta').value) * 1e6,
-    o = pide.barato ? 'low' : $('orden').value;
-  let pal = limpio(pide.texto).split(' ').filter(Boolean).map(entender),
-    vs = 0,
+    piso = pide.piso * 1e6,
+    o = ordenDe(pide);
+  let vs = 0,
     sinCaja = false;
-  const filtrar = (ps, ok = () => true) =>
+  // "cronos o argo" son dos búsquedas a la vez
+  let grupos = limpio(pide.texto)
+      .split(/\bo\b/)
+      .map(g =>
+        g
+          .split(' ')
+          .filter(p => p && !RELLENO.has(p))
+          .map(entender),
+      )
+      .filter(g => g.length),
+    pal = grupos.flat();
+  const coincide = (t, gs) => !gs.length || gs.some(g => g.every(p => t.includes(' ' + p)));
+  const filtrar = (gs, ok = () => true) =>
     MODELS.map((m, i) => i).filter(i => {
       const m = MODELS[i];
       if (tipo && !tiposDe(m).includes(tipo)) return false;
@@ -1370,7 +1432,9 @@ function pintarLista() {
         .map((v, j) => j)
         .filter(j => {
           const t = textoDe(m, m.variants[j]);
-          return (!tope || subtotal(m.variants[j]) <= tope) && ok(m.variants[j]) && ps.every(p => t.includes(' ' + p));
+          return (
+            (!tope || subtotal(m.variants[j]) <= tope) && subtotal(m.variants[j]) >= piso && ok(m.variants[j]) && coincide(t, gs)
+          );
         });
       if (!js.length) return false;
       vs += js.length;
@@ -1378,12 +1442,13 @@ function pintarLista() {
       elegida[i] = js.reduce((a, j) => (subtotal(m.variants[j]) < subtotal(m.variants[a]) ? j : a));
       return true;
     });
-  let is = filtrar(pal);
+  let is = filtrar(grupos);
   // La lista no aclara la caja de todas las versiones: antes que decir que no hay, se muestran esas
   const caja = p => p === 'automatico' || p === 'manual';
   if (!is.length && pal.some(caja) && pal.some(p => !caja(p))) {
-    pal = pal.filter(p => !caja(p));
-    is = filtrar(pal, v => !/caja/.test(explica(v)));
+    grupos = grupos.map(g => g.filter(p => !caja(p)));
+    pal = grupos.flat();
+    is = filtrar(grupos, v => !/caja/.test(explica(v)));
     sinCaja = is.length > 0;
   }
   // Lo que se busca puede estar en otro tipo: antes que decir que no hay, se busca en todos
@@ -1391,20 +1456,20 @@ function pintarLista() {
   if (!is.length && tipo && pal.length) {
     afuera = tipo;
     tipo = '';
-    is = filtrar(pal);
+    is = filtrar(grupos);
     if (!is.length) {
       tipo = afuera;
       afuera = '';
     }
   }
-  const resto = pal.filter(p => !caja(p)),
+  const resto = grupos.map(g => g.filter(p => !caja(p))),
     dudosos =
       !sinCaja && pal.some(caja)
         ? MODELS.filter(
             (m, i) =>
               !is.includes(i) &&
               (!tipo || tiposDe(m).includes(tipo)) &&
-              m.variants.some(v => !/caja/.test(explica(v)) && resto.every(p => textoDe(m, v).includes(' ' + p))),
+              m.variants.some(v => !/caja/.test(explica(v)) && coincide(textoDe(m, v), resto)),
           )
             .map(m => m.name)
             .slice(0, 4)
@@ -1427,7 +1492,7 @@ function pintarLista() {
       `(max-width:38.75em) ${li.classList.contains('media') ? 45 : 90}vw,(max-width:67.5em) 44vw,${grande ? 44 : 29}vw`;
     li.querySelector('.version').innerHTML =
       esc(v.version) +
-      ((pal.length || tope) && hallan[i] > 1 && hallan[i] <= otras
+      ((pal.length || tope || piso) && hallan[i] > 1 && hallan[i] <= otras
         ? `<span class="mas"> y ${hallan[i] - 1} más que coincide${hallan[i] > 2 ? 'n' : ''}</span>`
         : '');
     li.querySelector('.precio span').textContent = !otras ? 'Precio' : elegida[i] === minima(m) ? 'Desde' : 'Esta versión';
@@ -1437,10 +1502,10 @@ function pintarLista() {
   });
   $('lista').replaceChildren(...is.map(i => tarjetas[i]));
   $('conteo').textContent =
-    `${n} ${n === 1 ? 'modelo' : 'modelos'}, ${vs} ${vs === 1 ? 'versión' : 'versiones'}${tope ? ` hasta ${money(tope)}, sin sellado ni primera patente` : ''}${sinCaja ? '. La lista no aclara la caja: consultámela.' : dudosos.length ? `. En ${dudosos.join(', ').replace(/, ([^,]*)$/, ' y $1')} la lista no aclara la caja: consultámela.` : ''}${afuera ? `. No está en ${afuera}: te muestro todos los tipos.` : ''}`;
-  $('limpiar').hidden = !(n && (tipo || pal.length || tope));
+    `${n} ${n === 1 ? 'modelo' : 'modelos'}, ${vs} ${vs === 1 ? 'versión' : 'versiones'}${piso || tope ? `${piso ? ` desde ${money(piso)}` : ''}${tope ? ` hasta ${money(tope)}` : ''}, sin sellado ni primera patente` : ''}${sinCaja ? '. La lista no aclara la caja: consultámela.' : dudosos.length ? `. En ${dudosos.join(', ').replace(/, ([^,]*)$/, ' y $1')} la lista no aclara la caja: consultámela.` : ''}${afuera ? `. No está en ${afuera}: te muestro todos los tipos.` : ''}`;
+  $('limpiar').hidden = !(n && (tipo || pal.length || tope || piso));
   // Lo elegido queda en la dirección: sirve para volver, recargar o compartir
-  const q = new URLSearchParams();
+  const q = new URLSearchParams(location.search);
   for (const [k, x] of [
     ['tipo', tipo],
     ['buscar', $('buscar').value.trim()],
@@ -1448,12 +1513,21 @@ function pintarLista() {
     ['orden', $('orden').value === 'default' ? '' : $('orden').value],
   ])
     if (x) q.set(k, x);
-  const dir = location.pathname + (q.size ? '?' + q : '') + location.hash;
+    else q.delete(k);
+  const dir = location.pathname + (q.toString() ? '?' + q : '') + location.hash;
   if (dir !== location.pathname + location.search + location.hash) history.replaceState(history.state, '', dir);
   $('vacio').hidden = n > 0;
+  if (!n) {
+    const que = $('buscar').value.trim();
+    $('vacio').querySelector('a').href = wa(
+      `Hola Manuel, busco un Fiat 0 km${que ? `: "${que}"` : ''}${tipo ? `, tipo ${tipo}` : ''}${tope ? `, hasta ${money(tope)}` : ''}, y no lo encuentro en tu página.`,
+    );
+  }
   [...$('chips').children].forEach(b => b.setAttribute('aria-pressed', b.dataset.tipo === tipo));
 }
 let viaje = null;
+const ordenDe = pide => (pide.barato ? 'low' : $('orden').value);
+let ordenVisto = 'default';
 const nombrar = (li, i) => {
   li.querySelector('.foto').style.viewTransitionName = i === '' ? '' : 'foto-' + i;
   li.querySelector('.pie').style.viewTransitionName = i === '' ? '' : 'texto-' + i;
@@ -1476,7 +1550,13 @@ function refrescar() {
     return;
   }
   // Solo se animan las tarjetas que están a la vista
+  // Con otro orden se cruzarían todas: ahí la lista entera se funde
+  const orden = ordenDe(presupuesto($('buscar').value)),
+    funde = orden !== ordenVisto;
+  ordenVisto = orden;
+  $('lista').style.viewTransitionName = funde ? 'lista' : '';
   const cerca = () =>
+    funde ||
     tarjetas.forEach((li, i) => {
       const b = li.getBoundingClientRect();
       const ve = li.isConnected && b.bottom > 0 && b.top < innerHeight * 1.2;
@@ -1502,6 +1582,7 @@ function refrescar() {
   v.ready.catch(() => {});
   v.finished.finally(() => {
     viaje = null;
+    $('lista').style.viewTransitionName = '';
     document.documentElement.classList.remove('viaja');
     tarjetas.forEach(li => nombrar(li, ''));
     {
@@ -1607,8 +1688,13 @@ async function cambiarFoto(img, src) {
 /* La cuenta */
 const opModelos = sel =>
   MODELS.map((m, i) => `<option value="${i}"${i === sel ? ' selected' : ''}>${esc(m.name)}</option>`).join('');
+// "MY27" solo se escribe si hace falta para distinguir dos versiones
+const corta = (m, v) => {
+  const c = x => x.version.replace(/ · MY\d\d$/, '');
+  return m.variants.filter(x => c(x) === c(v)).length > 1 ? v.version : c(v);
+};
 const opVersiones = (m, sel = 0) =>
-  m.variants.map((v, i) => `<option value="${i}"${i === sel ? ' selected' : ''}>${esc(v.version)}</option>`).join('');
+  m.variants.map((v, i) => `<option value="${i}"${i === sel ? ' selected' : ''}>${esc(corta(m, v))}</option>`).join('');
 (() => {
   const sm = $('c-modelo'),
     sv = $('c-version'),
@@ -1868,13 +1954,14 @@ function abrir(i, btn, j0 = minima(MODELS[i]), nueva = true) {
       carta.style.viewTransitionName = '';
       img.style.viewTransitionName = 'foto';
       mostrarla();
+      raiz.classList.toggle('panel', dlg.scrollHeight <= dlg.clientHeight + 1);
     }));
     v.ready.catch(() => {});
     v.finished.finally(() => {
       if (apertura !== v) return;
       apertura = null;
       img.style.viewTransitionName = '';
-      raiz.classList.remove('abre');
+      raiz.classList.remove('abre', 'panel');
     });
   } else mostrarla();
   if (nueva) {
@@ -2015,6 +2102,11 @@ addEventListener('popstate', () => {
     const y = yAntes;
     yAntes = null;
     scrollTo({ top: y, behavior: 'instant' });
+    {
+      const f = document.activeElement,
+        b = f?.getBoundingClientRect();
+      if (f && f === origen && (b.bottom > innerHeight || b.top < 0)) f.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+    }
     requestAnimationFrame(() => {
       history.scrollRestoration = 'auto';
     });
@@ -2046,6 +2138,24 @@ document.addEventListener(
   'click',
   e => {
     if (!e.isTrusted || !e.detail) return;
+    // Clic en el fondo cuando el detalle recién se abre: lo cierra (el segundo clic de un doble clic no cuenta)
+    if (apertura && e.detail === 1) {
+      const a = apertura,
+        c = dlg.getBoundingClientRect(),
+        fuera = dlg.open && (e.clientX < c.left || e.clientX > c.right || e.clientY < c.top || e.clientY > c.bottom);
+      if (fuera || !dlg.open) {
+        e.preventDefault();
+        e.stopPropagation();
+        a.finished
+          .catch(() => {})
+          .then(() => {
+            const d = dlg.getBoundingClientRect();
+            if (dlg.open && (e.clientX < d.left || e.clientX > d.right || e.clientY < d.top || e.clientY > d.bottom)) cerrar();
+          });
+        a.skipTransition();
+        return;
+      }
+    }
     const cerrando = cierre || volviendo,
       suyo = e.target.closest('a,button,select,input,label,summary,[data-abrir]');
     if (!cerrando && (!viaje || suyo)) return;
@@ -2089,7 +2199,7 @@ function cerrar() {
     return;
   }
   apertura = null;
-  raiz.classList.remove('abre');
+  raiz.classList.remove('abre', 'panel');
   img.style.viewTransitionName = 'foto';
   raiz.classList.add('cierra');
   const v = document.startViewTransition(() => {

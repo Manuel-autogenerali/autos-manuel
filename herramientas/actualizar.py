@@ -121,9 +121,24 @@ WHATSAPP = 'https://wa.me/5491168347348?text='
 plantilla = Template((SITIO / 'herramientas' / 'modelo.html').read_text(encoding='utf-8'))
 
 
+def medida(ruta):
+    """Ancho y alto de un WebP, leídos de su encabezado."""
+    d = ruta.read_bytes()[:30]
+    if d[12:16] == b'VP8X':
+        return int.from_bytes(d[24:27], 'little') + 1, int.from_bytes(d[27:30], 'little') + 1
+    if d[12:16] == b'VP8L':
+        n = int.from_bytes(d[21:25], 'little')
+        return (n & 0x3FFF) + 1, (n >> 14 & 0x3FFF) + 1
+    return int.from_bytes(d[26:28], 'little') & 0x3FFF, int.from_bytes(d[28:30], 'little') & 0x3FFF
+
+
 def otro(m):
     archivo = escenas.get(m['name'])
-    mini = f'<img src="../assets/autos/{archivo}.webp" alt="" width="360" height="186" loading="lazy">' if archivo else ''
+    mini = ''
+    if archivo:
+        ancho, alto = medida(SITIO / 'assets' / 'autos' / f'{archivo}.webp')
+        mini = (f'<img src="../assets/autos/{archivo}-200.webp" srcset="../assets/autos/{archivo}-200.webp 200w,../assets/autos/{archivo}.webp {ancho}w" '
+                f'sizes="140px" alt="" width="{ancho}" height="{alto}" loading="lazy">')
     return f'<li><a href="../{guiones(m["name"])}/">{mini}<b>{escape(m["name"])}</b><span>Desde {pesos(min(map(subtotal, m["variants"])))}</span></a></li>'
 
 

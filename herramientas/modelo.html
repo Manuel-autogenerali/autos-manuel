@@ -53,6 +53,7 @@
     .auto picture::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--c) 6%,transparent 40%);opacity:.65;-webkit-mask-image:linear-gradient(#000 66%,transparent 84%);mask-image:linear-gradient(#000 66%,transparent 84%)}
     .auto div{position:relative;z-index:1;padding:3rem var(--margen);max-width:42%}
     @media (max-width:67.5em){.auto div{max-width:39%}}
+    @media (min-width:100em){.auto picture::after{-webkit-mask-image:linear-gradient(#000 80%,transparent 94%);mask-image:linear-gradient(#000 80%,transparent 94%)}}
     h1{font-size:clamp(2.8rem,5.2vw,5.8rem)}
     picture,img{display:block;max-width:100%}
     .auto p{margin-top:1.2rem}
@@ -82,7 +83,8 @@
     summary::-webkit-details-marker{display:none}
     summary::after{content:"";width:.55rem;height:.55rem;border:solid var(--ruta);border-width:0 2px 2px 0;transform:rotate(45deg);margin-right:.3rem;transition:transform .25s}
     [open]>summary::after{transform:rotate(225deg)}
-    @media (min-width:51.26em){summary{display:none}}
+    @media (min-width:51.26em){[open]>summary{display:none}}
+    @supports (interpolate-size:allow-keywords){@media (prefers-reduced-motion:no-preference) and (max-width:51.25em){details{interpolate-size:allow-keywords}details::details-content{height:0;overflow:hidden;transition:height .4s cubic-bezier(.22,.8,.24,1),content-visibility .4s allow-discrete}details[open]::details-content{height:auto}}}
     .versiones .btn{margin-top:auto;align-self:flex-start}
     .otros{background:#fff}
     .otros ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(7.4rem,1fr));gap:1.6rem 1rem;margin-top:2rem}
@@ -138,7 +140,15 @@
       <p class="bajada">Precios de referencia al $fecha (Lista $lista). El sellado es el 3% del precio de lista y se abona al retirar la unidad, igual que la primera patente. Imagen ilustrativa creada con IA: puede variar según versión y color.</p>
       $comparar
       <ul class="versiones">$versiones</ul>
-      <script>if(matchMedia('(min-width:51.26em)').matches)document.querySelectorAll('.versiones details').forEach(d=>{d.open=true;});</script>
+      <script>
+        {
+          // En pantallas anchas la cuenta va siempre abierta, también si la ventana se agranda o se gira
+          const ancha = matchMedia('(min-width:51.26em)');
+          const abrir = () => { if (ancha.matches) document.querySelectorAll('.versiones details').forEach((d) => { d.open = true; }); };
+          abrir();
+          ancha.addEventListener('change', abrir);
+        }
+      </script>
     </section>
     <section class="quien" aria-labelledby="t-quien">
       <div>
