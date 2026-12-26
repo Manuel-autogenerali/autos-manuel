@@ -49,7 +49,11 @@ def guiones(s):
 html = ARCHIVO.read_text(encoding='utf-8')
 hallado = re.search(r'^const MODELS\s*=\s*(\[.*\])\s*;?\s*$', html, re.M)
 assert hallado, 'No encontré MODELS en index.html: tiene que estar en un solo renglón'
-modelos = json.loads(hallado[1])
+try:
+    modelos = json.loads(hallado[1])
+except json.JSONDecodeError as error:
+    cerca = hallado[1][max(0, error.pos - 60):error.pos + 20]
+    raise SystemExit(f'MODELS tiene un error de escritura (suele ser una coma de más o de menos) cerca de: …{cerca}…')
 hallado = re.search(r"""const LISTA\s*=\s*\{\s*numero\s*:\s*['"](.+?)['"]\s*,\s*fecha\s*:\s*['"](.+?)['"]\s*\}""", html)
 assert hallado, "No encontré LISTA en index.html. Tiene que quedar así: const LISTA={numero:'56',fecha:'14/12/2026'};"
 numero, fecha = hallado.groups()
@@ -150,7 +154,7 @@ def ficha(m, v, destacada):
     return (f'<li><h3>{escape(v["version"])}</h3><p class="explica">{escape(explica(v))}</p><p class="total"><span>Subtotal</span> <strong>{pesos(subtotal(v))}</strong></p><details{" open" if destacada else ""}><summary>La cuenta<span class="oculto"> del {escape(v["version"])}</span></summary><dl>{cuenta}'
             f'<div class="aparte"><dt>Sellado, aparte al retirar</dt><dd>{pesos(round(v["listPrice"] * .03))}</dd></div></dl></details>'
             f'<a class="btn {"senal" if destacada else "noche"}" href="{WHATSAPP}{quote(mensaje)}" target="_blank" rel="noopener noreferrer">Consultar'
-            f'<span class="oculto"> por el Fiat {escape(m["name"])} {escape(v["version"])} (se abre en otra pestaña)</span></a></li>')
+            f'<span class="oculto"> por el Fiat {escape(m["name"])} {escape(v["version"])} (abre WhatsApp en otra pestaña)</span></a></li>')
 
 
 for m in modelos:

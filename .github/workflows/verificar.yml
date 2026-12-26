@@ -1,0 +1,18 @@
+# Avisa si se cambió la lista en index.html y no se corrió herramientas/actualizar.py
+name: Precios al día
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 herramientas/actualizar.py
+      - name: Las páginas por modelo coinciden con la lista
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "::error::Falta correr herramientas/actualizar.py: hay páginas con datos viejos."
+            git status --short
+            exit 1
+          fi
