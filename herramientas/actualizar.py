@@ -170,6 +170,22 @@ primero = next((m for m in modelos if m['name'] == 'Fastback'), modelos[0])
 inicial = min(primero['variants'], key=subtotal)
 html = re.sub(r'(id="p-nombre">).*?(</span>)', lambda x: x[1] + escape(f'Fiat {primero["name"]} {en_anio(inicial)}') + x[2], html)
 html = re.sub(r'(id="p-monto">).*?(</span>)', lambda x: x[1] + pesos(subtotal(inicial)) + x[2], html)
+
+
+def tarjeta(k, m):
+    """La tarjeta del catálogo, para que se vea aunque el JavaScript falle. Al cargar, index.html la reemplaza por la suya."""
+    v, cantidad, nombre, pagina = min(m['variants'], key=subtotal), len(m['variants']), escape(m['name']), guiones(m['name'])
+    n, grande = escenas.get(m['name']), k in (0, 1, 5, 6)
+    foto = (f'<img src="assets/escenas/{n}-768.webp" srcset="assets/escenas/{n}-480.webp 480w,assets/escenas/{n}-768.webp 768w,assets/escenas/{n}-1100.webp 1100w,assets/escenas/{n}.webp 1536w" '
+            f'sizes="(max-width:38.75em) 90vw,(max-width:67.5em) 44vw,{44 if grande else 29}vw"' if n else f'<img src="{escape(m["image"])}"')
+    return (f'<li class="modelo{" grande" if grande else ""}" style="--c:{pared.get(m["name"], ["#526070"])[0]}"><a class="foto" href="{pagina}/" tabindex="-1" aria-hidden="true">{foto} alt="" width="1536" height="1024" loading="lazy"></a>'
+            f'<div class="pie"><div><h3><a href="{pagina}/"><span class="oculto">Fiat </span>{nombre}</a></h3><p class="version">{escape(en_anio(v))}</p></div>'
+            f'<p class="precio"><span>{"Desde" if cantidad > 1 else "Precio"}</span><b>{pesos(subtotal(v))}</b><small>+ sellado {pesos(round(v["listPrice"] * .03))} y patente</small></p></div>'
+            f'<div class="acciones"><a class="btn btn-noche" href="{pagina}/">{f"Ver {cantidad} versiones" if cantidad > 1 else "Ver la cuenta"}<span class="oculto"> del Fiat {nombre}</span></a></div></li>')
+
+
+html, n = re.subn(r'(<ul class="modelos" id="lista">).*?(</ul>)', lambda x: x[1] + ''.join(tarjeta(k, m) for k, m in enumerate(modelos)) + x[2], html, flags=re.S)
+exigir(n == 1, 'No encontré la lista de modelos')
 ARCHIVO.write_text(html, encoding='utf-8')
 
 # Una página por modelo, para que Google y las redes muestren cada auto por separado
@@ -203,7 +219,7 @@ def ficha(m, v, destacada):
                'sin sellado ni primera patente. ¿Me confirmás disponibilidad y condiciones?')
     renglones = [('Vehículo', v['price']), ('Flete, formularios y alistamiento', v['freight']), ('Patentamiento', v['registration'])]
     cuenta = ''.join(f'<div><dt>{q}</dt><dd>{pesos(n)}</dd></div>' for q, n in renglones if n)
-    return (f'<li><h3>{escape(corta(m, v))}</h3><p class="explica">{escape(explica_corto(v))}</p><p class="total"><span>Subtotal</span> <strong>{pesos(subtotal(v))}</strong></p><details{" open" if destacada else ""}><summary>La cuenta<span class="oculto"> del {escape(v["version"])}</span></summary><dl>{cuenta}'
+    return (f'<li id="{guiones(v["version"])}"><h3>{escape(corta(m, v))}</h3><p class="explica">{escape(explica_corto(v))}</p><p class="total"><span>Subtotal</span> <strong>{pesos(subtotal(v))}</strong></p><details{" open" if destacada else ""}><summary>La cuenta<span class="oculto"> del {escape(v["version"])}</span></summary><dl>{cuenta}'
             f'<div class="aparte"><dt>Sellado, aparte al retirar</dt><dd>{pesos(round(v["listPrice"] * .03))}</dd></div></dl></details>'
             f'<a class="btn {"noche"}" href="{WHATSAPP}{quote(mensaje)}" target="_blank" rel="noopener noreferrer">Consultar'
             f'<span class="oculto"> por el Fiat {escape(m["name"])} {escape(v["version"])} (abre WhatsApp en otra pestaña)</span></a></li>')
@@ -241,12 +257,12 @@ for m in modelos:
         comparar='' if cantidad == 1 else f'<p class="comparar"><a href="../#comparar/{slug}">Comparar versiones una al lado de la otra</a></p>',
         financiacion=WHATSAPP + quote(f'Hola Manuel, quiero ver opciones de financiación para el {nombre} 0 km.'),
         propuesta=WHATSAPP + quote(f'Hola Manuel, quiero hacer una propuesta por el {nombre} 0 km.'),
-        consulta=f'{WHATSAPP}{quote(f"Hola Manuel, vi tu página y quiero consultar por el {nombre} 0 km, desde {desde} (Lista {numero}, {fecha}).")}',
+        consulta=f'{WHATSAPP}{quote(f"Hola Manuel, vi tu página y quiero consultar por el {nombre} 0 km, desde {desde} (Lista {numero}, {fecha}), sin sellado ni primera patente.")}',
         resumen=f'{escape(nombre)} 0 km en Buenos Aires desde {desde}. ' + ('Precio' if cantidad == 1 else f'Precio de sus {cantidad} versiones') + ' con vehículo, flete, formularios y patentamiento.'
         if versiones[0]['freight'] else f'{escape(nombre)} 0 km en Buenos Aires desde {desde}. Precio de cada versión con patentamiento. La lista actual no cobra flete ni formularios.',
         incluye='con flete, formularios y patentamiento' if versiones[0]['freight'] else 'con patentamiento. La lista actual no cobra flete ni formularios.',
         imagen=imagen, escena=escena, sellado=pesos(round(versiones[0]['listPrice'] * .03)), compartir=f'{URL}assets/compartir/{archivo}.jpg' if archivo else URL + 'assets/og.jpg',
-        versiones=''.join(ficha(m, v, i == 0) for i, v in enumerate(versiones)),
+        versiones=''.join(ficha(m, v, cantidad == 1) for v in versiones),
         otros=''.join(otro(o) for o in modelos if o is not m),
         datos=json.dumps({'@context': 'https://schema.org', '@graph': [auto(m), datos['@graph'][1], migas]}, ensure_ascii=False).replace('</', '<\\/')),
         encoding='utf-8')
