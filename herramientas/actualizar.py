@@ -194,8 +194,8 @@ def tarjeta(k, m):
     v, cantidad, nombre, pagina = min(m['variants'], key=subtotal), len(m['variants']), escape(m['name']), guiones(m['name'])
     n, grande = escenas.get(m['name']), k in (0, 1, 5, 6)
     foto = (f'<img src="assets/escenas/{n}-768.webp" srcset="assets/escenas/{n}-480.webp 480w,assets/escenas/{n}-768.webp 768w,assets/escenas/{n}-1100.webp 1100w,assets/escenas/{n}.webp 1536w" '
-            f'sizes="(max-width:38.75em) 90vw,(max-width:67.5em) 44vw,{44 if grande else 29}vw"' if n else f'<img src="{escape(m["image"])}"')
-    return (f'<li class="modelo{" grande" if grande else ""}" style="--c:{pared.get(m["name"], ["#526070"])[0]}"><a class="foto" href="{pagina}/" tabindex="-1" aria-hidden="true">{foto} alt="" width="1536" height="1024" loading="lazy"></a>'
+            f'sizes="(max-width:38.75em) {84 if k % 5 == 0 else 44}vw,(max-width:67.5em) 44vw,{44 if grande else 29}vw"' if n else f'<img src="{escape(m["image"])}"')
+    return (f'<li class="modelo{" grande" if grande else ""}{" ancha" if k % 5 == 0 else ""}" style="--c:{pared.get(m["name"], ["#526070"])[0]}"><a class="foto" href="{pagina}/" tabindex="-1" aria-hidden="true">{foto} alt="" width="1536" height="1024" loading="lazy"></a>'
             f'<div class="pie"><div><h3><a href="{pagina}/"><span class="oculto">Fiat </span>{nombre}</a></h3><p class="version">{escape(en_anio(v))}</p></div>'
             f'<p class="precio"><span>{"Desde" if cantidad > 1 else "Precio"}</span><b>{pesos(subtotal(v))}</b><small>+ sellado {pesos(round(v["listPrice"] * .03))} y patente</small></p></div>'
             f'<div class="acciones"><a class="btn btn-noche" href="{pagina}/">{f"Ver {cantidad} versiones" if cantidad > 1 else "Ver la cuenta"}<span class="oculto"> del Fiat {nombre}</span></a></div></li>')
@@ -230,13 +230,15 @@ def otro(m):
     return f'<li><a href="../{guiones(m["name"])}/">{mini}<b>{escape(m["name"])}</b><span>Desde {pesos(min(map(subtotal, m["variants"])))}</span></a></li>'
 
 
-def ficha(m, v, destacada):
+def ficha(m, v, destacada, menor):
     renglones = [('Vehículo', v['price']), ('Flete, formularios y alistamiento', v['freight']), ('Patentamiento', v['registration'])]
     cuenta = ''.join(f'<div><dt>{q}</dt><dd>{pesos(n)}</dd></div>' for q, n in renglones if n)
-    return (f'<li id="{guiones(v["version"])}"><h3>{escape(corta(m, v))}</h3><p class="explica">{escape(explica_corto(v))}</p><p class="total"><span>Subtotal</span> <strong>{pesos(subtotal(v))}</strong></p><details{" open" if destacada else ""}><summary>La cuenta<span class="oculto"> del {escape(v["version"])}</span></summary><dl>{cuenta}'
+    mas = subtotal(v) - subtotal(menor)
+    dif = f'<span class="mas">{pesos(mas)} más que la {escape(corta(m, menor))}</span>' if mas else ''
+    return (f'<li id="{guiones(v["version"])}"><h3>{escape(corta(m, v))}</h3><p class="explica">{escape(explica_corto(v))}</p><p class="total"><span>Subtotal</span> <strong>{pesos(subtotal(v))}</strong>{dif}</p><details{" open" if destacada else ""}><summary>La cuenta<span class="oculto"> del {escape(dicho(v))}</span></summary><dl>{cuenta}'
             f'<div class="aparte"><dt>Sellado, aparte al retirar</dt><dd>{pesos(round(v["listPrice"] * .03))}</dd></div></dl></details>'
             f'<a class="btn {"noche"}" href="{WHATSAPP}{quote(mensaje(m, v))}" target="_blank" rel="noopener noreferrer">Consultar'
-            f'<span class="oculto"> por el Fiat {escape(m["name"])} {escape(v["version"])} (abre WhatsApp en otra pestaña)</span></a></li>')
+            f'<span class="oculto"> por el Fiat {escape(m["name"])} {escape(dicho(v))} (abre WhatsApp en otra pestaña)</span></a></li>')
 
 
 # Para el mapa del sitio: cada página lleva la fecha de su último cambio real
@@ -276,7 +278,7 @@ for m in modelos:
         if versiones[0]['freight'] else f'{escape(nombre)} 0 km en Buenos Aires desde {desde}. Precio de cada versión con patentamiento. La lista actual no cobra flete ni formularios.',
         incluye='con flete, formularios y patentamiento' if versiones[0]['freight'] else 'con patentamiento. La lista actual no cobra flete ni formularios.',
         imagen=imagen, escena=escena, sellado=pesos(round(versiones[0]['listPrice'] * .03)), compartir=f'{URL}assets/compartir/{archivo}.jpg' if archivo else URL + 'assets/og.jpg',
-        versiones=''.join(ficha(m, v, cantidad == 1) for v in versiones),
+        versiones=''.join(ficha(m, v, cantidad == 1, versiones[0]) for v in versiones),
         otros=''.join(otro(o) for o in modelos if o is not m),
         datos=json.dumps({'@context': 'https://schema.org', '@graph': [auto(m), datos['@graph'][1], migas]}, ensure_ascii=False).replace('</', '<\\/')),
         encoding='utf-8')
