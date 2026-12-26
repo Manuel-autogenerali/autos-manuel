@@ -649,7 +649,7 @@
       .modelo.ancha .precio b{font-size:1.5rem}
       @media (max-width:23em){.modelo.ancha h3{font-size:1.75rem}}
       .modelo:not(.ancha) .foto{aspect-ratio:5/4;border-radius:1.1rem}
-      .modelo:not(.ancha) .foto img{object-position:50% 70%}.modelo .pie{cursor:pointer}
+      .modelo:not(.ancha) .foto img{object-position:50% 70%}.modelo .pie{cursor:pointer}.modelo .pie:active{opacity:.6}#presupuesto{scroll-margin-top:8.5rem}
       /* Todas se leen igual: nombre, precio, versión y lo que va aparte */
       .modelo .pie{display:flex;flex-direction:column;align-items:flex-start;gap:0;padding-top:.8rem}
       .modelo .pie>div{display:contents}
@@ -688,7 +688,7 @@
     @media (max-width:21em){.buscar>.rotulo:not(.por-texto) select{padding-inline:.6rem .2rem}.buscar>.rotulo:not(.por-texto)>span{left:.6rem}}
     @media (max-width:17em){.btn{padding-inline:min(1.45rem,4.5vw)}.formas li{--p:1rem;padding-inline:1rem}.formas .btn{align-self:stretch;font-size:min(1rem,6.6vw)}.formas .btn::before{display:none}.comparar{hyphens:auto}.comparar tfoot .btn::before{display:none}.comparar tfoot .btn{padding-inline:.2rem;font-size:min(1rem,7vw)}.comparar tbody td{font-size:min(1rem,6.4vw)}.comparar .fuerte td{font-size:min(1.35rem,6.8vw)}.det-der{padding-inline:.8rem}.tira{margin-inline:-.8rem;padding-inline:.8rem 4rem}.versiones label{padding-inline:.6rem;gap:0 .5rem}.versiones b{font-size:min(1em,8vw)}.cobro strong{font-size:min(1.5rem,11vw)}.buscar{grid-template-columns:minmax(0,1fr)}.det-izq .links{padding-right:3.4rem}.versiones label{grid-template-columns:auto minmax(0,1fr)}.versiones label>:is(b,small,.plus){grid-column:2;grid-row:auto;text-align:left}}
     @media (max-width:21em){.elegir{grid-template-columns:minmax(0,1fr)}}
-    @media (max-width:20em){.cerrar{position:absolute;right:0}.comparar thead .rotulo select.campo{background-position:right .3rem bottom .5rem;padding-right:1.1rem}.comparar tbody .nombre-v{display:grid;order:-3}.comparar tbody .nombre-v td{font-size:1rem}.det-cuenta div{flex-wrap:wrap}}
+    @media (max-width:20em){.cerrar{position:absolute;right:0}#det-titulo{padding-right:3.2rem;overflow-wrap:anywhere}.comparar thead .rotulo select.campo{background-position:right .3rem bottom .5rem;padding-right:1.1rem}.comparar tbody .nombre-v{display:grid;order:-3}.comparar tbody .nombre-v td{font-size:1rem}.det-cuenta div{flex-wrap:wrap}}
     @media (max-width:16em){html{scroll-padding:1rem 0}html:has(.menu[open]){overflow:visible}.top{position:relative}.menu div:nth-child(n){max-height:none}.menu[open]::before{display:none}.cmp-fija,.a-filtros{display:none}}
     @media (forced-colors:active){
       .lupa,.a-filtros button{border:1px solid ButtonText}
@@ -816,8 +816,8 @@
         <div class="chips" id="chips" role="group" aria-label="Filtrar por tipo"></div>
         <div class="buscar">
           <button type="button" class="lupa" id="lupa" aria-expanded="false" aria-controls="por-texto" aria-label="Buscar por nombre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button>
-          <label class="rotulo por-texto" id="por-texto">Buscar<span class="oculto"> modelo o versión</span><input class="campo" id="buscar" type="search" placeholder="Cronos, CVT, 4x4" autocomplete="off"></label>
-          <label class="rotulo" id="presupuesto"><span>Presupuesto</span><select class="campo" id="hasta"><option value="">Sin tope</option><option value="35">Hasta $35 M</option><option value="40">Hasta $40 M</option><option value="45">Hasta $45 M</option><option value="50">Hasta $50 M</option><option value="55">Hasta $55 M</option><option value="60">Hasta $60 M</option></select></label>
+          <label class="rotulo por-texto" id="por-texto">Buscar<span class="oculto"> modelo o versión</span><input class="campo" id="buscar" type="search" enterkeyhint="search" placeholder="Cronos, CVT, 4x4" autocomplete="off"></label>
+          <label class="rotulo" id="presupuesto"><span>Presupuesto</span><select class="campo" id="hasta"><option value="">Sin tope</option><option value="30">Hasta $30 M</option><option value="35">Hasta $35 M</option><option value="40">Hasta $40 M</option><option value="45">Hasta $45 M</option><option value="50">Hasta $50 M</option><option value="55">Hasta $55 M</option><option value="60">Hasta $60 M</option></select></label>
           <label class="rotulo"><span>Ordenar</span><select class="campo" id="orden"><option value="default">Por modelo</option><option value="low">Menor precio</option><option value="high">Mayor precio</option></select></label>
         </div>
       </div>
@@ -1945,7 +1945,7 @@ function pintarLista(ensayo) {
   });
   $('lista').replaceChildren(...is.map(i => tarjetas[i]));
   $('conteo').innerHTML =
-    `${n} ${n === 1 ? 'modelo' : 'modelos'}<span${tope || piso ? ' class="largo"' : ''}>, ${vs} ${vs === 1 ? 'versión' : 'versiones'}</span>${piso || tope ? `${piso ? ` desde ${money(piso)}` : ''}${tope ? ` hasta ${money(tope)}` : ''}<span class="largo">, sin sellado ni primera patente</span>` : ''}${sinCaja ? `. La lista no aclara la ${dato}: consultámela.` : dudosos.length ? `. En ${dudosos.join(', ').replace(/, ([^,]*)$/, ' y $1')} la lista no aclara la ${dato}: consultámela.` : ''}${nofigura ? `. «${esc(nofigura)}» no figura en la lista: consultámelo.` : ''}${afuera ? `. No está en ${afuera}: te muestro todos los tipos.` : ''}${n && /electric/.test(norm($('buscar').value)) ? '. No hay eléctricos en la lista: es lo más cercano.' : ''}`;
+    `${n} ${n === 1 ? 'modelo' : 'modelos'}<span${tope || piso ? ' class="largo"' : ''}>, ${vs} ${vs === 1 ? 'versión' : 'versiones'}</span>${piso || tope ? `${piso ? ` desde ${money(piso)}` : ''}${tope ? ` hasta ${chico.matches && tope % 1e6 === 0 ? `$${tope / 1e6} M` : money(tope)}` : ''}<span class="largo">, sin sellado ni primera patente</span><span class="corto"> + sellado y patente</span>` : ''}${sinCaja ? `. La lista no aclara la ${dato}: consultámela.` : dudosos.length ? `. En ${dudosos.join(', ').replace(/, ([^,]*)$/, ' y $1')} la lista no aclara la ${dato}: consultámela.` : ''}${nofigura ? `. «${esc(nofigura)}» no figura en la lista: consultámelo.` : ''}${afuera ? `. No está en ${afuera}: te muestro todos los tipos.` : ''}${n && /electric/.test(norm($('buscar').value)) ? '. No hay eléctricos en la lista: es lo más cercano.' : ''}`;
   $('conteo').parentNode.hidden = !n;
   $('limpiar').hidden = !(n && (tipo || pal.length || tope || piso || forma));
   // Lo elegido queda en la dirección: sirve para volver, recargar o compartir
@@ -2674,7 +2674,10 @@ function abrir(i, btn, j0 = minima(MODELS[i]), nueva = true) {
   const raiz = document.documentElement;
   const mostrarla = () => {
     dlg.style.transition = '';
-    if (!dlg.open) dlg.showModal();
+    if (!dlg.open) {
+      dlg.showModal();
+      abierta = performance.now();
+    }
     // Se ve el título, salvo que la versión pedida quede más abajo: ahí se baja lo justo y el foco va a esa versión
     const l = dlg.querySelector('label:has(:checked)'),
       tapa = j0 === minima(m) ? 0 : dlg.querySelector('.cobro').offsetHeight + 30;
@@ -3048,6 +3051,19 @@ function cerrar() {
   cierre = v;
 }
 // Al dar la vuelta con Tab, el foco va a Cerrar y no a la hoja entera
+// El segundo toque de un doble toque no atraviesa la hoja mientras sube
+let abierta = 0;
+for (const t of ['mousedown', 'click'])
+  dlg.addEventListener(
+    t,
+    e => {
+      if (e.isTrusted && e.detail && performance.now() - abierta < 350) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+      }
+    },
+    true,
+  );
 let conTab = false,
   conDedo = false;
 dlg.addEventListener(
