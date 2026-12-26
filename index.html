@@ -668,6 +668,8 @@ const tarjetas=MODELS.map((m,i)=>{
 /* Buscador: entiende "fiat cronos", "cronos cvt", "4x4", "automático", "diésel", "pick up" */
 const ALIAS={chronos:'cronos',crono:'cronos',fastbak:'fastback',camionetas:'camioneta',gasoil:'diesel',naftero:'nafta',electrico:'hibrido'};
 const limpio=s=>norm(s).replace(/pick[\s-]*ups?/g,'pickup').replace(/\b4\s*(x|wd)\s*(2|4)?\b/g,(_,a,b)=>'4x'+(b||4)).replace(/[^a-z0-9.]+/g,' ').trim().split(' ').map(p=>ALIAS[p]||p).join(' ');
+// Si lo único que se aclara es el motor, ya se lee en el nombre de la versión.
+const explicaCorto=v=>{const t=explica(v);return t.includes(',')||!/^(Motor|Turbo)/.test(t)?t:'';};
 const textoDe=(m,v)=>{const s=v.version,die=/multijet/i.test(s)||m.name==='Titano';return ' '+limpio(['fiat 0km 0 km',m.name,m.category,s,explica(v),/CVT|\bAT\d?/i.test(s)?'automatico':'',/4WD/i.test(s)?'4x4':'',die?'diesel':'nafta',(s.match(/MY(\d\d)/)||[])[1]?'20'+s.match(/MY(\d\d)/)[1]:'',m.category==='Pick-ups'?'camioneta':'',/\bCD\b/.test(s)?'doble cabina':/\bCS\b/.test(s)?'simple cabina':''].join(' '));};
 const elegida=MODELS.map(()=>0);
 function pintarLista(){
@@ -711,7 +713,7 @@ const opVersiones=(m,sel=0)=>m.variants.map((v,i)=>`<option value="${i}"${i===se
   function pintar(anim=true){const m=MODELS[+sm.value],v=m.variants[+sv.value],ps=partes(v),tot=subtotal(v);
     $('c-renglones').innerHTML=ps.map(([q,n],i)=>`<div class="renglon" style="--n:${i}"><dt>${q}</dt><dd>${money(n)}</dd></div>`).join('')+`<div class="renglon total" style="--n:${ps.length}"><dt>Subtotal</dt><dd><span class="oculto">${money(tot)}</span><span id="c-total" aria-hidden="true"></span></dd></div>`;
     $('c-aparte').innerHTML=aparte(v);$('c-aparte').style.setProperty('--n',ps.length+1);
-    $('c-explica').textContent=explica(v);$('c-aviso').textContent=anim?`Subtotal del Fiat ${m.name} ${v.version}: ${money(tot)}`:'';
+    $('c-explica').textContent=explicaCorto(v);$('c-aviso').textContent=anim?`Subtotal del Fiat ${m.name} ${v.version}: ${money(tot)}`:'';
     $('c-wa').href=waLink(m,v);$('c-auto').src=foto(m,'portada','-movil');
     if(anim)contar($('c-total'),antes||tot,tot,700);else $('c-total').textContent=money(tot);
     antes=tot;}
@@ -754,7 +756,7 @@ function abrir(i,btn,j0=minima(MODELS[i])){
   img.alt='Fiat '+m.name;img.src=foto(m,'portada','-movil');
   $('det-oficial').href=m.url;$('det-ficha').hidden=!m.sheet;if(m.sheet)$('det-ficha').href=m.sheet;
   $('det-leyenda').textContent=m.variants.length>1?`Elegí entre ${m.variants.length} versiones`:'Versión disponible';
-  $('det-versiones').innerHTML=m.variants.map((v,j)=>`<label><input type="radio" name="ver" value="${j}"${j===j0?' checked':''}><span>${esc(v.version)}${explica(v)?`<small>${explica(v)}</small>`:''}</span><b>${money(subtotal(v))}</b></label>`).join('');
+  $('det-versiones').innerHTML=m.variants.map((v,j)=>`<label><input type="radio" name="ver" value="${j}"${j===j0?' checked':''}><span>${esc(v.version)}${explicaCorto(v)?`<small>${explicaCorto(v)}</small>`:''}</span><b>${money(subtotal(v))}</b></label>`).join('');
   pintarDetalle();dialogoAbierto=true;moverPortada();dlg.showModal();dlg.scrollTop=0;
   history.pushState({detalle:1},'');
 }
