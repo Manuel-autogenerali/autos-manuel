@@ -197,7 +197,7 @@ def tarjeta(k, m):
             f'sizes="(max-width:38.75em) {84 if k % 5 == 0 else 44}vw,(max-width:67.5em) 44vw,{44 if grande else 29}vw"' if n else f'<img src="{escape(m["image"])}"')
     return (f'<li class="modelo{" grande" if grande else ""}{" ancha" if k % 5 == 0 else ""}" style="--c:{pared.get(m["name"], ["#526070"])[0]}"><a class="foto" href="{pagina}/" tabindex="-1" aria-hidden="true">{foto} alt="" width="1536" height="1024" loading="lazy"></a>'
             f'<div class="pie"><div><h3><a href="{pagina}/"><span class="oculto">Fiat </span>{nombre}</a></h3><p class="version">{re.sub(r"( · modelo 20..)$", r"""<span class="anio">\1</span>""", escape(en_anio(v)))}</p></div>'
-            f'<p class="precio"><span>{"Desde" if cantidad > 1 else "Precio"}</span><b>{pesos(subtotal(v))}</b><small>+ sellado <span class="cuanto">{pesos(round(v["listPrice"] * .03))} </span>y patente</small></p></div>'
+            f'<p class="precio"><span>{"Desde" if cantidad > 1 else "Precio"}</span><b>{pesos(subtotal(v))}</b><small>+ sellado <span class="cuanto">{pesos(round(v["listPrice"] * .03))}</span><span class="y-patente"> y patente</span></small></p></div>'
             f'<div class="acciones"><a class="btn btn-noche" href="{pagina}/"><span>{f"<i>Ver </i>{cantidad} versiones" if cantidad > 1 else "<i>Ver </i>la cuenta"}</span><span class="oculto"> del Fiat {nombre}</span></a></div></li>')
 
 
@@ -226,8 +226,8 @@ def otro(m):
     if archivo:
         ancho, alto = medida(SITIO / 'assets' / 'autos' / f'{archivo}.webp')
         mini = (f'<img src="../assets/autos/{archivo}-200.webp" srcset="../assets/autos/{archivo}-200.webp 200w,../assets/autos/{archivo}.webp {ancho}w" '
-                f'sizes="140px" alt="" width="{ancho}" height="{alto}" loading="lazy">')
-    return f'<li><a href="../{guiones(m["name"])}/">{mini}<b>{escape(m["name"])}</b><span>Desde {pesos(min(map(subtotal, m["variants"])))}</span></a></li>'
+                f'sizes="107px" alt="" width="{ancho}" height="{alto}" loading="lazy">')
+    return f'<li><a href="../{guiones(m["name"])}/">{mini}<b>{escape(m["name"])}</b><span>{"Desde " if len(m["variants"]) > 1 else ""}{pesos(min(map(subtotal, m["variants"])))}</span></a></li>'
 
 
 def ficha(m, v, destacada, menor):
@@ -250,10 +250,10 @@ for m in modelos:
     archivo, (color, blanco, foto) = escenas.get(m['name']), pared.get(m['name'], ('#526070', '1', '0 km'))
     if archivo:
         ruta = f'../assets/portada/{archivo}'
-        imagen = (f'<picture><source media="(max-width:51.25em),(max-width:67.5em) and (orientation:portrait)" srcset="{ruta}-750.webp 750w,{ruta}-movil.webp 960w" sizes="100vw">'
+        imagen = (f'<picture><source media="(max-width:51.25em),(max-width:67.5em) and (orientation:portrait)" srcset="{ruta}-750.webp 750w,{ruta}-movil.webp 960w" sizes="94vw">'
                   f'<img src="{ruta}.webp" alt="{nombre} {foto}" width="1536" height="864" fetchpriority="high"></picture>')
         escena = (f'<img src="../assets/escenas/{archivo}-768.webp" srcset="../assets/escenas/{archivo}-768.webp 768w,../assets/escenas/{archivo}-1100.webp 1100w,../assets/escenas/{archivo}.webp 1536w" '
-                  f'sizes="(max-width:51.25em) 100vw,55vw" alt="" width="1536" height="1024" loading="lazy">')
+                  f'sizes="(max-width:51.25em) 98vw,55vw" alt="" width="1536" height="1024" loading="lazy">')
     else:
         escena = ''
         imagen = f'<img class="sola" src="{escape(m["image"])}" alt="{escape(nombre)}">'
