@@ -68,7 +68,7 @@
     @media (hover:hover){.preguntas summary:hover{color:#a83408}}
     .preguntas summary:active,.menu div a:active,.enlace:active{opacity:.6}
     .btn:active,.chips button:active,.pausa:active,.cerrar:active,.menu summary:active{scale:.95}
-    .foto:active,.fila button:active,.versiones label:active{scale:.985}
+    .foto:active,.fila button:active{scale:.965}.versiones label:active{scale:.98}
     .btn[href*="wa.me"]::before,.enlace[href*="wa.me"]::before{content:"";flex:none;width:1.15em;height:1.15em;background:currentColor;-webkit-mask:var(--wa) center/contain no-repeat;mask:var(--wa) center/contain no-repeat}
     .btn svg{width:1.15em;height:1.15em;flex:none}
     .btn-senal{background:var(--senal);color:var(--noche)}
@@ -154,7 +154,7 @@
       .ficha .monto{font-size:2rem}
       .ficha .acciones{margin-top:.7rem}
       .lienzo [data-m=fiorino] img{object-position:50% 54%}
-      .pausa{width:2.5rem;height:2.5rem;right:1.2rem;bottom:.8rem}
+      .pausa{width:2.75rem;height:2.75rem;right:1.2rem;bottom:.8rem}
       .fila{padding-block:.3rem .5rem}
       .fila button{padding:.1rem .2rem .45rem}
       .fila img{height:2.3rem;margin-bottom:.2rem}
@@ -363,7 +363,8 @@
     .det-der .mas{display:flex;flex-wrap:wrap;gap:0 1.4rem;margin-block:-.4rem}
     .det-der .enlace{padding-inline:0;text-align:left}
     @media (max-height:28.75em){.cobro,.tira{position:static}}
-    @media (max-height:37.4em) and (max-width:22.5em){.cobro,.tira{position:static}}
+    @media (max-height:37.4em) and (max-width:22.5em){.tira{position:static}}
+    @media (max-height:30em) and (max-width:22.5em){.cobro{position:static}}
     #compra .bajada{margin-top:1rem;max-width:62ch}
     .ver{display:none;border:0;background:none;font-weight:500;font-size:.9rem;text-decoration:underline;text-underline-offset:.25em;min-height:2.75rem;padding:0 .5rem;margin:-.8rem 0;position:relative;z-index:1}
     .cobro p{flex:1 1 8rem;min-width:0}
@@ -454,6 +455,7 @@
       .cobro{padding:.5rem 0 .7rem}
     }
     @media (max-width:38.75em) and (max-height:42em){.lienzo.lienzo{max-height:calc(37svh - 2.6rem)}}
+    @media (max-width:38.75em) and (max-height:38em){.lienzo.lienzo{max-height:calc(37svh - 5.4rem)}}
     @media (max-width:38.75em) and (max-height:47.5em){.cuenta .auto{display:none}}
     @media (max-width:23.125em){.ficha .nombre{line-height:1.25}}
     /* Celular acostado: primero las versiones y el precio */
@@ -510,7 +512,7 @@
       .foto img{object-position:50% 64%}
       .modelos{row-gap:1.9rem}
       .modelo .btn,.modelo .enlace{flex:1;justify-content:center}
-      .chips{gap:.5rem .4rem;padding-block:4px}
+      .chips{gap:.4rem;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--margen)*-1);padding:8px var(--margen);margin-block:-4px;scroll-padding-inline:var(--margen);max-width:none}
       .chips button{flex:none}
       .chips button{padding-inline:.9rem}
       .filtros,.buscar{width:100%}
@@ -557,10 +559,10 @@
     .corto{display:none}
     @media (hover:none){a:active{opacity:.6}.btn:active{opacity:1}}
     @media (max-width:38.75em){
-      .corto{display:inline}.largo{display:none}
+      .corto{display:inline}.largo,.parte{display:none}
       /* Filtros: una fila de tipos que se desliza y otra con lupa, presupuesto y orden */
       #modelos{padding-top:2.4rem}#modelos .cabeza{margin-bottom:.8rem;gap:.6rem}.filtros{gap:.5rem;margin-bottom:.3rem}
-      .chips button{padding-inline:.85rem}
+      .chips button{padding-inline:.92rem}
       .buscar{grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:.4rem}
       .lupa{display:grid;place-items:center;width:3.3rem;height:3.3rem;border:1.5px solid var(--borde);border-radius:.85rem;background:var(--papel);transition:background-color .2s,color .2s,scale .16s var(--suave)}
       .lupa:active{scale:.95}
@@ -580,14 +582,13 @@
       .vacio{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;align-items:center;padding-block:1.5rem}.vacio[hidden]{display:none}.vacio p{flex:1 0 100%;margin:0}
       .vacio .btn{min-height:2.75rem}
       /* Vuelve a los filtros desde cualquier punto de la lista */
-      .a-filtros{display:flex;gap:.5rem;position:fixed;z-index:20;inset:auto auto max(.8rem,env(safe-area-inset-bottom)) 50%;width:max-content;max-width:calc(100% - 2*var(--margen));margin:0;translate:-50% 0;padding:.3rem;border-radius:99rem;background:#fff;box-shadow:0 .5rem 1.8rem rgba(13,18,25,.28);font-weight:650;line-height:1.2;color:#fff;transition:opacity .2s,translate .3s var(--suave),visibility .3s}
+      .a-filtros{display:flex;gap:.5rem;position:fixed;z-index:20;inset:auto auto max(.8rem,env(safe-area-inset-bottom)) 50%;width:max-content;max-width:calc(100% - 2*var(--margen));margin:0;translate:-50% 0;padding:0;border-radius:99rem;border:0;box-shadow:0 0 0 .2rem #fff,0 .5rem 1.8rem rgba(13,18,25,.3);font-weight:650;line-height:1.2;color:#fff;transition:opacity .2s,translate .3s var(--suave),visibility .3s}
       .a-filtros button{flex:1;min-width:0;border:0;color:#fff;font-weight:650;display:flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.75rem;padding:.4rem 1.1rem;border-radius:99rem;background:var(--noche);transition:scale .16s var(--suave)}
       .a-filtros:not(.ve){opacity:0;visibility:hidden;translate:-50% 130%}
       .a-filtros button:active{scale:.97}
-      .a-filtros .btn{padding:.4rem 1.1rem;min-height:2.75rem;flex:none}
-      .a-filtros b{font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+            .a-filtros b{font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
       .a-filtros svg{width:1.15rem;height:1.15rem;flex:none}
-      .filtros{scroll-margin-top:1rem}.modelo :is(a,button){scroll-margin-bottom:5rem}
+      .filtros{scroll-margin-top:1rem}.buscar{scroll-margin-top:.6rem}.modelo :is(a,button){scroll-margin-bottom:5rem}
       .comparar tfoot .btn{width:100%}
       .formas li:nth-child(n){min-height:28rem}
       .formas li:nth-child(n) h3{font-size:min(1.75rem,8.4vw);letter-spacing:-.04em}
@@ -596,8 +597,8 @@
       .det-cuenta div{flex-wrap:nowrap}
       .det-cuenta dt{min-width:0}
       .det-cuenta dd{flex:none}
-      .formas li:nth-child(n+2):nth-child(n+2){min-height:21rem}
-      .formas li:nth-child(1):nth-child(1){min-height:27.5rem}
+      .formas li:nth-child(n+2):nth-child(n+2){min-height:18rem}.formas li>picture{min-height:8.5rem}
+      .formas li:nth-child(1):nth-child(1){min-height:25rem}
       .cuenta .auto{aspect-ratio:1.75/1;object-position:50% 72%}
       .cuenta .bajada{margin-top:.8rem}.elegir{margin-top:1.1rem;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:.5rem}.elegir select.campo{padding-inline:.8rem 2rem;background-position:right .6rem center}
       .cuenta{padding-block:2.8rem}.cuenta .mesa{gap:1rem}.renglon{padding-block:.7rem}
@@ -633,14 +634,14 @@
       footer nav a{text-decoration:none;font-size:.95rem}
       html:has(.menu[open]){overflow:hidden}
       .cerrar{top:.55rem}
-      .tira{display:flex;align-items:center;min-height:4rem;padding-block:.6rem}
+      .tira{display:flex;flex-wrap:wrap;align-items:center;gap:0 1rem;min-height:4rem;padding-block:.6rem}#det-comparar{display:none}.tira .enlace{display:inline-flex}
       .cobro{padding-bottom:max(.9rem,env(safe-area-inset-bottom))}
       .cobro strong{margin-top:.2rem}
       .menu div a,.det-izq .links a{display:flex;align-items:center;min-height:2.75rem}
     }
     /* Ritmo del catálogo: un auto protagonista y pares */
     @media (min-width:22.4em) and (max-width:38.75em){
-      .modelos{grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem .8rem}
+      .modelos{grid-template-columns:repeat(2,minmax(0,1fr));gap:2.3rem .8rem}
       .modelo,.modelo.grande{grid-column:auto}
       .modelo.ancha{grid-column:1/-1}
       .modelo.ancha .foto{aspect-ratio:3/2;border-radius:1.4rem}
@@ -655,7 +656,7 @@
       .modelo:not(.ancha) h3{font-size:min(1.45rem,6.5vw)}
       .modelo .precio>:is(span,b){text-align:left}
       .modelo .precio>span{align-self:auto;font-size:.9rem;margin-top:.45rem;line-height:1.3}
-      .modelo:not(.ancha) .pie{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;gap:0 .3rem}.modelo:not(.ancha) .precio{display:contents}.modelo:not(.ancha) .pie :is(h3,.version,small,.toda){grid-column:1/-1}.modelo:not(.ancha) .precio>:is(span,b){margin-top:.35rem;font-size:.85rem;grid-column:1}.modelo:not(.ancha) .precio>b{grid-column:2}.modelo:not(.ancha) .toda+b{margin-top:0;grid-column:1/-1}.modelo:not(.ancha) .precio b{font-size:min(1.25rem,5.2vw);line-height:1.3}
+      .modelo .pie:nth-child(n){display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;gap:0 .3rem}.modelo .pie>.precio{display:contents}.modelo .pie :is(h3,.version,small,.toda){grid-column:1/-1}.modelo .pie>.precio>:is(span,b){margin-top:.35rem;grid-column:1}.modelo:not(.ancha) .pie>.precio>span{font-size:.85rem}.modelo .pie>.precio>b{grid-column:2}.modelo .pie>.precio>.toda+b{margin-top:0;grid-column:1/-1}.modelo:not(.ancha) .precio b{font-size:min(1.25rem,5.2vw);line-height:1.3}
       .modelo.ancha .precio b{font-size:1.7rem;line-height:1.2}
       .modelo .version{order:1;font-size:.9rem;line-height:1.3;color:var(--noche);text-wrap:balance}
       .modelo.ancha :is(.version,.precio small,.precio>span){font-size:.95rem}
@@ -665,11 +666,10 @@
       .modelo.ancha .acciones{padding-top:.9rem}
       .modelo:not(.ancha) .acciones{flex-wrap:nowrap;gap:.4rem;padding-top:.8rem}
       .modelo:not(.ancha) .btn{padding-inline:.5rem;font-size:.92rem;min-width:0}
-      .modelo:not(.ancha) .btn i{display:none}
-      .modelo:not(.ancha) .btn>span:first-child{white-space:nowrap}
-      .modelo:not(.ancha) .btn>span::first-letter{text-transform:uppercase}
-      .modelo:not(.ancha) .enlace{flex:none;width:2.75rem;padding:0;font-size:0;gap:0;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--borde)}
-      .modelo:not(.ancha) .enlace::before{width:1.2rem;height:1.2rem}
+            .modelo:not(.ancha) .btn>span:first-child{white-space:nowrap}
+            .modelo:not(.ancha) .enlace{display:none}
+      .modelo:not(.ancha) .btn{background:none;color:var(--noche);box-shadow:inset 0 0 0 1.5px var(--borde)}
+      .modelo.ancha .enlace{border-radius:99rem;text-decoration:none;font-size:1rem;box-shadow:inset 0 0 0 1.5px var(--borde)}
     }
     @media (max-width:51.25em){
       .comparar select.campo{font-size:1rem;letter-spacing:-.03em}
@@ -687,7 +687,8 @@
     /* Letra muy grande en pantalla chica: nada queda fijo encima del texto */
     @media (max-width:21em){.buscar>.rotulo:not(.por-texto) select{padding-inline:.6rem .2rem}.buscar>.rotulo:not(.por-texto)>span{left:.6rem}}
     @media (max-width:17em){.btn{padding-inline:min(1.45rem,4.5vw)}.formas li{--p:1rem;padding-inline:1rem}.formas .btn{align-self:stretch;font-size:min(1rem,6.6vw)}.formas .btn::before{display:none}.comparar{hyphens:auto}.comparar tfoot .btn::before{display:none}.comparar tfoot .btn{padding-inline:.2rem;font-size:min(1rem,7vw)}.comparar tbody td{font-size:min(1rem,6.4vw)}.comparar .fuerte td{font-size:min(1.35rem,6.8vw)}.det-der{padding-inline:.8rem}.tira{margin-inline:-.8rem;padding-inline:.8rem 4rem}.versiones label{padding-inline:.6rem;gap:0 .5rem}.versiones b{font-size:min(1em,8vw)}.cobro strong{font-size:min(1.5rem,11vw)}.buscar{grid-template-columns:minmax(0,1fr)}.det-izq .links{padding-right:3.4rem}.versiones label{grid-template-columns:auto minmax(0,1fr)}.versiones label>:is(b,small,.plus){grid-column:2;grid-row:auto;text-align:left}}
-    @media (max-width:20em){.comparar tbody .nombre-v{display:grid;order:-3}.comparar tbody .nombre-v td{font-size:1rem}.det-cuenta div{flex-wrap:wrap}}
+    @media (max-width:21em){.elegir{grid-template-columns:minmax(0,1fr)}}
+    @media (max-width:20em){.cerrar{position:absolute;right:0}.comparar thead .rotulo select.campo{background-position:right .3rem bottom .5rem;padding-right:1.1rem}.comparar tbody .nombre-v{display:grid;order:-3}.comparar tbody .nombre-v td{font-size:1rem}.det-cuenta div{flex-wrap:wrap}}
     @media (max-width:16em){html{scroll-padding:1rem 0}html:has(.menu[open]){overflow:visible}.top{position:relative}.menu div:nth-child(n){max-height:none}.menu[open]::before{display:none}.cmp-fija,.a-filtros{display:none}}
     @media (forced-colors:active){
       .lupa,.a-filtros button{border:1px solid ButtonText}
@@ -775,7 +776,7 @@
         <a class="solo-js" href="#comparar">Comparar</a>
         <a href="#compra">Financiación</a>
         <a class="btn btn-senal" data-t="Hola Manuel, vi tu página y quiero consultar por {x}." href="https://wa.me/5491168347348?text=Hola%20Manuel%2C%20vi%20tu%20p%C3%A1gina%20y%20quiero%20consultar%20por%20un%20Fiat%200%20km." target="_blank" rel="noopener noreferrer">WhatsApp<span class="oculto"> (abre WhatsApp en otra pestaña)</span></a>
-        <details class="menu" id="menu"><summary aria-label="Menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16"/><path d="M4 16h16"/></svg></summary><div><a href="#modelos">Modelos</a><a class="solo-js" href="#cuenta">La cuenta</a><a class="solo-js" href="#comparar">Comparar</a><a href="#compra">Financiación</a><a href="#contacto">Contacto</a></div></details>
+        <details class="menu" id="menu"><summary aria-label="Menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16"/><path d="M4 16h16"/></svg></summary><div><a href="#modelos">Modelos</a><a class="solo-js" href="#presupuesto">Por presupuesto</a><a class="solo-js" href="#cuenta">La cuenta</a><a class="solo-js" href="#comparar">Comparar</a><a href="#compra">Financiación</a><a href="#contacto">Contacto</a></div></details>
       </nav>
     </div>
   </header>
@@ -816,13 +817,13 @@
         <div class="buscar">
           <button type="button" class="lupa" id="lupa" aria-expanded="false" aria-controls="por-texto" aria-label="Buscar por nombre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button>
           <label class="rotulo por-texto" id="por-texto">Buscar<span class="oculto"> modelo o versión</span><input class="campo" id="buscar" type="search" placeholder="Cronos, CVT, 4x4" autocomplete="off"></label>
-          <label class="rotulo"><span>Presupuesto</span><select class="campo" id="hasta"><option value="">Sin tope</option><option value="35">Hasta $35 M</option><option value="40">Hasta $40 M</option><option value="45">Hasta $45 M</option><option value="50">Hasta $50 M</option><option value="55">Hasta $55 M</option><option value="60">Hasta $60 M</option></select></label>
+          <label class="rotulo" id="presupuesto"><span>Presupuesto</span><select class="campo" id="hasta"><option value="">Sin tope</option><option value="35">Hasta $35 M</option><option value="40">Hasta $40 M</option><option value="45">Hasta $45 M</option><option value="50">Hasta $50 M</option><option value="55">Hasta $55 M</option><option value="60">Hasta $60 M</option></select></label>
           <label class="rotulo"><span>Ordenar</span><select class="campo" id="orden"><option value="default">Por modelo</option><option value="low">Menor precio</option><option value="high">Mayor precio</option></select></label>
         </div>
       </div>
       <p class="conteo"><span id="conteo" role="status"></span> <button type="button" id="limpiar" hidden>Ver todos</button></p>
       <p class="forma" id="forma" role="status" hidden></p>
-      <div class="a-filtros" id="a-filtros"><button type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg><b id="a-filtros-que">Filtrar</b></button><a class="btn btn-senal" data-t="Hola Manuel, vi tu página y quiero consultar por {x}." href="https://wa.me/5491168347348?text=Hola%20Manuel%2C%20vi%20tu%20p%C3%A1gina%20y%20quiero%20consultar%20por%20un%20Fiat%200%20km." target="_blank" rel="noopener noreferrer">Consultar<span class="oculto"> (abre WhatsApp en otra pestaña)</span></a></div>
+      <div class="a-filtros" id="a-filtros"><button type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg><b id="a-filtros-que">Filtrar</b></button></div>
       <ul class="modelos" id="lista"><li class="modelo grande ancha" style="--c:#f9c341"><a class="foto" href="mobi/" tabindex="-1" aria-hidden="true"><img src="assets/escenas/mobi-768.webp" srcset="assets/escenas/mobi-480.webp 480w,assets/escenas/mobi-768.webp 768w,assets/escenas/mobi-1100.webp 1100w,assets/escenas/mobi.webp 1536w" sizes="(max-width:38.75em) 84vw,(max-width:67.5em) 44vw,44vw" alt="" width="1536" height="1024" loading="lazy"></a><div class="pie"><div><h3><a href="mobi/"><span class="oculto">Fiat </span>Mobi</a></h3><p class="version">Trekking 1.0</p></div><p class="precio"><span>Precio</span><b>$28.408.425</b><small>+ sellado <span class="cuanto">$946.200</span><span class="y-patente"> y patente</span></small></p></div><div class="acciones"><a class="btn btn-noche" href="mobi/"><span><i>Ver </i>la cuenta</span><span class="oculto"> del Fiat Mobi</span></a></div></li><li class="modelo grande" style="--c:#f48b73"><a class="foto" href="argo/" tabindex="-1" aria-hidden="true"><img src="assets/escenas/argo-768.webp" srcset="assets/escenas/argo-480.webp 480w,assets/escenas/argo-768.webp 768w,assets/escenas/argo-1100.webp 1100w,assets/escenas/argo.webp 1536w" sizes="(max-width:38.75em) 44vw,(max-width:67.5em) 44vw,44vw" alt="" width="1536" height="1024" loading="lazy"></a><div class="pie"><div><h3><a href="argo/"><span class="oculto">Fiat </span>Argo</a></h3><p class="version">Drive 1.3 MT</p></div><p class="precio"><span>Desde</span><b>$29.939.743</b><small>+ sellado <span class="cuanto">$1.157.100</span><span class="y-patente"> y patente</span></small></p></div><div class="acciones"><a class="btn btn-noche" href="argo/"><span><i>Ver </i>2 versiones</span><span class="oculto"> del Fiat Argo</span></a></div></li><li class="modelo" style="--c:#1d47ac"><a class="foto" href="cronos/" tabindex="-1" aria-hidden="true"><img src="assets/escenas/cronos-768.webp" srcset="assets/escenas/cronos-480.webp 480w,assets/escenas/cronos-768.webp 768w,assets/escenas/cronos-1100.webp 1100w,assets/escenas/cronos.webp 1536w" sizes="(max-width:38.75em) 44vw,(max-width:67.5em) 44vw,29vw" alt="" width="1536" height="1024" loading="lazy"></a><div class="pie"><div><h3><a href="cronos/"><span class="oculto">Fiat </span>Cronos</a></h3><p class="version">Drive 1.3 MT<span class="anio"> · modelo 2026</span></p></div><p class="precio"><span>Desde</span><b>$32.430.809</b><small>+ sellado <span class="cuanto">$1.293.516</span><span class="y-patente"> y patente</span></small></p></div><div class="acciones"><a class="btn btn-noche" href="cronos/"><span><i>Ver </i>5 versiones</span><span class="oculto"> del Fiat Cronos</span></a></div></li><li class="modelo" style="--c:#54c1b1"><a class="foto" href="pulse/" tabindex="-1" aria-hidden="true"><img src="assets/escenas/pulse-768.webp" srcset="assets/escenas/pulse-480.webp 480w,assets/escenas/pulse-768.webp 768w,assets/escenas/pulse-1100.webp 1100w,assets/escenas/pulse.webp 1536w" sizes="(max-width:38.75em) 44vw,(max-width:67.5em) 44vw,29vw" alt="" width="1536" height="1024" loading="lazy"></a><div class="pie"><div><h3><a href="pulse/"><span class="oculto">Fiat </span>Pulse</a></h3><p class="version">Drive 1.3 MT</p></div><p class="precio"><span>Desde</span><b>$35.271.253</b><small>+ sellado <span class="cuanto">$1.453.800</span><span class="y-patente"> y patente</span></small></p></div><div class="acciones"><a class="btn btn-noche" href="pulse/"><span><i>Ver </i>5 versiones</span><span class="oculto"> del Fiat Pulse</span></a></div></li><li class="modelo" style="--c:#f26017"><a class="foto" href="fastback/" tabindex="-1" aria-hidden="true"><img src="assets/escenas/fastback-768.webp" srcset="assets/escenas/fastback-480.webp 480w,assets/escenas/fastback-768.webp 768w,assets/escenas/fastback-1100.webp 1100w,assets/escenas/fastback.webp 1536w" sizes="(max-width:38.75em) 44vw,(max-width:67.5em) 44vw,29vw" alt="" width="1536" height="1024" loading="lazy"></a><div class="pie"><div><h3><a href="fastback/"><span class="oculto">Fiat </span>Fastback</a></h3><p class="version">1.3 Turbo</p></div><p class="precio"><span>Desde</span><b>$43.950.406</b><small>+ sellado <span class="cuanto">$1.795.500</span><span class="y-patente"> y patente</span></small></p></div><div class="acciones"><a class="btn btn-noche" href="fastback/"><span><i>Ver </i>2 versiones</span><span class="oculto"> del Fiat Fastback</span></a></div></li><li class="modelo grande ancha" style="--c:#b3a1c7"><a class="foto" href="600-hybrid/" tabindex="-1" aria-hidden="true"><img src="assets/escenas/600-768.webp" srcset="assets/escenas/600-480.webp 480w,assets/escenas/600-768.webp 768w,assets/escenas/600-1100.webp 1100w,assets/escenas/600.webp 1536w" sizes="(max-width:38.75em) 84vw,(max-width:67.5em) 44vw,44vw" alt="" width="1536" height="1024" loading="lazy"></a><div class="pie"><div><h3><a href="600-hybrid/"><span class="oculto">Fiat </span>600 Hybrid</a></h3><p class="version">1.2 Naranja · venta directa</p></div><p class="precio"><span>Desde</span><b>$35.807.951</b><small>+ sellado <span class="cuanto">$1.480.200</span><span class="y-patente"> y patente</span></small></p></div><div class="acciones"><a class="btn btn-noche" href="600-hybrid/"><span><i>Ver </i>2 versiones</span><span class="oculto"> del Fiat 600 Hybrid</span></a></div></li><li class="modelo grande" style="--c:#2c674a"><a class="foto" href="fiorino/" tabindex="-1" aria-hidden="true"><img src="assets/escenas/fiorino-768.webp" srcset="assets/escenas/fiorino-480.webp 480w,assets/escenas/fiorino-768.webp 768w,assets/escenas/fiorino-1100.webp 1100w,assets/escenas/fiorino.webp 1536w" sizes="(max-width:38.75em) 44vw,(max-width:67.5em) 44vw,44vw" alt="" width="1536" height="1024" loading="lazy"></a><div class="pie"><div><h3><a href="fiorino/"><span class="oculto">Fiat </span>Fiorino</a></h3><p class="version">Endurance 1.3 Firefly</p></div><p class="precio"><span>Precio</span><b>$30.179.119</b><small>+ sellado <span class="cuanto">$1.141.200</span><span class="y-patente"> y patente</span></small></p></div><div class="acciones"><a class="btn btn-noche" href="fiorino/"><span><i>Ver </i>la cuenta</span><span class="oculto"> del Fiat Fiorino</span></a></div></li><li class="modelo" style="--c:#7fb3de"><a class="foto" href="strada/" tabindex="-1" aria-hidden="true"><img src="assets/escenas/strada-768.webp" srcset="assets/escenas/strada-480.webp 480w,assets/escenas/strada-768.webp 768w,assets/escenas/strada-1100.webp 1100w,assets/escenas/strada.webp 1536w" sizes="(max-width:38.75em) 44vw,(max-width:67.5em) 44vw,29vw" alt="" width="1536" height="1024" loading="lazy"></a><div class="pie"><div><h3><a href="strada/"><span class="oculto">Fiat </span>Strada</a></h3><p class="version">Freedom 1.3 CS</p></div><p class="precio"><span>Desde</span><b>$34.148.583</b><small>+ sellado <span class="cuanto">$1.239.000</span><span class="y-patente"> y patente</span></small></p></div><div class="acciones"><a class="btn btn-noche" href="strada/"><span><i>Ver </i>4 versiones</span><span class="oculto"> del Fiat Strada</span></a></div></li><li class="modelo" style="--c:#1d2638"><a class="foto" href="toro/" tabindex="-1" aria-hidden="true"><img src="assets/escenas/toro-768.webp" srcset="assets/escenas/toro-480.webp 480w,assets/escenas/toro-768.webp 768w,assets/escenas/toro-1100.webp 1100w,assets/escenas/toro.webp 1536w" sizes="(max-width:38.75em) 44vw,(max-width:67.5em) 44vw,29vw" alt="" width="1536" height="1024" loading="lazy"></a><div class="pie"><div><h3><a href="toro/"><span class="oculto">Fiat </span>Toro</a></h3><p class="version">Freedom 1.3 Nafta 4x2 AT6</p></div><p class="precio"><span>Desde</span><b>$45.410.697</b><small>+ sellado <span class="cuanto">$1.842.900</span><span class="y-patente"> y patente</span></small></p></div><div class="acciones"><a class="btn btn-noche" href="toro/"><span><i>Ver </i>3 versiones</span><span class="oculto"> del Fiat Toro</span></a></div></li><li class="modelo" style="--c:#125364"><a class="foto" href="titano/" tabindex="-1" aria-hidden="true"><img src="assets/escenas/titano-768.webp" srcset="assets/escenas/titano-480.webp 480w,assets/escenas/titano-768.webp 768w,assets/escenas/titano-1100.webp 1100w,assets/escenas/titano.webp 1536w" sizes="(max-width:38.75em) 44vw,(max-width:67.5em) 44vw,29vw" alt="" width="1536" height="1024" loading="lazy"></a><div class="pie"><div><h3><a href="titano/"><span class="oculto">Fiat </span>Titano</a></h3><p class="version">Endurance MT 4x2</p></div><p class="precio"><span>Desde</span><b>$45.652.411</b><small>+ sellado <span class="cuanto">$1.650.000</span><span class="y-patente"> y patente</span></small></p></div><div class="acciones"><a class="btn btn-noche" href="titano/"><span><i>Ver </i>5 versiones</span><span class="oculto"> del Fiat Titano</span></a></div></li></ul>
       <div class="vacio" id="vacio" hidden><p role="status">No hay modelos con esa búsqueda.</p><button type="button" class="btn btn-noche" id="cercano" hidden></button> <button type="button" class="btn" id="limpiar2">Ver todos</button> <a class="btn btn-noche" href="https://wa.me/5491168347348?text=Hola%20Manuel%2C%20busco%20un%20Fiat%200%20km%20y%20no%20lo%20encuentro%20en%20tu%20p%C3%A1gina." target="_blank" rel="noopener noreferrer">Preguntale a Manuel<span class="oculto"> (abre WhatsApp en otra pestaña)</span></a></div>
       <noscript><p>Precios de referencia al 14/12/2026, con flete, formularios y patentamiento. En el 600 Hybrid la lista actual no cobra flete, formularios ni alistamiento, así que no figuran. Sellado y primera patente, aparte. Consultas por WhatsApp: +54 9 11 6834-7348.</p><table class="sin-js"><tr><th scope="row"><a href="mobi/">Fiat Mobi Trekking 1.0</a></th><td>$28.408.425</td></tr><tr><th scope="row"><a href="argo/">Fiat Argo Drive 1.3 MT</a></th><td>$29.939.743</td></tr><tr><th scope="row"><a href="argo/">Fiat Argo Drive 1.3 CVT</a></th><td>$33.045.100</td></tr><tr><th scope="row"><a href="cronos/">Fiat Cronos Drive 1.3 MT · MY26</a></th><td>$32.430.809</td></tr><tr><th scope="row"><a href="cronos/">Fiat Cronos Drive 1.3 Plus MT · MY27</a></th><td>$33.800.409</td></tr><tr><th scope="row"><a href="cronos/">Fiat Cronos Like 1.3 MT · MY27</a></th><td>$33.832.851</td></tr><tr><th scope="row"><a href="cronos/">Fiat Cronos Drive 1.3 CVT · MY27</a></th><td>$36.192.319</td></tr><tr><th scope="row"><a href="cronos/">Fiat Cronos Precision 1.3 CVT · MY27</a></th><td>$36.809.970</td></tr><tr><th scope="row"><a href="pulse/">Fiat Pulse Drive 1.3 MT</a></th><td>$35.271.253</td></tr><tr><th scope="row"><a href="pulse/">Fiat Pulse Drive 1.3 CVT</a></th><td>$36.875.294</td></tr><tr><th scope="row"><a href="pulse/">Fiat Pulse Impetus 1.0 Turbo CVT</a></th><td>$42.425.082</td></tr><tr><th scope="row"><a href="pulse/">Fiat Pulse Audace 1.0 Turbo CVT</a></th><td>$44.228.564</td></tr><tr><th scope="row"><a href="pulse/">Fiat Pulse Abarth Turbo 270 AT6</a></th><td>$45.065.324</td></tr><tr><th scope="row"><a href="fastback/">Fiat Fastback 1.3 Turbo</a></th><td>$43.950.406</td></tr><tr><th scope="row"><a href="fastback/">Fiat Fastback Abarth 1.3 Turbo</a></th><td>$46.303.442</td></tr><tr><th scope="row"><a href="600-hybrid/">Fiat 600 Hybrid 1.2 Naranja · venta directa</a></th><td>$35.807.951</td></tr><tr><th scope="row"><a href="600-hybrid/">Fiat 600 Hybrid 1.2 · precio con financiación</a></th><td>$39.755.151</td></tr><tr><th scope="row"><a href="fiorino/">Fiat Fiorino Endurance 1.3 Firefly</a></th><td>$30.179.119</td></tr><tr><th scope="row"><a href="strada/">Fiat Strada Freedom 1.3 CS</a></th><td>$34.148.583</td></tr><tr><th scope="row"><a href="strada/">Fiat Strada Freedom 1.3 CD</a></th><td>$35.929.375</td></tr><tr><th scope="row"><a href="strada/">Fiat Strada Volcano 1.3 CD CVT</a></th><td>$38.269.629</td></tr><tr><th scope="row"><a href="strada/">Fiat Strada Ultra 1.0 CD CVT</a></th><td>$40.267.332</td></tr><tr><th scope="row"><a href="toro/">Fiat Toro Freedom 1.3 Nafta 4x2 AT6</a></th><td>$45.410.697</td></tr><tr><th scope="row"><a href="toro/">Fiat Toro Volcano 1.3 Nafta 4x2 AT6</a></th><td>$49.951.035</td></tr><tr><th scope="row"><a href="toro/">Fiat Toro Volcano 2.2 Multijet 4x4 AT9</a></th><td>$58.584.646</td></tr><tr><th scope="row"><a href="titano/">Fiat Titano Endurance MT 4x2</a></th><td>$45.652.411</td></tr><tr><th scope="row"><a href="titano/">Fiat Titano Freedom 4WD MT</a></th><td>$53.370.245</td></tr><tr><th scope="row"><a href="titano/">Fiat Titano Freedom Plus 4WD AT8</a></th><td>$59.140.376</td></tr><tr><th scope="row"><a href="titano/">Fiat Titano Endurance 4WD MT</a></th><td>$59.455.706</td></tr><tr><th scope="row"><a href="titano/">Fiat Titano Ranch 4WD AT8</a></th><td>$61.632.147</td></tr></table></noscript>
@@ -920,7 +921,7 @@
         <p class="aviso-foto">Imagen ilustrativa: versión y color pueden variar.</p>
       </div>
       <div class="det-der">
-        <p class="tira" id="det-leyenda"></p>
+        <div class="tira"><p id="det-leyenda"></p><button type="button" class="enlace corto" id="det-comparar2">Comparar</button></div>
         <fieldset aria-labelledby="det-leyenda"><div class="versiones" id="det-versiones"></div></fieldset>
         <div class="mas"><button type="button" class="enlace" id="det-comparar">Comparar con otras</button><a class="enlace" id="det-duda" href="https://wa.me/5491168347348" target="_blank" rel="noopener noreferrer">¿Qué cambia entre versiones?<span class="oculto"> (abre WhatsApp en otra pestaña)</span></a></div>
         <dl class="det-cuenta" id="det-cuenta" tabindex="-1" aria-label="Desglose del subtotal"></dl>
@@ -1567,7 +1568,7 @@ const tarjetas = MODELS.map((m, i) => {
     chica = foto(m, 'escenas', '-768');
   li.className = 'modelo';
   li.style.setProperty('--c', e[1]);
-  li.innerHTML = `<div class="foto" data-abrir="${i}"><img src="${chica}"${e[0] ? ` srcset="${foto(m, 'escenas', '-480')} 480w,${chica} 768w,${foto(m, 'escenas', '-1100')} 1100w,${foto(m, 'escenas')} 1536w"` : ''} alt="Fiat ${esc(m.name)} ${e[3]}" width="1536" height="1024" loading="lazy"></div>
+  li.innerHTML = `<div class="foto" data-abrir="${i}"><img src="${chica}"${e[0] ? ` srcset="${foto(m, 'escenas', '-480')} 480w,${chica} 768w,${foto(m, 'escenas', '-1100')} 1100w,${foto(m, 'escenas')} 1536w"` : ''} alt="Fiat ${esc(m.name)} ${e[3]}" width="1536" height="1024" loading="lazy" fetchpriority="low"></div>
   <div class="pie"><div><h3><a href="${ancla(m)}/" aria-haspopup="dialog"><span class="oculto">Fiat </span>${esc(m.name)}</a></h3><p class="version"></p></div><p class="precio"><span>Desde</span><b></b><small>+ sellado y patente</small></p></div>
   <div class="acciones"><button type="button" class="btn btn-noche" data-abrir="${i}"><span class="cuales">${m.variants.length > 1 ? `<i>Ver </i>${m.variants.length} versiones` : '<i>Ver </i>la cuenta'}</span><span class="oculto"> del Fiat ${esc(m.name)}</span></button><a class="enlace" target="_blank" rel="noopener noreferrer">Consultar<span class="oculto"> por el Fiat ${esc(m.name)}</span>${NUEVA}</a></div>`;
   return li;
@@ -1900,7 +1901,7 @@ function pintarLista(ensayo) {
     if (otras) {
       const parte = (pal.length || tope || piso) && hallan[i] <= otras;
       li.querySelector('.cuales').innerHTML = parte
-        ? `Ver ${hallan[i]} de ${otras + 1}<i> versiones</i>`
+        ? `Ver ${hallan[i]} de ${otras + 1}<span class="parte"> versiones</span>`
         : `<i>Ver </i>${otras + 1} versiones`;
     }
     li.querySelector('.precio>span').textContent = !otras ? 'Precio' : elegida[i] === minima(m) ? 'Desde' : 'Esta versión';
@@ -1911,8 +1912,8 @@ function pintarLista(ensayo) {
     li.querySelector('.enlace').href = waLink(m, v);
   });
   $('lista').replaceChildren(...is.map(i => tarjetas[i]));
-  $('conteo').textContent =
-    `${n} ${n === 1 ? 'modelo' : 'modelos'}, ${vs} ${vs === 1 ? 'versión' : 'versiones'}${piso || tope ? `${piso ? ` desde ${money(piso)}` : ''}${tope ? ` hasta ${money(tope)}` : ''}, sin sellado ni primera patente` : ''}${sinCaja ? `. La lista no aclara la ${dato}: consultámela.` : dudosos.length ? `. En ${dudosos.join(', ').replace(/, ([^,]*)$/, ' y $1')} la lista no aclara la ${dato}: consultámela.` : ''}${nofigura ? `. «${nofigura}» no figura en la lista: consultámelo.` : ''}${afuera ? `. No está en ${afuera}: te muestro todos los tipos.` : ''}${n && /electric/.test(norm($('buscar').value)) ? '. No hay eléctricos en la lista: es lo más cercano.' : ''}`;
+  $('conteo').innerHTML =
+    `${n} ${n === 1 ? 'modelo' : 'modelos'}<span${tope || piso ? ' class="largo"' : ''}>, ${vs} ${vs === 1 ? 'versión' : 'versiones'}</span>${piso || tope ? `${piso ? ` desde ${money(piso)}` : ''}${tope ? ` hasta ${money(tope)}` : ''}<span class="largo">, sin sellado ni primera patente</span>` : ''}${sinCaja ? `. La lista no aclara la ${dato}: consultámela.` : dudosos.length ? `. En ${dudosos.join(', ').replace(/, ([^,]*)$/, ' y $1')} la lista no aclara la ${dato}: consultámela.` : ''}${nofigura ? `. «${esc(nofigura)}» no figura en la lista: consultámelo.` : ''}${afuera ? `. No está en ${afuera}: te muestro todos los tipos.` : ''}${n && /electric/.test(norm($('buscar').value)) ? '. No hay eléctricos en la lista: es lo más cercano.' : ''}`;
   $('conteo').parentNode.hidden = !n;
   $('limpiar').hidden = !(n && (tipo || pal.length || tope || piso || forma));
   // Lo elegido queda en la dirección: sirve para volver, recargar o compartir
@@ -1980,17 +1981,39 @@ $('lupa').addEventListener('click', () => {
     refrescar();
   }
   abrirBusca(si);
-  if (si) $('buscar').focus();
+  if (si) $('buscar').focus({ preventScroll: true });
 });
+// Con el teclado abierto, el campo queda arriba y se ve lo que se encuentra
+const buscaArriba = ya => {
+  if (chico.matches && document.activeElement === $('buscar'))
+    $('buscar')
+      .closest('.buscar')
+      .scrollIntoView({ block: 'start', behavior: ya || quieto.matches ? 'instant' : 'smooth' });
+};
+$('buscar').addEventListener('focus', () => buscaArriba());
+window.visualViewport?.addEventListener('resize', () => buscaArriba(true));
 $('a-filtros').firstElementChild.addEventListener('click', () => {
   document.querySelector('.filtros').scrollIntoView({ block: 'start', behavior: quieto.matches ? 'auto' : 'smooth' });
   $('chips').querySelector('[aria-pressed=true]')?.focus({ preventScroll: true });
 });
-// A mano mientras se recorre la lista
+// Aparece al volver hacia arriba: mientras se baja mirando autos no tapa nada
 {
   let pasaron = false,
     lista = false;
-  const pone = () => $('a-filtros').classList.toggle('ve', pasaron && lista);
+  let sube = false,
+    ya = scrollY;
+  const pone = () => $('a-filtros').classList.toggle('ve', pasaron && lista && sube);
+  addEventListener(
+    'scroll',
+    () => {
+      const d = scrollY - ya;
+      if (Math.abs(d) < 12) return;
+      sube = d < 0;
+      ya = scrollY;
+      pone();
+    },
+    { passive: true },
+  );
   new IntersectionObserver(
     ([e]) => {
       pasaron = !e.isIntersecting;
@@ -2003,7 +2026,7 @@ $('a-filtros').firstElementChild.addEventListener('click', () => {
       lista = e.isIntersecting;
       pone();
     },
-    { rootMargin: '0px 0px -55% 0px' },
+    { rootMargin: '0px 0px -85% 0px' },
   ).observe($('lista'));
 }
 // Safari solo muestra la respuesta al toque si la página escucha los toques
@@ -2053,6 +2076,20 @@ function refrescar() {
     funde = chico.matches || orden !== ordenVisto;
   ordenVisto = orden;
   $('lista').style.viewTransitionName = funde ? 'lista' : '';
+  const queda = [];
+  if (chico.matches) {
+    const t = tipo,
+      va = pintarLista(true),
+      hay = [...$('lista').children];
+    tipo = t;
+    for (let k = 0; k < va.length && va[k] === hay[k]; k++) {
+      const b = hay[k].getBoundingClientRect();
+      if (b.bottom > 0 && b.top < innerHeight) queda.push(hay[k]);
+    }
+    queda.forEach((li, k) => {
+      li.style.viewTransitionName = 'queda-' + k;
+    });
+  }
   const cerca = () =>
     funde ||
     tarjetas.forEach((li, i) => {
@@ -2080,6 +2117,9 @@ function refrescar() {
   v.ready.catch(() => {});
   v.finished.finally(() => {
     viaje = null;
+    queda.forEach(li => {
+      li.style.viewTransitionName = '';
+    });
     $('lista').style.viewTransitionName = '';
     document.documentElement.classList.remove('viaja');
     tarjetas.forEach(li => nombrar(li, ''));
@@ -2583,7 +2623,7 @@ function abrir(i, btn, j0 = minima(MODELS[i]), nueva = true) {
                   .replace(/^Motor /, '')
                   .replace('modelo ', '')
               : explicaCorto(v) || explica(v) + '. Caja: consultámela'
-          }${topeVisto && subtotal(v) > topeVisto ? '. <span class="supera">Supera tu presupuesto</span>' : ''}</small>${d ? `<span class="plus"><span class="largo">${money(d)} más</span><span class="corto">+${money(d)}</span></span>` : ''}`)(
+          }${topeVisto && subtotal(v) > topeVisto ? '. <span class="supera">Supera tu presupuesto</span>' : ''}${d ? `<span class="largo">. ${money(d)} más</span>` : ''}</small>${d ? `<span class="plus corto">+${money(d)}</span>` : ''}`)(
           subtotal(v) - subtotal(m.variants[minima(m)]),
         )}</label>`,
     )
@@ -2675,7 +2715,8 @@ function abrir(i, btn, j0 = minima(MODELS[i]), nueva = true) {
     ult = [],
     vel = 0,
     py = 0,
-    desde = 0;
+    desde = 0,
+    tarde = false;
   dlg.addEventListener(
     'touchstart',
     e => {
@@ -2683,6 +2724,7 @@ function abrir(i, btn, j0 = minima(MODELS[i]), nueva = true) {
         fin();
         return;
       }
+      tarde = false;
       py = e.touches[0].clientY;
       y0 = chico.matches && dlg.scrollTop <= 0 && e.touches.length === 1 ? e.touches[0].clientY : null;
       dy = 0;
@@ -2711,6 +2753,7 @@ function abrir(i, btn, j0 = minima(MODELS[i]), nueva = true) {
       py = ty;
       // Al llegar arriba de todo, el mismo gesto sigue arrastrando la hoja
       if (y0 === null && sube && chico.matches && dlg.scrollTop <= 0 && e.touches.length === 1) {
+        tarde = true;
         y0 = ty;
         dy = 0;
         ult = [[0, e.timeStamp]];
@@ -2738,7 +2781,7 @@ function abrir(i, btn, j0 = minima(MODELS[i]), nueva = true) {
     if (e && e.timeStamp - ult[ult.length - 1][1] > 80) vel = 0;
     dlg.offsetWidth;
     const va = dy - desde,
-      sale = va > 24 && vel > -0.3 && va + vel * 200 > 105;
+      sale = tarde ? va > 180 && vel > -0.3 : va > 24 && vel > -0.3 && va + vel * 200 > 105;
     // Sigue a la velocidad del dedo, sin frenarse al soltarla
     if (sale) {
       const ms = Math.round(Math.min(300, Math.max(120, (2.2 * (dlg.offsetHeight - dy)) / Math.max(vel, 0.1))));
@@ -2840,6 +2883,7 @@ addEventListener('popstate', () => {
     setTimeout(f, 60);
   }
 });
+$('det-comparar2').addEventListener('click', () => $('det-comparar').click());
 $('det-comparar').addEventListener('click', () => {
   const j = +dlg.querySelector('input[name=ver]:checked').value;
   clearTimeout(sigueAuto);
