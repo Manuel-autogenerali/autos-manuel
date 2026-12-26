@@ -5,7 +5,7 @@ Uso, desde la carpeta del sitio: python3 herramientas/actualizar.py"""
 import json
 import re
 import unicodedata
-from datetime import datetime
+from datetime import date, datetime
 from html import escape
 from pathlib import Path
 from string import Template
@@ -48,6 +48,13 @@ def explica(v):
 
 def en_anio(v):
     return re.sub(r'MY(\d\d)', r'modelo 20\1', v['version'])
+
+
+def corta(m, v):
+    """El año va en la bajada; en el nombre queda solo si hace falta para distinguir dos versiones."""
+    def sin_anio(x):
+        return re.sub(r' · MY\d\d$', '', x['version'])
+    return en_anio(v) if sum(sin_anio(x) == sin_anio(v) for x in m['variants']) > 1 else sin_anio(v)
 
 
 def explica_corto(v):
@@ -119,7 +126,7 @@ for m in modelos:
     if not n:
         print(f'Aviso: {m["name"]} no tiene escena propia. Agregá su línea en ESCENA y corré herramientas/imagenes.py')
         continue
-    faltan += [ruta for ruta in ([f'escenas/{n}{s}.webp' for s in ('', '-1100', '-768', '-480')] + [f'portada/{n}{s}.webp' for s in ('', '-movil', '-750')]
+    faltan += [ruta for ruta in ([f'escenas/{n}{s}.webp' for s in ('', '-1100', '-768', '-480')] + [f'portada/{n}{s}.webp' for s in ('', '-960', '-movil', '-750')]
                                  + [f'autos/{n}{s}.webp' for s in ('', '-200')] + [f'compartir/{n}.jpg']) if not (SITIO / 'assets' / ruta).exists()]
 if faltan:
     raise SystemExit('Faltan fotos. Generalas con herramientas/imagenes.py o sacá el modelo de ESCENA:\n  assets/' + '\n  assets/'.join(faltan))
@@ -192,15 +199,19 @@ def otro(m):
 
 
 def ficha(m, v, destacada):
-    mensaje = (f"Hola Manuel, me interesa el Fiat {m['name']} {v['version']}. Vi el subtotal de {pesos(subtotal(v))} (Lista {numero}, {fecha}), "
+    mensaje = (f"Hola Manuel, me interesa el Fiat {m['name']} {en_anio(v)}. Vi el subtotal de {pesos(subtotal(v))} (Lista {numero}, {fecha}), "
                'sin sellado ni primera patente. ¿Me confirmás disponibilidad y condiciones?')
     renglones = [('Vehículo', v['price']), ('Flete, formularios y alistamiento', v['freight']), ('Patentamiento', v['registration'])]
     cuenta = ''.join(f'<div><dt>{q}</dt><dd>{pesos(n)}</dd></div>' for q, n in renglones if n)
-    return (f'<li><h3>{escape(en_anio(v))}</h3><p class="explica">{escape(explica_corto(v))}</p><p class="total"><span>Subtotal</span> <strong>{pesos(subtotal(v))}</strong></p><details{" open" if destacada else ""}><summary>La cuenta<span class="oculto"> del {escape(v["version"])}</span></summary><dl>{cuenta}'
+    return (f'<li><h3>{escape(corta(m, v))}</h3><p class="explica">{escape(explica_corto(v))}</p><p class="total"><span>Subtotal</span> <strong>{pesos(subtotal(v))}</strong></p><details{" open" if destacada else ""}><summary>La cuenta<span class="oculto"> del {escape(v["version"])}</span></summary><dl>{cuenta}'
             f'<div class="aparte"><dt>Sellado, aparte al retirar</dt><dd>{pesos(round(v["listPrice"] * .03))}</dd></div></dl></details>'
             f'<a class="btn {"noche"}" href="{WHATSAPP}{quote(mensaje)}" target="_blank" rel="noopener noreferrer">Consultar'
             f'<span class="oculto"> por el Fiat {escape(m["name"])} {escape(v["version"])} (abre WhatsApp en otra pestaña)</span></a></li>')
 
+
+# Para el mapa del sitio: cada página lleva la fecha de su último cambio real
+mapa = SITIO / 'sitemap.xml'
+cambios = dict(re.findall(r'<loc>(.+?)</loc><lastmod>(.+?)</lastmod>', mapa.read_text(encoding='utf-8'))) if mapa.exists() else {}
 
 for m in modelos:
     slug, nombre = guiones(m['name']), 'Fiat ' + m['name']
@@ -221,7 +232,9 @@ for m in modelos:
         {'@type': 'ListItem', 'position': 2, 'name': nombre, 'item': f'{URL}{slug}/'}]}
     carpeta = SITIO / slug
     carpeta.mkdir(exist_ok=True)
-    (carpeta / 'index.html').write_text(plantilla.substitute(
+    pagina = carpeta / 'index.html'
+    antes = pagina.read_text(encoding='utf-8') if pagina.exists() else ''
+    pagina.write_text(plantilla.substitute(
         nombre=escape(nombre), slug=slug, url=f'{URL}{slug}/', color=color, tinta='#fff' if blanco == '1' else '#0d1219', desde=desde,
         lista=numero, fecha=fecha, titulo_versiones='La cuenta completa' if cantidad == 1 else f'Las {cantidad} versiones',
         boton=f'<a class="btn {"claro" if blanco == "1" else "noche"}" href="#versiones">{"Ver la cuenta" if cantidad == 1 else f"Ver las {cantidad} versiones"}</a>',
@@ -237,6 +250,8 @@ for m in modelos:
         otros=''.join(otro(o) for o in modelos if o is not m),
         datos=json.dumps({'@context': 'https://schema.org', '@graph': [auto(m), datos['@graph'][1], migas]}, ensure_ascii=False).replace('</', '<\\/')),
         encoding='utf-8')
+    if pagina.read_text(encoding='utf-8') != antes:
+        cambios[f'{URL}{slug}/'] = str(date.today())
 
 # La página de un modelo que salió de la lista se borra, para que no queden precios viejos publicados
 for vieja in SITIO.glob('*/index.html'):
@@ -246,7 +261,8 @@ for vieja in SITIO.glob('*/index.html'):
             vieja.parent.rmdir()
         print(f'Borré la página /{vieja.parent.name}/: el modelo ya no está en la lista')
 
+cambios[URL] = max(cambios.values())
 paginas = [URL] + [f'{URL}{guiones(m["name"])}/' for m in modelos] + [URL + 'privacidad.html']
-(SITIO / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-                                   + ''.join(f'  <url><loc>{p}</loc>{"" if p.endswith(".html") else f"<lastmod>{dia}</lastmod>"}</url>\n' for p in paginas) + '</urlset>\n', encoding='utf-8')
+mapa.write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                                   + ''.join(f'  <url><loc>{p}</loc>{"" if p.endswith(".html") else f"<lastmod>{cambios.get(p, dia)}</lastmod>"}</url>\n' for p in paginas) + '</urlset>\n', encoding='utf-8')
 print(f'Lista {numero} ({fecha}): {len(modelos)} modelos, {filas.count("<tr>")} versiones')

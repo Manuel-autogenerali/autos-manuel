@@ -7,12 +7,12 @@ const explica = new Function(html.match(/^const explica = [\s\S]*?^};/m)[0] + 'r
 let malas = 0,
   vistas = 0;
 for (const m of modelos) {
-  const carpeta = m.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  const carpeta = m.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
   const pagina = readFileSync(`${carpeta}/index.html`, 'utf8');
   for (const v of m.variants) {
     vistas++;
     const texto = explica(v).replace(/, (color naranja|precio si).*$/, '');
-    if (!pagina.includes(`<h3>${v.version.replace(/MY(\d\d)/, 'modelo 20$1')}</h3><p class="explica">${texto}</p>`)) {
+    if (!pagina.includes(`<h3>${v.version.replace(/ · MY\d\d$/, '')}</h3><p class="explica">${texto}</p>`)) {
       malas++;
       console.log(`::error::${m.name} ${v.version}: index.html dice «${texto}» y la página del modelo no`);
     }

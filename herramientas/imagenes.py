@@ -38,6 +38,7 @@ def compartir(nombre, foto):
 def portada(nombre, archivo):
     foto = Image.open(archivo).convert('RGB').resize((1536, 864), Image.LANCZOS)
     guardar(foto, f'portada/{nombre}.webp', calidad=82)
+    guardar(foto, f'portada/{nombre}-960.webp', 960)
     celular = foto.crop((440, 0, 1536, 864))
     guardar(celular, f'portada/{nombre}-movil.webp', 960, 70)
     guardar(celular, f'portada/{nombre}-750.webp', 750, 70)
