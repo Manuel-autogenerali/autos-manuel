@@ -23,6 +23,23 @@ def subtotal(v):
     return v['price'] + v['freight'] + v['registration']
 
 
+def explica(v):
+    """Las siglas de la versión en palabras. Es la misma regla que explica() en index.html."""
+    s = v['version']
+    motor = re.search(r'\b(\d\.\d)T?\b', s)
+    anio = re.search(r'MY(\d\d)', s)
+    turbo = re.search(r'turbo|\d\.\dT', s, re.I)
+    partes = [
+        ' '.join(filter(None, ['motor ' + motor[1] if motor else '', 'turbo' if turbo else '', 'híbrido' if 'hybrid' in (v.get('model', '') + s).lower() else ''])),
+        'caja automática' if re.search(r'CVT|\bAT\d?\b', s, re.I) else 'caja manual' if re.search(r'\bMT\b', s, re.I) else '',
+        'tracción 4x4' if re.search(r'4x4|4WD', s, re.I) else '',
+        'cabina doble' if re.search(r'\bCD\b', s) else 'cabina simple' if re.search(r'\bCS\b', s) else '',
+        'modelo 20' + anio[1] if anio else '',
+        'color naranja, por venta directa' if 'naranja' in s.lower() else 'precio si comprás con financiación' if 'financiaci' in s.lower() else '']
+    texto = ', '.join(filter(None, partes))
+    return texto[:1].upper() + texto[1:]
+
+
 def guiones(s):
     s = unicodedata.normalize('NFD', s).encode('ascii', 'ignore').decode().lower()
     return re.sub(r'[^a-z0-9]+', '-', s).strip('-')
@@ -30,6 +47,10 @@ def guiones(s):
 
 html = ARCHIVO.read_text(encoding='utf-8')
 modelos = json.loads(re.search(r'^const MODELS=(.*?);?\s*$', html, re.M).group(1))
+for m in modelos:
+    for v in m['variants']:
+        malos = [k for k in ('price', 'freight', 'registration', 'listPrice') if not isinstance(v.get(k), int) or v[k] < 0 or (v[k] == 0 and k != 'freight')]
+        assert not malos, f'Revisá {", ".join(malos)} en {m["name"]} {v["version"]}: tiene que ser un número entero mayor que cero'
 numero, fecha = re.search(r"const LISTA=\{numero:'(.+?)',fecha:'(.+?)'\}", html).groups()
 
 filas = ''.join(
@@ -58,7 +79,7 @@ def auto(m):
     totales = [subtotal(v) for v in m['variants']]
     slug = escenas.get(m['name'])
     ancla = f'{URL}{guiones(m["name"])}/'
-    return {'@type': 'Car', 'name': 'Fiat ' + m['name'], 'url': ancla, 'brand': {'@type': 'Brand', 'name': 'Fiat'},
+    return {'@type': ['Product', 'Car'], 'name': 'Fiat ' + m['name'], 'url': ancla, 'brand': {'@type': 'Brand', 'name': 'Fiat'},
             'image': f'{URL}assets/escenas/{slug}.webp' if slug else m['image'],
             'itemCondition': 'https://schema.org/NewCondition',
             'offers': {'@type': 'AggregateOffer', 'url': ancla, 'priceCurrency': 'ARS', 'lowPrice': min(totales),
@@ -87,12 +108,18 @@ WHATSAPP = 'https://wa.me/5491168347348?text='
 plantilla = Template((SITIO / 'herramientas' / 'modelo.html').read_text(encoding='utf-8'))
 
 
+def otro(m):
+    archivo = escenas.get(m['name'])
+    mini = f'<img src="../assets/autos/{archivo}.webp" alt="" width="360" height="186" loading="lazy">' if archivo else ''
+    return f'<li><a href="../{guiones(m["name"])}/">{mini}<b>{escape(m["name"])}</b><span>Desde {pesos(min(map(subtotal, m["variants"])))}</span></a></li>'
+
+
 def ficha(m, v, destacada):
     mensaje = (f"Hola Manuel, me interesa el Fiat {m['name']} {v['version']}. Vi el subtotal de {pesos(subtotal(v))} (Lista {numero}, {fecha}), "
                'sin sellado ni primera patente. ¿Me confirmás disponibilidad y condiciones?')
     renglones = [('Vehículo', v['price']), ('Flete, formularios y alistamiento', v['freight']), ('Patentamiento', v['registration'])]
     cuenta = ''.join(f'<div><dt>{q}</dt><dd>{pesos(n)}</dd></div>' for q, n in renglones if n)
-    return (f'<li><h3>{escape(v["version"])}</h3><p class="total"><span>Subtotal</span> <strong>{pesos(subtotal(v))}</strong></p><dl>{cuenta}'
+    return (f'<li><h3>{escape(v["version"])}</h3><p class="explica">{explica(v)}</p><p class="total"><span>Subtotal</span> <strong>{pesos(subtotal(v))}</strong></p><dl>{cuenta}'
             f'<div class="aparte"><dt>Sellado, aparte al retirar</dt><dd>{pesos(round(v["listPrice"] * .03))}</dd></div></dl>'
             f'<a class="btn {"senal" if destacada else "noche"}" href="{WHATSAPP}{quote(mensaje)}" target="_blank" rel="noopener noreferrer">Consultar'
             f'<span class="oculto"> por el Fiat {escape(m["name"])} {escape(v["version"])} (se abre en otra pestaña)</span></a></li>')
@@ -101,6 +128,14 @@ def ficha(m, v, destacada):
 for m in modelos:
     slug, nombre = guiones(m['name']), 'Fiat ' + m['name']
     archivo, (color, blanco, foto) = escenas.get(m['name']), pared.get(m['name'], ('#526070', '1', '0 km'))
+    if archivo:
+        ruta = f'../assets/portada/{archivo}'
+        imagen = (f'<picture><source media="(max-width:51.25em),(max-width:67.5em) and (orientation:portrait)" srcset="{ruta}-750.webp 750w,{ruta}-movil.webp 960w" sizes="100vw">'
+                  f'<img src="{ruta}.webp" alt="{nombre} {foto}" width="1536" height="864" fetchpriority="high"></picture>')
+        escena = (f'<img src="../assets/escenas/{archivo}-768.webp" srcset="../assets/escenas/{archivo}-768.webp 768w,../assets/escenas/{archivo}.webp 1536w" '
+                  f'sizes="(max-width:51.25em) 100vw,55vw" alt="" width="1536" height="1024" loading="lazy">')
+    else:
+        imagen, escena = f'<img class="sola" src="{escape(m["image"])}" alt="{escape(nombre)}">', ''
     versiones = sorted(m['variants'], key=subtotal)
     desde, cantidad = pesos(subtotal(versiones[0])), len(versiones)
     migas = {'@type': 'BreadcrumbList', 'itemListElement': [
@@ -109,17 +144,27 @@ for m in modelos:
     carpeta = SITIO / slug
     carpeta.mkdir(exist_ok=True)
     (carpeta / 'index.html').write_text(plantilla.substitute(
-        nombre=nombre, slug=slug, url=f'{URL}{slug}/', color=color, tinta='#fff' if blanco == '1' else '#0d1219', desde=desde,
+        nombre=escape(nombre), slug=slug, url=f'{URL}{slug}/', color=color, tinta='#fff' if blanco == '1' else '#0d1219', desde=desde,
         lista=numero, fecha=fecha, titulo_versiones='La cuenta completa' if cantidad == 1 else f'Las {cantidad} versiones',
-        alt=f'{nombre} {foto}',
+        boton=f'<a class="btn claro" href="#versiones">{"Ver la cuenta" if cantidad == 1 else f"Ver las {cantidad} versiones"}</a>',
+        comparar='' if cantidad == 1 else f'<p class="comparar"><a href="../#{slug}">Comparar versiones una al lado de la otra</a></p>',
+        consulta=f'{WHATSAPP}{quote(f"Hola Manuel, vi tu página y quiero consultar por el {nombre} 0 km.")}',
         resumen=f'{nombre} 0 km en Buenos Aires desde {desde}. ' + ('Precio' if cantidad == 1 else f'Precio de sus {cantidad} versiones') + ' con vehículo, flete, formularios y patentamiento.'
         if versiones[0]['freight'] else f'{nombre} 0 km en Buenos Aires desde {desde}. Precio de cada versión con patentamiento. La lista actual no cobra flete ni formularios.',
-        incluye='con flete, formularios y patentamiento' if versiones[0]['freight'] else 'con patentamiento',
-        foto=f'../assets/portada/{archivo}' if archivo else m['image'], compartir=f'{URL}assets/compartir/{archivo}.jpg' if archivo else URL + 'assets/og.jpg',
+        incluye='con flete, formularios y patentamiento' if versiones[0]['freight'] else 'con patentamiento. La lista actual no cobra flete ni formularios.',
+        imagen=imagen, escena=escena, compartir=f'{URL}assets/compartir/{archivo}.jpg' if archivo else URL + 'assets/og.jpg',
         versiones=''.join(ficha(m, v, i == 0) for i, v in enumerate(versiones)),
-        otros=''.join(f'<a href="../{guiones(o["name"])}/">{o["name"]}</a>' for o in modelos if o is not m),
+        otros=''.join(otro(o) for o in modelos if o is not m),
         datos=json.dumps({'@context': 'https://schema.org', '@graph': [auto(m), datos['@graph'][0], migas]}, ensure_ascii=False).replace('</', '<\\/')),
         encoding='utf-8')
+
+# La página de un modelo que salió de la lista se borra, para que no queden precios viejos publicados
+for vieja in SITIO.glob('*/index.html'):
+    if vieja.parent.name not in {guiones(m['name']) for m in modelos} and 'Generado por herramientas/actualizar.py' in vieja.read_text(encoding='utf-8'):
+        vieja.unlink()
+        if not any(vieja.parent.iterdir()):
+            vieja.parent.rmdir()
+        print(f'Borré la página /{vieja.parent.name}/: el modelo ya no está en la lista')
 
 paginas = [URL] + [f'{URL}{guiones(m["name"])}/' for m in modelos] + [URL + 'privacidad.html']
 (SITIO / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
