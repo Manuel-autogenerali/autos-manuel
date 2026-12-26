@@ -110,7 +110,7 @@
     .portada{touch-action:pan-y pinch-zoom}
     .lienzo picture{clip-path:inset(-200vh 0 -200vh 100%)}
     .lienzo picture::before{content:"";position:absolute;inset:-200vh 0;background:var(--p)}
-    .lienzo picture::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--p) 6%,transparent 38%);opacity:.6;-webkit-mask-image:linear-gradient(#000 66%,transparent 84%);mask-image:linear-gradient(#000 66%,transparent 84%)}
+    .lienzo picture::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--p) 6%,transparent 38%);opacity:.6;-webkit-mask-image:linear-gradient(#000 84%,transparent 97%);mask-image:linear-gradient(#000 84%,transparent 97%)}
     .lienzo picture.on{clip-path:inset(-200vh 0)}
     .lienzo img{position:relative;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
     .portada-texto{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:flex-start;gap:clamp(1.1rem,3.2svh,2.2rem);padding-block:clamp(1.6rem,6.5svh,5rem) 1.5rem;pointer-events:none}
@@ -139,7 +139,8 @@
     .pausa svg{width:1.1rem;height:1.1rem}
 
     .ficha .falta{font-size:.94rem;margin-top:.15rem}
-    @media (min-width:51.3125em){.ficha .que,.ficha .falta{max-width:17.5rem}}
+    @media (min-width:51.3125em) and (min-height:720.1px) and (max-height:830px) and (orientation:landscape){.portada-texto{padding-block:1.5rem 1rem;gap:.9rem}}
+    @media (min-width:51.3125em) and (orientation:landscape){.ficha .que,.ficha .falta{max-width:17.5rem}}
     @media (min-width:80em){.ficha .falta{max-width:20rem}}
     @media (orientation:landscape) and (max-width:64em),(orientation:landscape) and (max-height:480px){.ficha .que,.ficha .falta{max-width:14rem;font-size:.9rem}}
     @media (min-width:51.3125em) and (max-height:720px) and (orientation:landscape){
@@ -199,7 +200,7 @@
     .foto{position:relative;cursor:pointer;transition:scale .16s var(--suave);overflow:hidden;border-radius:clamp(1.1rem,1.6vw,2rem);aspect-ratio:3/2;background:var(--c)}
     .foto img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--suave)}
     @media (hover:hover){.foto:hover img{transform:scale(1.035)}}
-    .modelo .pie{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.15rem 1rem;align-items:start;padding:1.1rem .15rem 0}
+    .modelo .pie{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.15rem 1rem;align-items:start;padding:1.1rem 0 0}
     .modelo h3{font-size:clamp(1.6rem,2vw,2.3rem)}
     .modelo.grande h3{font-size:clamp(1.6rem,2.7vw,3.1rem)}
     .modelo h3 a{text-decoration:underline transparent 2px;text-underline-offset:.18em}
@@ -213,7 +214,8 @@
     .modelo .acciones{display:flex;flex-wrap:wrap;gap:.5rem;padding-top:.95rem;margin-top:auto}
     .enlace{display:inline-flex;align-items:center;gap:.45rem;min-height:2.75rem;padding:.5rem .9rem;font-weight:650;font-size:.95rem;text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--senal);text-underline-offset:.35em;border:0;background:none;color:inherit}
     @media (hover:hover){.enlace:hover{text-decoration-color:currentColor}}
-    .modelo .precio small{display:block;max-width:22ch;margin-left:auto;text-wrap:balance;color:var(--ruta);font-size:.875rem;line-height:1.3}
+    .modelo .precio small span{display:inline-block;max-width:100%}
+    .modelo .precio small{display:block;max-width:25ch;margin-left:auto;color:var(--ruta);font-size:.875rem;line-height:1.3}
     .modelo .btn i{font-style:normal;white-space:pre}
     .modelo .btn{gap:0;min-height:2.75rem;padding:.5rem 1.15rem;font-size:.95rem}
     .nota{color:var(--ruta);font-size:.9rem;max-width:88ch;margin-top:2.6rem;text-wrap:pretty}
@@ -340,6 +342,8 @@
     .det-der .mas{display:flex;flex-wrap:wrap;gap:0 1.4rem;margin-block:-.4rem}
     .det-der .enlace{padding-inline:0;text-align:left}
     @media (max-height:28.75em){.cobro,.tira{position:static}}
+    @media (max-height:34em) and (max-width:22.5em){.cobro,.tira{position:static}}
+    #compra .bajada{margin-top:1rem;max-width:62ch}
     .ver{display:none;border:0;background:none;font-weight:500;font-size:.875rem;text-decoration:underline;text-underline-offset:.25em;min-height:2.75rem;padding:0 .5rem;margin:-.8rem 0}
     .cobro p{flex:1 1 8rem;min-width:0}
     .cobro small{display:block;font-weight:400;font-size:.875rem;color:var(--ruta);margin-top:.15rem}
@@ -405,9 +409,10 @@
       .det-izq img,.una .det-izq img{aspect-ratio:960/757;margin-top:0;-webkit-mask-image:linear-gradient(transparent,#000 14%);mask-image:linear-gradient(transparent,#000 14%)}
     }
     @media (min-width:38.8125em) and (max-width:67.5em) and (orientation:portrait){
-      .lienzo{max-height:none;margin-top:-8rem}
+      .lienzo{max-height:34rem;margin-top:-6rem}
+      .lienzo img{object-position:50% 78%}
       .lienzo picture::after{display:block;background:radial-gradient(60% 34% at 12% 8%,var(--p) 45%,transparent);opacity:.9;-webkit-mask-image:none;mask-image:none}
-      .portada .lema{max-width:15em}
+      .portada .lema{max-width:19em;text-wrap:balance}
       .lienzo img{-webkit-mask-image:linear-gradient(transparent,#000 17%);mask-image:linear-gradient(transparent,#000 17%)}
       .contacto img{aspect-ratio:16/9}
       h2{font-size:3rem}
@@ -555,12 +560,15 @@
     /* Las versiones y los importes entran cuando la foto ya se acomodó */
     .abre .det-der>*{animation:asoma .18s .22s both}
     /* Si el panel entra entero, la foto pasa por debajo de él */
-    .panel .det-der{view-transition-name:panel;background:var(--papel);border-radius:0 1.4rem 1.4rem 0}
+    .panel .det-der{view-transition-name:panel;background:var(--papel);--r:clamp(1.1rem,1.6vw,2rem);border-radius:0 var(--r) var(--r) 0}
     .panel .det-der>*{animation:none}
     .panel .cerrar{view-transition-name:cerrar}
     ::view-transition-group(panel){z-index:3}
     ::view-transition-group(cerrar){z-index:4}
-    .panel::view-transition-new(panel),.panel::view-transition-new(cerrar){animation:asoma .18s .06s both}
+    .panel::view-transition-new(panel),.panel::view-transition-new(cerrar){animation:crece .3s cubic-bezier(.22,.8,.24,1) both}
+    .panel::view-transition-new(panel){transform-origin:var(--px) var(--py)}
+    .panel::view-transition-new(cerrar){transform-origin:var(--qx) var(--qy)}
+    .panel .tira{border-top-right-radius:inherit}
     .cierra::view-transition-group(*){animation-duration:.26s}
     @keyframes asoma{from{opacity:0}}
     .abre dialog,.abre dialog::backdrop,.cierra dialog,.cierra dialog::backdrop{transition:none}
@@ -591,7 +599,7 @@
     <section class="portada" id="inicio" aria-label="Portada">
       <div class="lienzo" id="lienzo">
         <button type="button" class="pausa" id="pausa" aria-label="Pausar la portada"></button>
-        <picture class="on" style="--p:#f26017"><source media="(max-width:51.25em),(max-width:67.5em) and (orientation:portrait)" srcset="assets/portada/fastback-750.webp 750w,assets/portada/fastback-movil.webp 960w" sizes="100vw"><img src="assets/portada/fastback.webp" alt="Fiat Fastback gris estacionado frente a una pared naranja" width="1536" height="864" fetchpriority="high"></picture>
+        <picture class="on" data-m="fastback" style="--p:#f26017"><source media="(max-width:51.25em),(max-width:67.5em) and (orientation:portrait)" srcset="assets/portada/fastback-750.webp 750w,assets/portada/fastback-movil.webp 960w" sizes="100vw"><img src="assets/portada/fastback.webp" alt="Fiat Fastback gris estacionado frente a una pared naranja" width="1536" height="864" fetchpriority="high"></picture>
       </div>
       <div class="portada-texto caja">
         <div>
@@ -670,6 +678,7 @@
 
     <section class="seccion hielo caja" id="compra" aria-labelledby="t-compra">
       <h2 id="t-compra">Comprás a tu manera</h2>
+      <p class="bajada">Cada botón abre WhatsApp con un mensaje por <strong id="para">un Fiat 0 km</strong>.</p>
       <ul class="formas">
         <li><img src="assets/financiacion.webp" srcset="assets/financiacion-768.webp 768w,assets/financiacion.webp 1280w" sizes="(max-width:51.25em) 90vw,56vw" alt="" width="1280" height="960" loading="lazy"><h3>Financiación</h3><p>Te paso las opciones disponibles para tu versión y armamos la que mejor te quede. Los gastos del crédito se cotizan por separado.</p><a class="btn btn-noche" data-t="Hola Manuel, quiero ver opciones de financiación para {x}." href="https://wa.me/5491168347348?text=Hola%20Manuel%2C%20quiero%20ver%20opciones%20de%20financiaci%C3%B3n%20para%20un%20Fiat%200%20km." target="_blank" rel="noopener noreferrer">Pedir financiación<span class="oculto"> (se abre en otra pestaña)</span></a></li>
         <li><img src="assets/directa.webp" srcset="assets/directa-560.webp 560w,assets/directa.webp 960w" sizes="(max-width:51.25em) 90vw,33vw" alt="" width="960" height="720" loading="lazy"><h3>Venta convencional</h3><p>Tu 0 km directo, sin plan de ahorro.</p><a class="btn btn-noche" data-t="Hola Manuel, quiero comprar {x} de forma directa, sin plan de ahorro." href="https://wa.me/5491168347348?text=Hola%20Manuel%2C%20quiero%20comprar%20un%20Fiat%200%20km%20de%20forma%20directa%2C%20sin%20plan%20de%20ahorro." target="_blank" rel="noopener noreferrer">Comprar directo<span class="oculto"> (se abre en otra pestaña)</span></a></li>
@@ -726,7 +735,7 @@
         <p class="aparte" id="det-aparte"></p>
         <div class="mas"><button type="button" class="enlace" id="det-comparar">Comparar con otras</button><a class="enlace" id="det-duda" href="https://wa.me/5491168347348" target="_blank" rel="noopener noreferrer">¿Qué cambia entre versiones?<span class="oculto"> (se abre en otra pestaña)</span></a></div>
         <p class="aviso-foto">Imagen ilustrativa. Puede variar según versión y color.</p>
-        <div class="cobro"><p>Subtotal <button type="button" class="ver" id="det-ver">Ver desglose</button><span class="oculto" role="status" id="det-aviso"></span><strong id="det-total" aria-hidden="true"></strong><small>+ sellado y patente</small></p><a id="det-wa" href="https://wa.me/5491168347348" class="btn btn-senal" target="_blank" rel="noopener noreferrer">Consultar<span class="oculto"> (se abre en otra pestaña)</span></a></div>
+        <div class="cobro"><p>Subtotal <button type="button" class="ver" id="det-ver">Ver desglose</button><span class="oculto" role="status" id="det-aviso"></span><strong id="det-total" aria-hidden="true"></strong><small id="det-cual"></small></p><a id="det-wa" href="https://wa.me/5491168347348" class="btn btn-senal" target="_blank" rel="noopener noreferrer">Consultar<span class="oculto"> (se abre en otra pestaña)</span></a></div>
       </div>
     </div>
   </dialog>
@@ -800,10 +809,12 @@ const explica = v => {
   return o && o[0].toUpperCase() + o.slice(1);
 };
 /* Los botones de las formas de compra recuerdan el último auto que la persona miró */
-const recordar = (m, v) =>
+const recordar = (m, v) => {
+  $('para').textContent = `el Fiat ${m.name} ${v.version}`;
   document
     .querySelectorAll('.formas [data-t]')
     .forEach(a => (a.href = wa(a.dataset.t.replace('{x}', `el Fiat ${m.name} ${v.version}`))));
+};
 const NUEVA = '<span class="oculto"> (se abre en otra pestaña)</span>';
 const incluye = v => (v.freight ? 'con flete, formularios y patentamiento' : 'con patentamiento');
 const partes = v => [
@@ -875,7 +886,9 @@ let dialogoAbierto = false,
   const claro = m => !!escena(m)[2],
     tinta = m => (claro(m) ? '#fff' : '#0d1219'),
     CURVA = 'cubic-bezier(.65,0,.2,1)';
+  let leido = act;
   function textos(m) {
+    leido = MODELS.indexOf(m);
     const v = base(m);
     $('p-nombre').textContent = `Fiat ${m.name} ${v.version}`;
     $('p-monto').textContent = money(subtotal(v));
@@ -889,20 +902,20 @@ let dialogoAbierto = false,
     sec.style.setProperty('--pared', escena(m)[1]);
     sec.classList.toggle('clara', claro(m));
   };
-  function marcar(i) {
+  function marcar(i, ya) {
     [...fila.children].forEach((b, k) => b.setAttribute('aria-current', k === i));
     if (
       (!cargada && !movil.matches) ||
       (fila.contains(document.activeElement) && document.activeElement.matches(':focus-visible'))
     )
       return;
-    centrar(fila.children[i]);
+    centrar(fila.children[i], ya);
   }
-  function centrar(b) {
+  function centrar(b, ya) {
     if (fila.scrollWidth > fila.clientWidth)
       fila.scrollTo({
         left: b.offsetLeft - (fila.clientWidth - b.offsetWidth) / 2,
-        behavior: quieto.matches ? 'auto' : 'smooth',
+        behavior: ya || quieto.matches ? 'instant' : 'smooth',
       });
   }
   function capa(i, atras) {
@@ -1067,7 +1080,7 @@ let dialogoAbierto = false,
     const b = e.target.closest('button');
     if (b) elegir(+b.dataset.i);
   });
-  $('p-ver').addEventListener('click', e => abrir(act, e.currentTarget));
+  $('p-ver').addEventListener('click', e => abrir(leido, e.currentTarget));
   ficha.addEventListener('pointerenter', e => {
     if (e.pointerType === 'mouse') {
       encima = true;
@@ -1140,6 +1153,10 @@ let dialogoAbierto = false,
   sec.addEventListener(
     'touchstart',
     e => {
+      if (g) {
+        soltar();
+        return;
+      }
       g =
         e.touches.length === 1 && !arrastra
           ? {
@@ -1219,7 +1236,15 @@ let dialogoAbierto = false,
   boton();
   textos(MODELS[act]);
   pared(MODELS[act]);
-  requestAnimationFrame(() => marcar(act));
+  requestAnimationFrame(() => marcar(act, true));
+  // Si el auto de la portada salió de la lista, entra la foto del que queda primero
+  const fija = lienzo.querySelector('picture');
+  if (fija.dataset.m !== escena(MODELS[act])[0]) {
+    const p = capa(act, false);
+    fija.remove();
+    p.className = 'on';
+    p.style.visibility = '';
+  }
   if (cargada) seguir();
   else
     addEventListener(
@@ -1497,12 +1522,12 @@ function pintarLista() {
         : '');
     li.querySelector('.precio span').textContent = !otras ? 'Precio' : elegida[i] === minima(m) ? 'Desde' : 'Esta versión';
     li.querySelector('.precio b').textContent = money(subtotal(v));
-    li.querySelector('.precio small').textContent = `+ ${money(sellado(v))} de sellado y la patente`;
+    li.querySelector('.precio small').innerHTML = `<span>+ ${money(sellado(v))} de sellado</span> y primera patente`;
     li.querySelector('.enlace').href = waLink(m, v);
   });
   $('lista').replaceChildren(...is.map(i => tarjetas[i]));
   $('conteo').textContent =
-    `${n} ${n === 1 ? 'modelo' : 'modelos'}, ${vs} ${vs === 1 ? 'versión' : 'versiones'}${piso || tope ? `${piso ? ` desde ${money(piso)}` : ''}${tope ? ` hasta ${money(tope)}` : ''}, sin sellado ni primera patente` : ''}${sinCaja ? '. La lista no aclara la caja: consultámela.' : dudosos.length ? `. En ${dudosos.join(', ').replace(/, ([^,]*)$/, ' y $1')} la lista no aclara la caja: consultámela.` : ''}${afuera ? `. No está en ${afuera}: te muestro todos los tipos.` : ''}`;
+    `${n} ${n === 1 ? 'modelo' : 'modelos'}, ${vs} ${vs === 1 ? 'versión' : 'versiones'}${piso || tope ? `${piso ? ` desde ${money(piso)}` : ''}${tope ? ` hasta ${money(tope)}` : ''}, sin sellado ni primera patente` : ''}${sinCaja ? '. La lista no aclara la caja: consultámela.' : dudosos.length ? `. En ${dudosos.join(', ').replace(/, ([^,]*)$/, ' y $1')} la lista no aclara la caja: consultámela.` : ''}${afuera ? `. No está en ${afuera}: te muestro todos los tipos.` : ''}${n && /electric/.test(norm($('buscar').value)) ? '. No hay eléctricos en la lista: es lo más cercano.' : ''}`;
   $('limpiar').hidden = !(n && (tipo || pal.length || tope || piso));
   // Lo elegido queda en la dirección: sirve para volver, recargar o compartir
   const q = new URLSearchParams(location.search);
@@ -1625,6 +1650,14 @@ $('orden').addEventListener('change', refrescar);
 $('hasta').addEventListener('change', refrescar);
 $('limpiar').addEventListener('click', verTodos);
 $('limpiar2').addEventListener('click', verTodos);
+// Hacia la página del modelo, la foto de la tarjeta viaja con el clic
+$('lista').addEventListener('click', e => {
+  const a = e.target.closest('h3 a');
+  if (a) a.closest('li').querySelector('.foto').style.viewTransitionName = 'auto';
+});
+addEventListener('pageshow', e => {
+  if (e.persisted) tarjetas.forEach(li => nombrar(li, ''));
+});
 $('lista').addEventListener('click', e => {
   const b = e.target.closest('[data-abrir]');
   if (b) abrir(+b.dataset.abrir, b.closest('li').querySelector('.btn'), elegida[+b.dataset.abrir]);
@@ -1785,9 +1818,6 @@ const opVersiones = (m, sel = 0) =>
     });
     const filas = [
       ['Versión', v => esc(v.version) + (explica(v) ? `<small>${explica(v)}</small>` : ''), '', 'carac'],
-      ['Vehículo', v => money(v.price)],
-      ['Flete, formularios y alistamiento', v => (v.freight ? money(v.freight) : '$0 en esta lista')],
-      ['Patentamiento', v => money(v.registration)],
       [
         'Subtotal',
         (v, k) => {
@@ -1799,6 +1829,9 @@ const opVersiones = (m, sel = 0) =>
         },
         'fuerte',
       ],
+      ['Vehículo', v => money(v.price)],
+      ['Flete, formularios y alistamiento', v => (v.freight ? money(v.freight) : '$0 en esta lista')],
+      ['Patentamiento', v => money(v.registration)],
       ['Sellado, aparte al retirar', v => money(sellado(v))],
     ];
     $('cmp-cuerpo').innerHTML = filas
@@ -1888,6 +1921,7 @@ function pintarDetalle(anim) {
   $('det-duda').href = wa(`Hola Manuel, ¿qué cambia entre las versiones del Fiat ${m.name}? Estoy mirando la ${v.version}.`);
   $('det-aparte').innerHTML = aparte(v);
   $('det-wa').href = waLink(m, v);
+  $('det-cual').textContent = `${corta(m, v)}, más sellado y patente`;
   recordar(m, v);
 }
 /* #cronos abre el modelo; #cronos/drive-1-3-cvt-my27, esa versión */
@@ -1955,6 +1989,15 @@ function abrir(i, btn, j0 = minima(MODELS[i]), nueva = true) {
       img.style.viewTransitionName = 'foto';
       mostrarla();
       raiz.classList.toggle('panel', dlg.scrollHeight <= dlg.clientHeight + 1);
+      // Todo crece desde el mismo punto de la pantalla
+      for (const [q, a, b] of [
+        ['.det-der', '--px', '--py'],
+        ['.cerrar', '--qx', '--qy'],
+      ]) {
+        const c = dlg.querySelector(q).getBoundingClientRect();
+        raiz.style.setProperty(a, r.left + r.width / 2 - c.left + 'px');
+        raiz.style.setProperty(b, r.top - c.top + 'px');
+      }
     }));
     v.ready.catch(() => {});
     v.finished.finally(() => {
@@ -1981,6 +2024,10 @@ function abrir(i, btn, j0 = minima(MODELS[i]), nueva = true) {
   dlg.addEventListener(
     'touchstart',
     e => {
+      if (y0 !== null && e.touches.length > 1) {
+        fin();
+        return;
+      }
       py = e.touches[0].clientY;
       y0 = chico.matches && dlg.scrollTop <= 0 && e.touches.length === 1 ? e.touches[0].clientY : null;
       dy = 0;
@@ -2091,8 +2138,13 @@ const segunUrl = () => {
   }
   if (i < 0) {
     if (dlg.open) yAntes === null ? dlg.close() : cerrar();
-  } else if (!dlg.open || i !== actual || versionUrl(i) !== +dlg.querySelector('input[name=ver]:checked').value)
+  } else if (!dlg.open || i !== actual || versionUrl(i) !== +dlg.querySelector('input[name=ver]:checked').value) {
+    if (history.state?.detalle) {
+      yAntes = history.state.y;
+      history.scrollRestoration = 'manual';
+    }
     abrir(i, origen, versionUrl(i), false);
+  }
 };
 addEventListener('popstate', () => {
   volviendo = false;
@@ -2122,14 +2174,20 @@ $('det-comparar').addEventListener('click', () => {
   compararCon(actual, j);
   origen = null;
   alSalir = () => {
-    history.scrollRestoration = 'auto';
-    history.pushState(null, '', '#comparar');
     $('comparar').scrollIntoView({ behavior: quieto.matches ? 'auto' : 'smooth' });
     const s = $('cmp-cab').querySelector('select');
     s.focus({ preventScroll: true });
     if (innerHeight < 700) s.scrollIntoView({ block: 'center', behavior: quieto.matches ? 'auto' : 'smooth' });
-  };
+  }; // El detalle queda en el historial: Atrás vuelve a él
+  yAntes = null;
+  history.scrollRestoration = 'auto';
+  history.pushState(null, '', '#comparar');
   dlg.close();
+  setTimeout(() => {
+    const f = alSalir;
+    alSalir = null;
+    f?.();
+  }, 60);
 });
 /* Un clic mientras las tarjetas viajan o el detalle se cierra no se pierde: termina el movimiento y llega a su botón */
 let cierre = null,

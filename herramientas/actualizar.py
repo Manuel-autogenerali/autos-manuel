@@ -63,7 +63,7 @@ for m in modelos:
         assert not malos, f'Revisá {", ".join(malos)} en {m["name"]} {v["version"]}: tiene que ser un número entero mayor que cero'
 
 filas = ''.join(
-    f'<tr><th scope="row">Fiat {m["name"]} {v["version"]}</th>'
+    f'<tr><th scope="row">Fiat {escape(m["name"])} {escape(v["version"])}</th>'
     f'<td>{pesos(subtotal(v))}</td></tr>'
     for m in modelos for v in m['variants'])
 sin_flete = [m['name'] for m in modelos if not any(v['freight'] for v in m['variants'])]
@@ -147,7 +147,7 @@ def ficha(m, v, destacada):
                'sin sellado ni primera patente. ¿Me confirmás disponibilidad y condiciones?')
     renglones = [('Vehículo', v['price']), ('Flete, formularios y alistamiento', v['freight']), ('Patentamiento', v['registration'])]
     cuenta = ''.join(f'<div><dt>{q}</dt><dd>{pesos(n)}</dd></div>' for q, n in renglones if n)
-    return (f'<li><h3>{escape(v["version"])}</h3><p class="explica">{explica(v)}</p><p class="total"><span>Subtotal</span> <strong>{pesos(subtotal(v))}</strong></p><details{" open" if destacada else ""}><summary>La cuenta<span class="oculto"> del {escape(v["version"])}</span></summary><dl>{cuenta}'
+    return (f'<li><h3>{escape(v["version"])}</h3><p class="explica">{escape(explica(v))}</p><p class="total"><span>Subtotal</span> <strong>{pesos(subtotal(v))}</strong></p><details{" open" if destacada else ""}><summary>La cuenta<span class="oculto"> del {escape(v["version"])}</span></summary><dl>{cuenta}'
             f'<div class="aparte"><dt>Sellado, aparte al retirar</dt><dd>{pesos(round(v["listPrice"] * .03))}</dd></div></dl></details>'
             f'<a class="btn {"senal" if destacada else "noche"}" href="{WHATSAPP}{quote(mensaje)}" target="_blank" rel="noopener noreferrer">Consultar'
             f'<span class="oculto"> por el Fiat {escape(m["name"])} {escape(v["version"])} (se abre en otra pestaña)</span></a></li>')
@@ -177,9 +177,11 @@ for m in modelos:
         lista=numero, fecha=fecha, titulo_versiones='La cuenta completa' if cantidad == 1 else f'Las {cantidad} versiones',
         boton=f'<a class="btn {"claro" if blanco == "1" else "noche"}" href="#versiones">{"Ver la cuenta" if cantidad == 1 else f"Ver las {cantidad} versiones"}</a>',
         comparar='' if cantidad == 1 else f'<p class="comparar"><a href="../#comparar/{slug}">Comparar versiones una al lado de la otra</a></p>',
+        financiacion=WHATSAPP + quote(f'Hola Manuel, quiero ver opciones de financiación para el {nombre} 0 km.'),
+        propuesta=WHATSAPP + quote(f'Hola Manuel, quiero hacer una propuesta por el {nombre} 0 km.'),
         consulta=f'{WHATSAPP}{quote(f"Hola Manuel, vi tu página y quiero consultar por el {nombre} 0 km.")}',
-        resumen=f'{nombre} 0 km en Buenos Aires desde {desde}. ' + ('Precio' if cantidad == 1 else f'Precio de sus {cantidad} versiones') + ' con vehículo, flete, formularios y patentamiento.'
-        if versiones[0]['freight'] else f'{nombre} 0 km en Buenos Aires desde {desde}. Precio de cada versión con patentamiento. La lista actual no cobra flete ni formularios.',
+        resumen=f'{escape(nombre)} 0 km en Buenos Aires desde {desde}. ' + ('Precio' if cantidad == 1 else f'Precio de sus {cantidad} versiones') + ' con vehículo, flete, formularios y patentamiento.'
+        if versiones[0]['freight'] else f'{escape(nombre)} 0 km en Buenos Aires desde {desde}. Precio de cada versión con patentamiento. La lista actual no cobra flete ni formularios.',
         incluye='con flete, formularios y patentamiento' if versiones[0]['freight'] else 'con patentamiento. La lista actual no cobra flete ni formularios.',
         imagen=imagen, escena=escena, sellado=pesos(round(versiones[0]['listPrice'] * .03)), compartir=f'{URL}assets/compartir/{archivo}.jpg' if archivo else URL + 'assets/og.jpg',
         versiones=''.join(ficha(m, v, i == 0) for i, v in enumerate(versiones)),

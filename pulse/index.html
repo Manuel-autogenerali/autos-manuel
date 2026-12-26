@@ -46,6 +46,8 @@
     footer a{display:inline-block;padding:.75rem 0}
     header nav{display:flex;align-items:center;gap:1.1rem;margin-left:auto}
     header .btn{min-height:2.75rem;padding:.4rem 1.1rem;font-size:.94rem}
+    .salto{position:absolute;left:-999px;top:0;z-index:50;background:#fff;padding:12px 18px}
+    .salto:focus{left:12px;top:12px}
     .marca{gap:.55rem;text-decoration:none}
     .marca i{width:1.35rem;height:1.35rem;border-radius:50%;border:.28rem solid var(--noche);background:var(--senal);box-shadow:inset 0 0 0 .14rem #fff}
     .auto{position:relative;overflow:hidden;background:var(--c);color:var(--t);min-height:min(38rem,78svh);display:flex;align-items:center}
@@ -53,12 +55,12 @@
     .auto picture::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--c) 6%,transparent 40%);opacity:.65;-webkit-mask-image:linear-gradient(#000 66%,transparent 84%);mask-image:linear-gradient(#000 66%,transparent 84%)}
     .auto div{position:relative;z-index:1;padding:3rem var(--margen);max-width:42%}
     @media (max-width:67.5em){.auto div{max-width:39%}}
-    @media (min-width:100em){.auto picture::after{-webkit-mask-image:linear-gradient(#000 80%,transparent 94%);mask-image:linear-gradient(#000 80%,transparent 94%)}}
+    @media (min-width:100em){.auto picture::after{opacity:.82;-webkit-mask-image:linear-gradient(#000 88%,transparent 99%);mask-image:linear-gradient(#000 88%,transparent 99%)}.auto small{max-width:none}}
     h1{font-size:clamp(2.8rem,5.2vw,5.8rem)}
     picture,img{display:block;max-width:100%}
     .auto p{margin-top:1.2rem}
     .auto strong{display:block;font-size:clamp(1.8rem,3vw,3.2rem);font-weight:700;letter-spacing:-.04em;line-height:1.1}
-    .auto p span,.auto small{display:block;max-width:30ch;font-size:.94rem}
+    .auto p span,.auto small{display:block;text-wrap:balance;max-width:30ch;font-size:.94rem}
     .auto small{font-size:.875rem}
     .auto .btn{margin-top:1.5rem}
     .auto .sola{left:auto;right:var(--margen);width:46%;object-fit:contain;object-position:50% 50%}
@@ -97,6 +99,11 @@
     .quien div{padding:clamp(56px,6vw,7rem) clamp(1.5rem,3vw,4rem) clamp(56px,6vw,7rem) var(--margen);align-self:center}
     .quien p{color:#aeb9c3;margin-top:1.2rem;max-width:44ch}
     .quien .btn{margin-top:1.7rem}
+    .quien .mas{display:flex;flex-wrap:wrap;gap:0 1.6rem;margin-top:.7rem}
+    .quien .mas a{color:#fff;font-weight:650;padding:.65rem 0}
+    .auto .botones{display:flex;flex-wrap:wrap;gap:.6rem}
+    .auto .botones .btn{margin:0}
+    .auto .segundo{background:rgba(255,255,255,.92);color:var(--noche)}
     .quien img{height:100%;object-fit:cover}
     .comparar{margin-top:.6rem;font-weight:650}
     .comparar a{display:inline-block;padding:.65rem 0}
@@ -104,8 +111,9 @@
     @media (max-width:51.25em),(max-width:67.5em) and (orientation:portrait){
       .auto{display:block;min-height:0}
       .auto picture::after{display:none}
+      .auto .botones .btn{flex:1;padding-inline:1rem;white-space:nowrap}
       .auto div{max-width:none;padding:1.8rem var(--margen) .4rem}
-      .auto img{position:static;height:auto;aspect-ratio:960/757;margin-top:-3.5rem;-webkit-mask-image:linear-gradient(transparent,#000 17%);mask-image:linear-gradient(transparent,#000 17%)}
+      .auto img{position:static;height:auto;aspect-ratio:960/757;margin-top:-1rem;-webkit-mask-image:linear-gradient(transparent,#000 17%);mask-image:linear-gradient(transparent,#000 17%)}
       header .btn::before{display:none}
       main .quien{grid-template-columns:minmax(0,1fr)}
       .quien div{padding-right:var(--margen)}
@@ -118,10 +126,11 @@
     @media (max-height:30em),(max-width:20.5em){header{position:static}}
     @media (forced-colors:active){.btn{border:1px solid ButtonText}.btn::before,.marca i{forced-color-adjust:none}.btn::before{background:ButtonText!important}.versiones li{border:1px solid CanvasText}}
     /* De un modelo a otro, un fundido corto */
-    @media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}}
+    @media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}.auto picture{view-transition-name:auto}::view-transition-group(auto){animation-duration:.36s;animation-timing-function:cubic-bezier(.22,.8,.24,1);overflow:clip}::view-transition-old(auto),::view-transition-new(auto){height:100%;object-fit:cover}::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}}
   </style>
 </head>
 <body>
+  <a class="salto" href="#versiones">Ir a las versiones</a>
   <header>
     <a class="marca" href="../"><i aria-hidden="true"></i>Autos Transparentes</a>
     <nav><a href="../#modelos">Ver todos</a><a class="btn senal" href="https://wa.me/5491168347348?text=Hola%20Manuel%2C%20vi%20tu%20p%C3%A1gina%20y%20quiero%20consultar%20por%20el%20Fiat%20Pulse%200%20km." target="_blank" rel="noopener noreferrer">WhatsApp<span class="oculto"> (se abre en otra pestaña)</span></a></nav>
@@ -131,7 +140,7 @@
       <div>
         <h1>Fiat Pulse</h1>
         <p>Desde <strong>$35.271.253</strong> <span>con flete, formularios y patentamiento</span> <small>Aparte: sellado de $1.453.800 y primera patente</small></p>
-        <a class="btn noche" href="#versiones">Ver las 5 versiones</a>
+        <p class="botones"><a class="btn noche" href="#versiones">Ver las 5 versiones</a> <a class="btn segundo" href="https://wa.me/5491168347348?text=Hola%20Manuel%2C%20vi%20tu%20p%C3%A1gina%20y%20quiero%20consultar%20por%20el%20Fiat%20Pulse%200%20km." target="_blank" rel="noopener noreferrer">Consultar<span class="oculto"> (se abre en otra pestaña)</span></a></p>
       </div>
       <picture><source media="(max-width:51.25em),(max-width:67.5em) and (orientation:portrait)" srcset="../assets/portada/pulse-750.webp 750w,../assets/portada/pulse-movil.webp 960w" sizes="100vw"><img src="../assets/portada/pulse.webp" alt="Fiat Pulse blanco frente a una pared turquesa" width="1536" height="864" fetchpriority="high"></picture>
     </div>
@@ -156,6 +165,7 @@
         <p>Asesoro la compra de tu Fiat 0 km a través de AutoGenerali S.A. Es venta convencional: de contado o con financiación, sin plan de ahorro.</p>
         <p>AutoGenerali S.A., Casa Central<br>Av. Triunvirato 3470, CABA</p>
         <a class="btn senal" href="https://wa.me/5491168347348?text=Hola%20Manuel%2C%20vi%20tu%20p%C3%A1gina%20y%20quiero%20consultar%20por%20el%20Fiat%20Pulse%200%20km." target="_blank" rel="noopener noreferrer">Escribime por WhatsApp<span class="oculto"> (se abre en otra pestaña)</span></a>
+        <p class="mas"><a href="https://wa.me/5491168347348?text=Hola%20Manuel%2C%20quiero%20ver%20opciones%20de%20financiaci%C3%B3n%20para%20el%20Fiat%20Pulse%200%20km." target="_blank" rel="noopener noreferrer">Pedir financiación<span class="oculto"> (se abre en otra pestaña)</span></a> <a href="https://wa.me/5491168347348?text=Hola%20Manuel%2C%20quiero%20hacer%20una%20propuesta%20por%20el%20Fiat%20Pulse%200%20km." target="_blank" rel="noopener noreferrer">Hacer mi propuesta<span class="oculto"> (se abre en otra pestaña)</span></a></p>
       </div>
       <img src="../assets/escenas/pulse-768.webp" srcset="../assets/escenas/pulse-768.webp 768w,../assets/escenas/pulse-1100.webp 1100w,../assets/escenas/pulse.webp 1536w" sizes="(max-width:51.25em) 100vw,55vw" alt="" width="1536" height="1024" loading="lazy">
     </section>
