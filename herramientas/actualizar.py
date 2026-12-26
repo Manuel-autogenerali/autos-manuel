@@ -62,12 +62,13 @@ try:
 except ValueError:
     raise SystemExit(f'La fecha de LISTA ({fecha}) no existe. Va como día/mes/año, por ejemplo 14/12/2026')
 for m in modelos:
+    assert m.get('variants'), f'{m["name"]} no tiene versiones: agregale al menos una o sacá el modelo de la lista'
     for v in m['variants']:
         malos = [k for k in ('price', 'freight', 'registration', 'listPrice') if not isinstance(v.get(k), int) or v[k] < 0 or (v[k] == 0 and k != 'freight')]
         assert not malos, f'Revisá {", ".join(malos)} en {m["name"]} {v["version"]}: tiene que ser un número entero mayor que cero'
 
 filas = ''.join(
-    f'<tr><th scope="row">Fiat {escape(m["name"])} {escape(v["version"])}</th>'
+    f'<tr><th scope="row"><a href="{guiones(m["name"])}/">Fiat {escape(m["name"])} {escape(v["version"])}</a></th>'
     f'<td>{pesos(subtotal(v))}</td></tr>'
     for m in modelos for v in m['variants'])
 sin_flete = [m['name'] for m in modelos if not any(v['freight'] for v in m['variants'])]
@@ -81,8 +82,15 @@ html = re.sub(r'(<span data-fecha>).*?(</span>)', rf'\g<1>{fecha}\g<2>', html)
 html = re.sub(r'(<span data-lista>).*?(</span>)', rf'\g<1>{numero}\g<2>', html)
 
 # Datos estructurados
-escenas = {n: s for n, s, *_ in re.findall(r"^  '(.+?)':\['(.+?)','(#\w+)',(\d),'(.+?)','(.+?)'\]", html, re.M)}
-pared = {n: r for n, *r in re.findall(r"^  '(.+?)':\['.+?','(#\w+)',(\d),'.+?','(.+?)'\]", html, re.M)}
+hallado = re.search(r'^const ESCENA\s*=\s*\{(.*?)\};', html, re.M | re.S)
+assert hallado, 'No encontré ESCENA en index.html'
+escenas, pared = {}, {}
+for renglon in filter(None, map(str.strip, hallado[1].splitlines())):
+    valores = [a or b for a, b in re.findall(r"""'([^']*)'|"([^"]*)\"""", renglon)]
+    blanco = re.search(r',\s*([01])\s*,', renglon)
+    if len(valores) != 5 or not blanco or not re.fullmatch(r'#[0-9a-fA-F]{6}', valores[2]):
+        raise SystemExit(f"No pude leer este renglón de ESCENA: {renglon}\nTiene que quedar así: 'Mobi':['mobi','#f9c341',0,'descripción de la escena','descripción de la portada'],")
+    escenas[valores[0]], pared[valores[0]] = valores[1], [valores[2], blanco[1], valores[4]]
 texto = lambda h: re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', h)).strip()
 preguntas = re.findall(r'<details(?: open)?><summary>(.+?)</summary><p>(.+?)</p></details>',
                       re.sub(r'(<span id="sin-flete">).*?(</span>)', lambda x: x[1] + nota + x[2], html))
@@ -183,7 +191,7 @@ for m in modelos:
         comparar='' if cantidad == 1 else f'<p class="comparar"><a href="../#comparar/{slug}">Comparar versiones una al lado de la otra</a></p>',
         financiacion=WHATSAPP + quote(f'Hola Manuel, quiero ver opciones de financiación para el {nombre} 0 km.'),
         propuesta=WHATSAPP + quote(f'Hola Manuel, quiero hacer una propuesta por el {nombre} 0 km.'),
-        consulta=f'{WHATSAPP}{quote(f"Hola Manuel, vi tu página y quiero consultar por el {nombre} 0 km.")}',
+        consulta=f'{WHATSAPP}{quote(f"Hola Manuel, vi tu página y quiero consultar por el {nombre} 0 km, desde {desde} (Lista {numero}, {fecha}).")}',
         resumen=f'{escape(nombre)} 0 km en Buenos Aires desde {desde}. ' + ('Precio' if cantidad == 1 else f'Precio de sus {cantidad} versiones') + ' con vehículo, flete, formularios y patentamiento.'
         if versiones[0]['freight'] else f'{escape(nombre)} 0 km en Buenos Aires desde {desde}. Precio de cada versión con patentamiento. La lista actual no cobra flete ni formularios.',
         incluye='con flete, formularios y patentamiento' if versiones[0]['freight'] else 'con patentamiento. La lista actual no cobra flete ni formularios.',

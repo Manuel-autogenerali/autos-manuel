@@ -57,7 +57,7 @@
     .auto div{position:relative;z-index:1;padding:3rem var(--margen);max-width:42%}
     @media (max-width:67.5em){.auto div{max-width:39%}}
     @media (min-width:100em){.auto picture::after{opacity:.92;-webkit-mask-image:linear-gradient(#000 88%,transparent 99%);mask-image:linear-gradient(#000 88%,transparent 99%)}.auto small{max-width:none}}
-    h1{font-size:clamp(2.8rem,5.2vw,5.8rem)}
+    h1{font-size:clamp(min(2.8rem,13vw),5.2vw,5.8rem)}
     picture,img{display:block;max-width:100%}
     .auto p{margin-top:1.2rem}
     .auto strong{display:block;font-size:clamp(1.8rem,3vw,3.2rem);font-weight:700;letter-spacing:-.04em;line-height:1.1}
@@ -117,7 +117,8 @@
       .auto .botones .btn{flex:1;padding-inline:1rem;white-space:nowrap}
       .auto div{max-width:none;padding:1.8rem var(--margen) .4rem}
       .auto picture{position:static}
-      .auto img{position:static;height:auto;aspect-ratio:960/757;margin-top:1.2rem}
+      .auto{padding-bottom:.75rem}
+      .auto img{position:static;width:calc(100% - 1.5rem);height:auto;aspect-ratio:960/757;margin:1.2rem .75rem 0;border-radius:1.4rem}
       header .btn::before{display:none}
       main .quien{grid-template-columns:minmax(0,1fr)}
       .quien div{padding-right:var(--margen)}
@@ -130,21 +131,21 @@
     @media (max-height:30em),(max-width:20.5em){header{position:static}}
     @media (forced-colors:active){.btn{border:1px solid ButtonText}.btn::before,.marca i{forced-color-adjust:none}.btn::before{background:ButtonText!important}.versiones li{border:1px solid CanvasText}}
     /* De un modelo a otro, un fundido corto */
-    @media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}.auto picture{view-transition-name:coche}.auto>div{view-transition-name:coche-texto}::view-transition-group(coche-texto){z-index:3}::view-transition-old(coche-texto){animation-duration:.08s}::view-transition-new(coche-texto){animation-duration:.2s;animation-delay:.16s}::view-transition-old(root){animation-duration:.12s}::view-transition-new(root){animation-delay:.08s}::view-transition-group(coche){animation-duration:.36s;animation-timing-function:cubic-bezier(.22,.8,.24,1);overflow:clip}::view-transition-old(coche),::view-transition-new(coche){height:100%;object-fit:cover}::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}}
+    @media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}.auto picture{view-transition-name:coche}.auto>div{view-transition-name:coche-texto}::view-transition-group(coche-texto){z-index:3}::view-transition-old(coche-texto){animation-duration:.08s}::view-transition-new(coche-texto){animation-duration:.2s;animation-delay:.16s}::view-transition-old(root){animation-duration:.12s}::view-transition-new(root){animation-delay:.08s}::view-transition-group(coche){animation-duration:.36s;animation-timing-function:cubic-bezier(.22,.8,.24,1);overflow:clip}::view-transition-old(coche),::view-transition-new(coche){width:100%;height:100%;object-fit:cover;object-position:100% 100%;mix-blend-mode:normal}::view-transition-image-pair(coche){isolation:auto}::view-transition-new(coche){animation:none}::view-transition-old(coche){animation:sale .07s both;z-index:1}@keyframes sale{to{opacity:0}}@media (max-width:51.25em),(max-width:67.5em) and (orientation:portrait){.auto picture{view-transition-name:none}.auto img{view-transition-name:coche}}::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}}
   </style>
 </head>
 <body>
   <a class="salto" href="#versiones">Ir a las versiones</a>
   <header>
     <a class="marca" href="../"><i aria-hidden="true"></i>Autos Transparentes</a>
-    <nav><a href="../#modelos">Ver todos</a><a class="btn senal" href="https://wa.me/5491168347348?text=Hola%20Manuel%2C%20vi%20tu%20p%C3%A1gina%20y%20quiero%20consultar%20por%20el%20Fiat%20Fastback%200%20km." target="_blank" rel="noopener noreferrer">WhatsApp<span class="oculto"> (abre WhatsApp en otra pestaña)</span></a></nav>
+    <nav><a href="../#modelos">Ver todos</a><a class="btn senal" href="https://wa.me/5491168347348?text=Hola%20Manuel%2C%20vi%20tu%20p%C3%A1gina%20y%20quiero%20consultar%20por%20el%20Fiat%20Fastback%200%20km%2C%20desde%20%2443.950.406%20%28Lista%2056%2C%2014/12/2026%29." target="_blank" rel="noopener noreferrer">WhatsApp<span class="oculto"> (abre WhatsApp en otra pestaña)</span></a></nav>
   </header>
   <main>
     <div class="auto">
       <div>
         <h1>Fiat Fastback</h1>
         <p>Desde <strong>$43.950.406</strong> <span>con flete, formularios y patentamiento</span> <small>Aparte: sellado de&nbsp;$1.795.500 y primera patente</small></p>
-        <p class="botones"><a class="btn noche" href="#versiones">Ver las 2 versiones</a> <a class="btn segundo" href="https://wa.me/5491168347348?text=Hola%20Manuel%2C%20vi%20tu%20p%C3%A1gina%20y%20quiero%20consultar%20por%20el%20Fiat%20Fastback%200%20km." target="_blank" rel="noopener noreferrer">Consultar<span class="oculto"> (abre WhatsApp en otra pestaña)</span></a></p>
+        <p class="botones"><a class="btn noche" href="#versiones">Ver las 2 versiones</a> <a class="btn segundo" href="https://wa.me/5491168347348?text=Hola%20Manuel%2C%20vi%20tu%20p%C3%A1gina%20y%20quiero%20consultar%20por%20el%20Fiat%20Fastback%200%20km%2C%20desde%20%2443.950.406%20%28Lista%2056%2C%2014/12/2026%29." target="_blank" rel="noopener noreferrer">Consultar<span class="oculto"> (abre WhatsApp en otra pestaña)</span></a></p>
       </div>
       <picture><source media="(max-width:51.25em),(max-width:67.5em) and (orientation:portrait)" srcset="../assets/portada/fastback-750.webp 750w,../assets/portada/fastback-movil.webp 960w" sizes="100vw"><img src="../assets/portada/fastback.webp" alt="Fiat Fastback gris frente a una pared naranja" width="1536" height="864" fetchpriority="high"></picture>
     </div>
@@ -168,7 +169,7 @@
         <h2 id="t-quien">Te atiende Manuel Bossi</h2>
         <p>Asesoro la compra de tu Fiat 0 km a través de AutoGenerali S.A. Es venta convencional: de contado o con financiación, sin plan de ahorro.</p>
         <p>AutoGenerali S.A., Casa Central<br>Av. Triunvirato 3470, CABA</p>
-        <a class="btn senal" href="https://wa.me/5491168347348?text=Hola%20Manuel%2C%20vi%20tu%20p%C3%A1gina%20y%20quiero%20consultar%20por%20el%20Fiat%20Fastback%200%20km." target="_blank" rel="noopener noreferrer">Escribime por WhatsApp<span class="oculto"> (abre WhatsApp en otra pestaña)</span></a>
+        <a class="btn senal" href="https://wa.me/5491168347348?text=Hola%20Manuel%2C%20vi%20tu%20p%C3%A1gina%20y%20quiero%20consultar%20por%20el%20Fiat%20Fastback%200%20km%2C%20desde%20%2443.950.406%20%28Lista%2056%2C%2014/12/2026%29." target="_blank" rel="noopener noreferrer">Escribime por WhatsApp<span class="oculto"> (abre WhatsApp en otra pestaña)</span></a>
         <p class="mas"><a href="https://wa.me/5491168347348?text=Hola%20Manuel%2C%20quiero%20ver%20opciones%20de%20financiaci%C3%B3n%20para%20el%20Fiat%20Fastback%200%20km." target="_blank" rel="noopener noreferrer">Pedir financiación<span class="oculto"> (abre WhatsApp en otra pestaña)</span></a> <a href="https://wa.me/5491168347348?text=Hola%20Manuel%2C%20quiero%20hacer%20una%20propuesta%20por%20el%20Fiat%20Fastback%200%20km." target="_blank" rel="noopener noreferrer">Hacer mi propuesta<span class="oculto"> (abre WhatsApp en otra pestaña)</span></a></p>
       </div>
       <img src="../assets/escenas/fastback-768.webp" srcset="../assets/escenas/fastback-768.webp 768w,../assets/escenas/fastback-1100.webp 1100w,../assets/escenas/fastback.webp 1536w" sizes="(max-width:51.25em) 100vw,55vw" alt="" width="1536" height="1024" loading="lazy">
