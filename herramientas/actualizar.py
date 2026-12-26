@@ -61,7 +61,6 @@ for m in modelos:
     for v in m['variants']:
         malos = [k for k in ('price', 'freight', 'registration', 'listPrice') if not isinstance(v.get(k), int) or v[k] < 0 or (v[k] == 0 and k != 'freight')]
         assert not malos, f'Revisá {", ".join(malos)} en {m["name"]} {v["version"]}: tiene que ser un número entero mayor que cero'
-numero, fecha = re.search(r"const LISTA=\{numero:'(.+?)',fecha:'(.+?)'\}", html).groups()
 
 filas = ''.join(
     f'<tr><th scope="row">Fiat {m["name"]} {v["version"]}</th>'
@@ -133,8 +132,8 @@ def ficha(m, v, destacada):
                'sin sellado ni primera patente. ¿Me confirmás disponibilidad y condiciones?')
     renglones = [('Vehículo', v['price']), ('Flete, formularios y alistamiento', v['freight']), ('Patentamiento', v['registration'])]
     cuenta = ''.join(f'<div><dt>{q}</dt><dd>{pesos(n)}</dd></div>' for q, n in renglones if n)
-    return (f'<li><h3>{escape(v["version"])}</h3><p class="explica">{explica(v)}</p><p class="total"><span>Subtotal</span> <strong>{pesos(subtotal(v))}</strong></p><dl>{cuenta}'
-            f'<div class="aparte"><dt>Sellado, aparte al retirar</dt><dd>{pesos(round(v["listPrice"] * .03))}</dd></div></dl>'
+    return (f'<li><h3>{escape(v["version"])}</h3><p class="explica">{explica(v)}</p><p class="total"><span>Subtotal</span> <strong>{pesos(subtotal(v))}</strong></p><details{" open" if destacada else ""}><summary>La cuenta<span class="oculto"> del {escape(v["version"])}</span></summary><dl>{cuenta}'
+            f'<div class="aparte"><dt>Sellado, aparte al retirar</dt><dd>{pesos(round(v["listPrice"] * .03))}</dd></div></dl></details>'
             f'<a class="btn {"senal" if destacada else "noche"}" href="{WHATSAPP}{quote(mensaje)}" target="_blank" rel="noopener noreferrer">Consultar'
             f'<span class="oculto"> por el Fiat {escape(m["name"])} {escape(v["version"])} (se abre en otra pestaña)</span></a></li>')
 
@@ -146,7 +145,10 @@ for m in modelos:
         ruta = f'../assets/portada/{archivo}'
         imagen = (f'<picture><source media="(max-width:51.25em),(max-width:67.5em) and (orientation:portrait)" srcset="{ruta}-750.webp 750w,{ruta}-movil.webp 960w" sizes="100vw">'
                   f'<img src="{ruta}.webp" alt="{nombre} {foto}" width="1536" height="864" fetchpriority="high"></picture>')
+        escena = (f'<img src="../assets/escenas/{archivo}-768.webp" srcset="../assets/escenas/{archivo}-768.webp 768w,../assets/escenas/{archivo}-1100.webp 1100w,../assets/escenas/{archivo}.webp 1536w" '
+                  f'sizes="(max-width:51.25em) 100vw,55vw" alt="" width="1536" height="1024" loading="lazy">')
     else:
+        escena = ''
         imagen = f'<img class="sola" src="{escape(m["image"])}" alt="{escape(nombre)}">'
     versiones = sorted(m['variants'], key=subtotal)
     desde, cantidad = pesos(subtotal(versiones[0])), len(versiones)
@@ -164,7 +166,7 @@ for m in modelos:
         resumen=f'{nombre} 0 km en Buenos Aires desde {desde}. ' + ('Precio' if cantidad == 1 else f'Precio de sus {cantidad} versiones') + ' con vehículo, flete, formularios y patentamiento.'
         if versiones[0]['freight'] else f'{nombre} 0 km en Buenos Aires desde {desde}. Precio de cada versión con patentamiento. La lista actual no cobra flete ni formularios.',
         incluye='con flete, formularios y patentamiento' if versiones[0]['freight'] else 'con patentamiento. La lista actual no cobra flete ni formularios.',
-        imagen=imagen, compartir=f'{URL}assets/compartir/{archivo}.jpg' if archivo else URL + 'assets/og.jpg',
+        imagen=imagen, escena=escena, sellado=pesos(round(versiones[0]['listPrice'] * .03)), compartir=f'{URL}assets/compartir/{archivo}.jpg' if archivo else URL + 'assets/og.jpg',
         versiones=''.join(ficha(m, v, i == 0) for i, v in enumerate(versiones)),
         otros=''.join(otro(o) for o in modelos if o is not m),
         datos=json.dumps({'@context': 'https://schema.org', '@graph': [auto(m), datos['@graph'][1], migas]}, ensure_ascii=False).replace('</', '<\\/')),

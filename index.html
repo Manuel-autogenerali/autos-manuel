@@ -110,6 +110,7 @@
     .portada{touch-action:pan-y pinch-zoom}
     .lienzo picture{clip-path:inset(-200vh 0 -200vh 100%)}
     .lienzo picture::before{content:"";position:absolute;inset:-200vh 0;background:var(--p)}
+    .lienzo picture::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--p) 6%,transparent 38%);opacity:.6;-webkit-mask-image:linear-gradient(#000 66%,transparent 84%);mask-image:linear-gradient(#000 66%,transparent 84%)}
     .lienzo picture.on{clip-path:inset(-200vh 0)}
     .lienzo img{position:relative;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
     .portada-texto{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:flex-start;gap:clamp(1.1rem,3.2svh,2.2rem);padding-block:clamp(1.6rem,6.5svh,5rem) 1.5rem;pointer-events:none}
@@ -117,7 +118,7 @@
     /* La tinta del título cambia justo donde pasa el borde de la pared nueva */
     .vira h1,.vira .lema,.vira .ficha p{color:transparent;-webkit-background-clip:text;background-clip:text;background-image:linear-gradient(90deg,var(--izq) calc(var(--x) - var(--margen)),var(--der) 0)}
     .ficha p{transition:opacity .13s}
-    .portada.pasa .ficha p:not(.falta){opacity:0}
+    .portada.pasa .ficha p{opacity:0}
     .portada.pasa .btn{transition:none}
     h1{font-size:clamp(3rem,min(6.3vw,12.5svh),12rem);line-height:.94;letter-spacing:-.045em;max-width:7.2em}
     .portada .lema{margin-top:1.1rem;font-size:clamp(1.06rem,1.45vw,1.7rem);line-height:1.35;max-width:17.5em;font-weight:500}
@@ -186,7 +187,7 @@
     select.campo{appearance:none;padding-right:2.4rem;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230d1219' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:1rem;background-position:right .85rem center;cursor:pointer}
     input.campo{width:12rem}
     .campo::placeholder{color:var(--ruta);opacity:1}
-    .conteo{color:var(--ruta);font-size:.95rem;margin-bottom:1.1rem}
+    .conteo{color:var(--ruta);font-size:.95rem;margin-bottom:.7rem;min-height:2.6rem;display:flex;flex-wrap:wrap;align-items:center;gap:0 .3rem}
     .conteo button,.vacio button{border:0;background:none;font-weight:650;text-decoration:underline;text-underline-offset:.25em;padding:.5rem;color:var(--noche)}
     .modelos:empty:has(~#vacio[hidden]){min-height:300rem}
     .modelos{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(2.2rem,3.2vw,4rem) clamp(1rem,1.5vw,2rem)}
@@ -209,7 +210,7 @@
     .modelo .acciones{display:flex;flex-wrap:wrap;gap:.5rem;padding-top:.95rem;margin-top:auto}
     .enlace{display:inline-flex;align-items:center;gap:.45rem;min-height:2.75rem;padding:.5rem .9rem;font-weight:650;font-size:.95rem;text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--senal);text-underline-offset:.35em;border:0;background:none;color:inherit}
     @media (hover:hover){.enlace:hover{text-decoration-color:currentColor}}
-    .modelo .precio small{display:block;color:var(--ruta);font-size:.875rem;line-height:1.3}
+    .modelo .precio small{display:block;max-width:22ch;margin-left:auto;text-wrap:balance;color:var(--ruta);font-size:.875rem;line-height:1.3}
     .modelo .btn i{font-style:normal;white-space:pre}
     .modelo .btn{gap:0;min-height:2.75rem;padding:.5rem 1.15rem;font-size:.95rem}
     .nota{color:var(--ruta);font-size:.9rem;max-width:88ch;margin-top:2.6rem;text-wrap:pretty}
@@ -333,7 +334,7 @@
     .versiones small{grid-column:2/-1;font-size:.875rem;color:var(--ruta)}
     .cobro{position:sticky;bottom:0;margin-top:auto;padding:.8rem 0 1.5rem;background:var(--papel);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem 1rem}
     .cobro::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:1rem;background:linear-gradient(transparent,var(--papel));pointer-events:none}
-    .det-der .mas{display:grid;justify-items:start}
+    .det-der .mas{display:flex;flex-wrap:wrap;gap:0 1.4rem;margin-block:-.4rem}
     .det-der .enlace{padding-inline:0;text-align:left}
     @media (max-height:28.75em){.cobro,.tira{position:static}}
     .ver{display:none;border:0;background:none;font-weight:500;font-size:.875rem;text-decoration:underline;text-underline-offset:.25em;min-height:2.75rem;padding:0 .5rem;margin:-.8rem 0}
@@ -369,7 +370,7 @@
       .formas li:nth-child(1) p{max-width:36ch}
       .formas li:nth-child(n+2){min-height:25rem}
       .mesa{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
-      .mesa>#c-panel{grid-area:auto}
+      .mesa>#c-panel{grid-area:auto;order:2}
       .cuenta .auto{width:100%;max-height:24rem}
     }
     @media (max-width:51.25em),(max-width:67.5em) and (orientation:portrait){
@@ -381,6 +382,7 @@
       .ficha .acciones .btn{flex:1}
       .lienzo{order:2;position:relative;inset:auto;aspect-ratio:960/757;max-height:41svh;margin-top:-.6rem}
       .lienzo{overflow:visible}
+      .lienzo picture::after{display:none}
       .lienzo img{-webkit-mask-image:linear-gradient(transparent,#000 15%);mask-image:linear-gradient(transparent,#000 15%)}
       .lienzo img{object-position:50% 100%}
       h1{font-size:clamp(min(3.1rem,15.5vw),15.5vw,6.5rem)}
@@ -401,10 +403,11 @@
     }
     @media (min-width:38.8125em) and (max-width:67.5em) and (orientation:portrait){
       .lienzo{max-height:none;margin-top:-8rem}
+      .lienzo picture::after{display:block;background:radial-gradient(60% 34% at 12% 8%,var(--p) 45%,transparent);opacity:.9;-webkit-mask-image:none;mask-image:none}
       .portada .lema{max-width:15em}
       .lienzo img{-webkit-mask-image:linear-gradient(transparent,#000 17%);mask-image:linear-gradient(transparent,#000 17%)}
       .contacto img{aspect-ratio:16/9}
-      .det-izq img,.una .det-izq img{aspect-ratio:3/2;object-position:50% 90%;margin-top:0;-webkit-mask-image:linear-gradient(transparent,#000 8%);mask-image:linear-gradient(transparent,#000 8%)}
+      .det-izq img,.una .det-izq img{aspect-ratio:16/9;object-position:50% 66%;margin-top:0;-webkit-mask-image:linear-gradient(transparent,#000 5%);mask-image:linear-gradient(transparent,#000 5%)}
     }
     /* Teléfonos bajos: el precio y los botones entran sin deslizar */
     @media (max-width:38.75em) and (max-height:760px){
@@ -445,7 +448,7 @@
       .comparar tfoot td{min-width:0}
       .comparar tfoot .btn{max-width:100%;padding-inline:1rem}
       .comparar .fuerte td{font-size:1.35rem;overflow-wrap:anywhere}
-      .comparar select.campo{font-size:.92rem;padding-inline:.65rem 1.6rem;background-position:right .4rem center}
+      .comparar select.campo{font-size:.92rem;padding-inline:.55rem 1.3rem;background-size:.85rem;background-position:right .3rem center}
     }
     @media (max-width:38.75em){
       .modelo,.modelo.grande{grid-column:1/-1}
@@ -456,6 +459,10 @@
       .media .version{font-size:.875rem;line-height:1.3;min-height:2.6em}
       .modelo.media .btn i{display:none}
       .media .precio{text-align:left}
+      .media .precio small{margin-left:0}
+      #modelos{padding-top:3rem}
+      #modelos .cabeza{margin-bottom:1.2rem;gap:.8rem}
+      .filtros{gap:.8rem;margin-bottom:.8rem}
       .media .acciones{gap:.35rem}
       .modelo.media .btn{padding-inline:.5rem;font-size:.9rem}
       .modelo.media .enlace{flex:0 0 2.75rem;padding:0;border-radius:50%;border:1.5px solid var(--borde);font-size:0;gap:0}
@@ -514,8 +521,9 @@
     }
     /* Al filtrar, cada tarjeta viaja a su lugar nuevo */
     ::view-transition{pointer-events:none}
-    :root:not(.abre,.cierra){view-transition-name:none}
-    ::view-transition-old(root),::view-transition-new(root){animation:none}
+    :root.viaja{view-transition-name:none}
+    :where(.viaja,.abre,.cierra)::view-transition-old(root),:where(.viaja,.abre,.cierra)::view-transition-new(root){animation:none}
+    @media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
     ::view-transition-group(*){animation-duration:.36s;animation-timing-function:cubic-bezier(.22,.8,.24,1)}
     ::view-transition-old(*):only-child{animation-duration:.09s}
     ::view-transition-new(*):only-child{animation-delay:.08s;animation-duration:.24s}
@@ -526,7 +534,7 @@
     ::view-transition-group(foto){overflow:clip;border-radius:1.4rem;z-index:2}
     ::view-transition-image-pair(foto){isolation:auto}
     ::view-transition-new(foto){animation:none;mix-blend-mode:normal}
-    ::view-transition-old(foto){animation:asoma .09s reverse both;mix-blend-mode:normal;z-index:1}
+    ::view-transition-old(foto){animation:asoma .06s reverse both;mix-blend-mode:normal;z-index:1}
     ::view-transition-old(foto),::view-transition-new(foto){width:100%;height:100%;object-fit:cover}
     .abre::view-transition-new(root){animation:asoma .3s both}
     .abre dialog,.cierra dialog{view-transition-name:hoja}
@@ -579,7 +587,7 @@
           <p class="nombre" id="p-nombre">Fiat Fastback</p>
           <p class="monto" id="p-monto">&nbsp;</p>
           <p class="que" id="p-que">con flete, formularios y patentamiento</p>
-          <p class="falta">Sellado y primera patente, aparte</p>
+          <p class="falta" id="p-falta">Sellado y primera patente, aparte</p>
           <div class="acciones">
             <button type="button" class="btn principal" id="p-ver">Ver la cuenta</button>
             <a class="btn segundo" id="p-wa" href="https://wa.me/5491168347348" target="_blank" rel="noopener noreferrer">Consultar</a>
@@ -592,7 +600,7 @@
     <section class="seccion hielo caja" id="modelos" aria-labelledby="t-modelos">
       <div class="cabeza">
         <h2 id="t-modelos">Conocé la familia</h2>
-        <p class="bajada"><span id="cuantos">Todos los modelos</span> a la vista. Los precios ya suman flete, formularios y patentamiento. El sellado y la primera patente van aparte.</p>
+        <p class="bajada"><span id="cuantos">Todos los modelos</span> con flete, formularios y patentamiento en el precio. Sellado y primera patente, aparte.</p>
       </div>
       <div class="filtros">
         <div class="chips" id="chips" role="group" aria-label="Filtrar por tipo"></div>
@@ -700,7 +708,7 @@
         <fieldset aria-labelledby="det-leyenda"><div class="versiones" id="det-versiones"></div></fieldset>
         <dl class="det-cuenta" id="det-cuenta" tabindex="-1" aria-label="Desglose del subtotal"></dl>
         <p class="aparte" id="det-aparte"></p>
-        <div class="mas"><button type="button" class="enlace" id="det-comparar">Comparar esta versión con otras</button><a class="enlace" id="det-duda" href="https://wa.me/5491168347348" target="_blank" rel="noopener noreferrer">Preguntar qué cambia entre versiones<span class="oculto"> (se abre en otra pestaña)</span></a></div>
+        <div class="mas"><button type="button" class="enlace" id="det-comparar">Comparar con otras</button><a class="enlace" id="det-duda" href="https://wa.me/5491168347348" target="_blank" rel="noopener noreferrer">¿Qué cambia entre versiones?<span class="oculto"> (se abre en otra pestaña)</span></a></div>
         <p class="aviso-foto">Imagen ilustrativa. Puede variar según versión y color.</p>
         <div class="cobro"><p>Subtotal <button type="button" class="ver" id="det-ver">Ver desglose</button><span class="oculto" role="status" id="det-aviso"></span><strong id="det-total" aria-hidden="true"></strong><small>+ sellado y patente</small></p><a id="det-wa" href="https://wa.me/5491168347348" class="btn btn-senal" target="_blank" rel="noopener noreferrer">Consultar<span class="oculto"> (se abre en otra pestaña)</span></a></div>
       </div>
@@ -856,6 +864,7 @@ let dialogoAbierto = false,
     $('p-nombre').textContent = `Fiat ${m.name} ${v.version}`;
     $('p-monto').textContent = money(subtotal(v));
     $('p-que').textContent = incluye(v);
+    $('p-falta').textContent = `Aparte: sellado de ${money(sellado(v))} y primera patente`;
     $('p-wa').href = waLink(m, v);
     $('p-wa').setAttribute('aria-label', `Consultar por el Fiat ${m.name} (se abre en otra pestaña)`);
     $('p-ver').setAttribute('aria-label', `Ver la cuenta del Fiat ${m.name}`);
@@ -1423,6 +1432,7 @@ function pintarLista() {
         : '');
     li.querySelector('.precio span').textContent = !otras ? 'Precio' : elegida[i] === minima(m) ? 'Desde' : 'Esta versión';
     li.querySelector('.precio b').textContent = money(subtotal(v));
+    li.querySelector('.precio small').textContent = `+ ${money(sellado(v))} de sellado y la patente`;
     li.querySelector('.enlace').href = waLink(m, v);
   });
   $('lista').replaceChildren(...is.map(i => tarjetas[i]));
@@ -1473,6 +1483,7 @@ function refrescar() {
       nombrar(li, ve ? i : '');
     });
   cerca();
+  document.documentElement.classList.add('viaja');
   {
     const c = document.querySelector('.top');
     c.style.viewTransitionName = 'cabecera';
@@ -1491,6 +1502,7 @@ function refrescar() {
   v.ready.catch(() => {});
   v.finished.finally(() => {
     viaje = null;
+    document.documentElement.classList.remove('viaja');
     tarjetas.forEach(li => nombrar(li, ''));
     {
       const c = document.querySelector('.top');
@@ -1548,6 +1560,7 @@ pintarLista();
 function contar(el, a, b, ms) {
   cancelAnimationFrame(el.cuadro);
   if (quieto.matches || a === b) {
+    el.valor = b;
     el.textContent = money(b);
     return;
   }
@@ -1555,12 +1568,16 @@ function contar(el, a, b, ms) {
   (function f(t) {
     const p = Math.min(1, Math.max(0, (t - t0) / ms)),
       k = 1 - Math.pow(1 - p, 4);
-    el.textContent = money(Math.round(a + (b - a) * k));
+    el.valor = Math.round(a + (b - a) * k);
+    el.textContent = money(el.valor);
     if (p < 1) el.cuadro = requestAnimationFrame(f);
   })(t0);
 }
-const aparecer = els => {
-  if (!quieto.matches) els.forEach(e => e.animate([{ opacity: 0.15 }, { opacity: 1 }], { duration: 260, easing: 'ease-out' }));
+const aparecer = (els, delay = 0) => {
+  if (!quieto.matches)
+    els.forEach(e =>
+      e.animate([{ opacity: 0.15 }, { opacity: 1 }], { duration: 260, delay, fill: 'backwards', easing: 'ease-out' }),
+    );
 };
 async function cambiarFoto(img, src) {
   if (img.dataset.va === src) return;
@@ -1602,7 +1619,8 @@ const opVersiones = (m, sel = 0) =>
     const m = MODELS[+sm.value],
       v = m.variants[+sv.value],
       ps = partes(v),
-      tot = subtotal(v);
+      tot = subtotal(v),
+      visto = $('c-total')?.valor || antes || tot;
     $('c-renglones').innerHTML =
       ps.map(([q, n], i) => `<div class="renglon" style="--n:${i}"><dt>${q}</dt><dd>${money(n)}</dd></div>`).join('') +
       `<div class="renglon total" style="--n:${ps.length}"><dt>Subtotal</dt><dd><span class="oculto">${money(tot)}</span><span id="c-total" aria-hidden="true"></span></dd></div>`;
@@ -1614,7 +1632,7 @@ const opVersiones = (m, sel = 0) =>
     if (anim) recordar(m, v);
     cambiarFoto($('c-auto'), foto(m, 'portada', '-750'));
     if (anim) {
-      contar($('c-total'), antes || tot, tot, 600);
+      contar($('c-total'), visto, tot, 600);
       aparecer($('c-renglones').querySelectorAll('.renglon:not(.total) dd'));
     } else $('c-total').textContent = money(tot);
     antes = tot;
@@ -1723,7 +1741,7 @@ const opVersiones = (m, sel = 0) =>
       await Promise.race([n.decode().catch(() => {}), new Promise(f => setTimeout(f, 300))]);
     }
     pintar();
-    aparecer($('cmp-cuerpo').querySelectorAll(`td:nth-child(${k + 2})`));
+    aparecer($('cmp-cuerpo').querySelectorAll(`td:nth-child(${k + 2})`), s.dataset.q === 'm' ? 130 : 0);
     const m = MODELS[sel[k][0]],
       v = m.variants[sel[k][1]];
     recordar(m, v);
@@ -1747,7 +1765,11 @@ const opVersiones = (m, sel = 0) =>
     setTimeout(
       () =>
         ($('cmp-aviso').textContent =
-          'Comparando ' + sel.map(([a, b]) => `${MODELS[a].name} ${MODELS[a].variants[b].version}`).join(', ')),
+          'Comparando ' +
+          sel
+            .filter((x, k) => ths[k].offsetParent)
+            .map(([a, b]) => `${MODELS[a].name} ${MODELS[a].variants[b].version}`)
+            .join(', ')),
       500,
     );
   };
@@ -1758,7 +1780,8 @@ const opVersiones = (m, sel = 0) =>
 const dlg = $('detalle');
 let actual = 0,
   origen = null;
-let antesDet = 0;
+let antesDet = 0,
+  apertura = null;
 function pintarDetalle(anim) {
   const m = MODELS[actual],
     v = m.variants[+dlg.querySelector('input[name=ver]:checked').value];
@@ -1767,10 +1790,11 @@ function pintarDetalle(anim) {
     .join('');
   $('det-aviso').textContent = money(subtotal(v));
   if (anim) {
-    contar($('det-total'), antesDet, subtotal(v), 450);
+    contar($('det-total'), $('det-total').valor || antesDet, subtotal(v), 450);
     aparecer($('det-cuenta').querySelectorAll('dd'));
   } else {
     cancelAnimationFrame($('det-total').cuadro);
+    $('det-total').valor = 0;
     $('det-total').textContent = money(subtotal(v));
   }
   antesDet = subtotal(v);
@@ -1840,13 +1864,15 @@ function abrir(i, btn, j0 = minima(MODELS[i]), nueva = true) {
   ) {
     carta.style.viewTransitionName = 'foto';
     raiz.classList.add('abre');
-    const v = document.startViewTransition(() => {
+    const v = (apertura = document.startViewTransition(() => {
       carta.style.viewTransitionName = '';
       img.style.viewTransitionName = 'foto';
       mostrarla();
-    });
+    }));
     v.ready.catch(() => {});
     v.finished.finally(() => {
+      if (apertura !== v) return;
+      apertura = null;
       img.style.viewTransitionName = '';
       raiz.classList.remove('abre');
     });
@@ -1982,6 +2008,7 @@ const segunUrl = () => {
     abrir(i, origen, versionUrl(i), false);
 };
 addEventListener('popstate', () => {
+  volviendo = false;
   segunUrl();
   // Al volver del detalle, la página queda donde estaba
   if (yAntes !== null && deLaUrl() < 0) {
@@ -2013,17 +2040,38 @@ $('det-comparar').addEventListener('click', () => {
   dlg.close();
 });
 /* Un clic mientras las tarjetas viajan o el detalle se cierra no se pierde: termina el movimiento y llega a su botón */
-let cierre = null;
-document.addEventListener('click', e => {
-  const v = cierre || viaje;
-  if (!v || !e.isTrusted || !e.detail || e.target.closest('a,button,select,input,label,summary,[data-abrir]')) return;
-  v.skipTransition();
-  v.finished.finally(() =>
-    setTimeout(() => document.elementFromPoint(e.clientX, e.clientY)?.closest('a,button,[data-abrir]')?.click()),
-  );
-});
+let cierre = null,
+  volviendo = false;
+document.addEventListener(
+  'click',
+  e => {
+    if (!e.isTrusted || !e.detail) return;
+    const cerrando = cierre || volviendo,
+      suyo = e.target.closest('a,button,select,input,label,summary,[data-abrir]');
+    if (!cerrando && (!viaje || suyo)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const v = cierre || viaje;
+    v?.skipTransition();
+    // Espera a que el historial haya vuelto atrás, para no cruzarse con el modelo que se abre
+    const seguir = () =>
+      cierre || volviendo
+        ? setTimeout(seguir, 15)
+        : document.elementFromPoint(e.clientX, e.clientY)?.closest('a,button,[data-abrir]')?.click();
+    Promise.resolve(v?.finished)
+      .catch(() => {})
+      .then(() => setTimeout(seguir));
+  },
+  true,
+);
 /* Al cerrar, la foto vuelve a su tarjeta si está a la vista */
 function cerrar() {
+  if (history.state?.detalle && deLaUrl() === actual) {
+    volviendo = true;
+    setTimeout(() => {
+      volviendo = false;
+    }, 700);
+  }
   const carta = origen?.closest?.('.modelo')?.querySelector('.foto'),
     f = carta?.getBoundingClientRect(),
     img = $('det-img'),
@@ -2040,6 +2088,8 @@ function cerrar() {
     dlg.close();
     return;
   }
+  apertura = null;
+  raiz.classList.remove('abre');
   img.style.viewTransitionName = 'foto';
   raiz.classList.add('cierra');
   const v = document.startViewTransition(() => {
@@ -2070,9 +2120,8 @@ dlg.addEventListener('close', () => {
       dispatchEvent(new PopStateEvent('popstate'));
     }
   }
-  (origen || (tarjetas[actual].isConnected && !alSalir && tarjetas[actual].querySelector('.btn')))?.focus?.({
-    preventScroll: true,
-  });
+  const vuelve = origen || (tarjetas[actual].isConnected && !alSalir && tarjetas[actual].querySelector('.btn'));
+  if (vuelve) vuelve.focus({ preventScroll: !!origen });
 });
 // El fondo cierra solo si el gesto también empezó ahí (seleccionar un texto no cierra)
 let enFondo = false;
