@@ -124,6 +124,7 @@
     .ficha{width:min(100%,21rem)}
     .ficha .nombre{font-weight:650;font-size:1.06rem}
     .ficha .monto{font-size:clamp(2rem,2.9vw,3.2rem);font-weight:700;letter-spacing:-.035em;line-height:1.1}
+    .ficha .monto{overflow-wrap:anywhere}
     .ficha .que{font-size:1rem}
     .ficha .acciones{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
     .portada .principal{background:var(--tinta);color:#fff}
@@ -480,7 +481,7 @@
       .comparar table{width:100%}
       .comparar tbody tr{background-size:100% 1px;padding:.8rem 0}
       .comparar tbody th{grid-column:1/-1;border:0;padding:0 0 .15rem}
-      .comparar tbody td{border:0;padding:0}
+      .comparar tbody td{border:0;padding:0;min-width:0;overflow-wrap:anywhere}
       .comparar tfoot td{min-width:0}
       .comparar tfoot .btn{max-width:100%;padding-inline:.5rem;flex-wrap:wrap}
       .comparar tfoot{container-type:normal}
@@ -1184,7 +1185,7 @@ let dialogoAbierto = false,
     // Un gesto durante el barrido queda en cola
     if (d.cola) {
       if (Math.abs(d.dx) > 30 && Math.abs(d.dx) > 1.3 * Math.abs(d.dy)) {
-        const de = sigue ? sigue[0] : act;
+        const de = sigue ? sigue[0] : (rumbo ?? act);
         elegir((de + (d.dx < 0 ? 1 : -1) + MODELS.length) % MODELS.length, d.dx > 0);
       }
       return;
@@ -1392,6 +1393,9 @@ const tarjetas = MODELS.map((m, i) => {
 });
 /* Buscador: entiende "fiat cronos", "cronos cvt", "4x4", "automático", "diésel", "pick up" */
 const ALIAS = {
+  chico: 'ciudad',
+  chica: 'ciudad',
+  compacto: 'ciudad',
   chronos: 'cronos',
   crono: 'cronos',
   furgon: 'utilitario',
@@ -1414,6 +1418,7 @@ const ALIAS = {
 };
 const limpio = s =>
   norm(s)
+    .replace(/\bturbo\s*diesel\b/g, 'diesel')
     .replace(/pick[\s-]*ups?/g, 'pickup')
     .replace(/\b4\s*(x|wd)(?:\s*(2|4))?\b/g, (_, a, b) => '4x' + (b || 4))
     .replace(/[^a-z0-9.]+/g, ' ')
@@ -1494,6 +1499,11 @@ function presupuesto(texto) {
     .replace(/^\s*(\d{2})\s*$/, (t, a) => (a >= 25 ? a + ' millones' : t))
     .replace(/\s(\d{2})\s*$/, (t, a) => (a >= 28 ? ` ${a} millones` : t))
     .replace(/\b(?:entre|de)\s+(\d{2,3})\s*(?:millones|palos|m)?\s+[ya]\s+(\d{2,3})\s*(?:millones|palos|m)?\b/g, (_, a, b) => {
+      piso = Math.min(a, b);
+      tope = Math.max(a, b);
+      return ' ';
+    })
+    .replace(/\b(\d{2})\s*(?:millones|palos|m)?\s*(?:-|a|hasta)\s*(\d{2})\b(?!\.)\s*(?:millones|palos|m)?/g, (_, a, b) => {
       piso = Math.min(a, b);
       tope = Math.max(a, b);
       return ' ';
@@ -1699,7 +1709,9 @@ function pintarLista(ensayo) {
         : '');
     {
       const x = m.variants.find(x => /con financiaci/i.test(x.version));
-      if (x && x !== v) li.querySelector('.version').textContent = `Venta directa. Financiado, ${money(subtotal(x))}`;
+      if (x && x !== v)
+        li.querySelector('.version').textContent =
+          `${/naranja/i.test(v.version) ? 'Color naranja, venta' : 'Venta'} directa. Financiado, ${money(subtotal(x))}`;
     }
     li.querySelector('.precio span').textContent = !otras ? 'Precio' : elegida[i] === minima(m) ? 'Desde' : 'Esta versión';
     li.querySelector('.precio b').textContent = money(subtotal(v));
