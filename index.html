@@ -2822,8 +2822,8 @@ let conTab = false,
   conDedo = false;
 dlg.addEventListener(
   'pointerdown',
-  () => {
-    conDedo = true;
+  e => {
+    conDedo = e.pointerType === 'touch';
   },
   true,
 );
@@ -2851,7 +2851,25 @@ dlg.addEventListener('cancel', e => {
   e.preventDefault();
   cerrar();
 });
-// Con el teclado se acomoda la opción; con el dedo no se mueve nada
+// Con el dedo, la opción se marca sin que el navegador salte: si estaba tapada, la hoja se acomoda suave
+$('det-versiones').addEventListener('mousedown', e => {
+  if (conDedo) e.preventDefault();
+});
+$('det-versiones').addEventListener('click', e => {
+  const l = e.target.closest('label');
+  if (!conDedo || !l || e.target.matches('input')) return;
+  e.preventDefault();
+  const x = l.querySelector('input');
+  x.focus({ preventScroll: true });
+  if (!x.checked) {
+    x.checked = true;
+    x.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+  const c = l.getBoundingClientRect(),
+    fijo = !dlg.querySelector('.cobro.suelta');
+  if (fijo && c.bottom > dlg.querySelector('.cobro').getBoundingClientRect().top)
+    l.scrollIntoView({ block: 'nearest', behavior: quieto.matches ? 'auto' : 'smooth' });
+});
 $('det-versiones').addEventListener('focusin', e => {
   if (!conDedo) e.target.closest('label').scrollIntoView({ block: 'nearest' });
 });
