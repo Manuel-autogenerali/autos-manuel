@@ -116,9 +116,10 @@
     .portada-texto{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:flex-start;gap:clamp(1.1rem,3.2svh,2.2rem);padding-block:clamp(1.6rem,6.5svh,5rem) 1.5rem;pointer-events:none}
     .portada-texto>*{pointer-events:auto;transition:opacity .22s}
     /* La tinta del título cambia justo donde pasa el borde de la pared nueva */
-    .vira h1,.vira .lema,.vira .ficha p{color:transparent;-webkit-background-clip:text;background-clip:text;background-image:linear-gradient(90deg,var(--izq) calc(var(--x) - var(--margen)),var(--der) 0)}
-    .ficha p{transition:opacity .13s}
-    .portada.pasa .ficha p{opacity:0}
+    .vira h1,.vira .lema,.vira .ficha>[id]{color:transparent;-webkit-background-clip:text;background-clip:text;background-image:linear-gradient(90deg,var(--izq) calc(var(--x) - var(--margen)),var(--der) 0)}
+    .ficha>[id]:not(.oculto){display:block}
+    .ficha>[id]{transition:opacity .13s}
+    .portada.pasa .ficha>[id]{opacity:0}
     .portada.pasa .btn{transition:none}
     h1{font-size:clamp(3rem,min(6.3vw,12.5svh),12rem);line-height:.94;letter-spacing:-.045em;max-width:7.2em}
     .portada .lema{margin-top:1.1rem;font-size:clamp(1.06rem,1.45vw,1.7rem);line-height:1.35;max-width:17.5em;font-weight:500}
@@ -193,6 +194,8 @@
     .campo::placeholder{color:var(--ruta);opacity:1}
     .conteo{color:var(--ruta);font-size:.95rem;margin-bottom:.7rem;min-height:2.6rem;display:flex;flex-wrap:wrap;align-items:center;gap:0 .3rem}
     .conteo button,.vacio button{border:0;background:none;font-weight:650;text-decoration:underline;text-underline-offset:.25em;padding:.5rem;color:var(--noche)}
+    .forma{background:var(--papel);border-radius:.85rem;padding:.55rem 1.1rem;margin-bottom:1.4rem;font-weight:550;width:fit-content}
+    .forma a{font-weight:650;display:inline-block;padding:.55rem .2rem;text-decoration-color:var(--senal);text-decoration-thickness:2px;text-underline-offset:.3em}
     .modelos:empty:has(~#vacio[hidden]){min-height:300rem}
     .modelos{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(2.2rem,3.2vw,4rem) clamp(1rem,1.5vw,2rem)}
     .modelo{grid-column:span 2;display:flex;flex-direction:column}
@@ -200,17 +203,20 @@
     .foto{position:relative;cursor:pointer;transition:scale .16s var(--suave);overflow:hidden;border-radius:clamp(1.1rem,1.6vw,2rem);aspect-ratio:3/2;background:var(--c)}
     .foto img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--suave)}
     @media (hover:hover){.foto:hover img{transform:scale(1.035)}}
-    .modelo .pie{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.15rem 1rem;align-items:start;padding:1.1rem 0 0}
+    .modelo{container-type:inline-size}
+    .modelo .pie{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.15rem 1rem;align-items:start;padding:1.1rem 0 0}
     .modelo h3{font-size:clamp(1.6rem,2vw,2.3rem)}
     .modelo.grande h3{font-size:clamp(1.6rem,2.7vw,3.1rem)}
-    .modelo h3 a{text-decoration:underline transparent 2px;text-underline-offset:.18em}
+    .modelo h3 a{display:inline-block;padding:.45rem .5rem .45rem 0;margin:-.45rem 0;text-decoration:underline transparent 2px;text-underline-offset:.18em}
     @media (hover:hover){.modelo h3 a:hover{text-decoration-color:var(--senal)}}
-    .modelo .pie>div{flex:1 1 9rem}
     .modelo .version{color:var(--ruta);font-size:.95rem;margin-top:.35rem}
-    .modelo .precio{text-align:right;overflow-wrap:anywhere}
+    .modelo .version .mas+.mas,.modelo .version .mas:only-child{display:block}
+    .modelo .precio{text-align:right;overflow-wrap:anywhere;max-width:15rem}
+    /* En tarjetas angostas el precio va debajo del nombre, siempre a la izquierda */
+    @container (max-width:21rem){.modelo .pie{grid-template-columns:minmax(0,1fr)}.modelo .precio{text-align:left;margin-top:.35rem}.modelo .precio small{margin-left:0}}
     .modelo .precio span{display:block;color:var(--ruta);font-size:.875rem}
     .modelo .precio b{font-size:clamp(1.25rem,1.45vw,1.7rem);letter-spacing:-.025em;font-weight:700}
-    @media (min-width:38.8125em){.modelo.grande :is(.version,.precio span,.precio small){font-size:1rem}}
+    @media (min-width:67.5625em){.modelo.grande :is(.version,.precio span,.precio small){font-size:1rem}}
     .modelo.grande .precio b{font-size:clamp(1.25rem,1.9vw,2.2rem)}
     .modelo .acciones{display:flex;flex-wrap:wrap;gap:.5rem;padding-top:.95rem;margin-top:auto}
     .enlace{display:inline-flex;align-items:center;gap:.45rem;min-height:2.75rem;padding:.5rem .9rem;font-weight:650;font-size:.95rem;text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--senal);text-underline-offset:.35em;border:0;background:none;color:inherit}
@@ -282,7 +288,7 @@
     .formas .btn{margin-top:.4rem}
     .formas li:nth-child(n+2){gap:.6rem}
     .formas li:nth-child(1) p{max-width:50ch}
-    .formas li:nth-child(1){grid-row:span 2;min-height:clamp(36rem,47vw,60rem);background:#ec6f27}
+    .formas li:nth-child(1){grid-row:span 2;min-height:clamp(39rem,54vw,66rem);background:#ec6f27}
     .formas li:nth-child(1) h3{font-size:clamp(min(2rem,9vw),3.4vw,4.2rem)}
     .formas li>*{position:relative;z-index:2;max-width:100%}
     .formas img{position:absolute;z-index:1;left:0;bottom:0;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;-webkit-mask-image:linear-gradient(transparent,#000 22%);mask-image:linear-gradient(transparent,#000 22%)}
@@ -328,15 +334,16 @@
     .det-izq .datos{position:relative;z-index:1;padding:2rem 2rem 0}
     #det-cuenta:focus:not(:focus-visible){outline:0}
     #det-titulo:focus{outline:0;box-shadow:none}
-    .det-izq h2{font-size:clamp(2.1rem,3.4vw,3.6rem)}
-    .det-izq img{width:calc(100% - 1.5rem);margin:auto .75rem .75rem;border-radius:1.4rem;aspect-ratio:960/820;object-fit:cover;object-position:50% 100%}
+    .det-izq h2{font-size:clamp(2.1rem,3.9vw,4.4rem)}
+    .det-izq .aviso-foto{color:inherit;padding:0 1.5rem 1rem}
+    .det-izq img{width:calc(100% - 1.5rem);margin:auto .75rem .7rem;border-radius:1.4rem;aspect-ratio:960/820;object-fit:cover;object-position:50% 100%}
     .una .det-izq img{aspect-ratio:3/2}
     .det-izq .links{display:flex;flex-wrap:wrap;gap:0 1.3rem;font-weight:650;font-size:.95rem;margin-top:.35rem}
     .det-izq .links a{padding:.65rem 0;text-underline-offset:.25em}
-    .aviso-foto{font-size:.875rem;color:var(--ruta)}
+    .aviso-foto{font-size:.9rem;color:var(--ruta)}
     .det-der{padding:0 2rem;display:flex;flex-direction:column;gap:1rem}
     .tira{position:sticky;top:0;z-index:2;margin:0 -2rem -1rem;padding:1.45rem 4.6rem 1.35rem 2rem;background:var(--papel);font-weight:650;line-height:1.35}
-    .versiones small{grid-column:2/-1;font-size:.875rem;color:var(--ruta)}
+    .versiones small{grid-column:2/-1;font-size:.94rem;color:#3d4957}
     .cobro{position:sticky;bottom:0;margin-top:auto;padding:.8rem 0 1.5rem;background:var(--papel);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem 1rem}
     .cobro::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:1rem;background:linear-gradient(transparent,var(--papel));pointer-events:none}
     .det-der .mas{display:flex;flex-wrap:wrap;gap:0 1.4rem;margin-block:-.4rem}
@@ -400,6 +407,7 @@
       .contacto{grid-template-columns:minmax(0,1fr)}
       .contacto .texto{padding-inline:var(--margen);padding-bottom:3rem}
       .contacto img{aspect-ratio:4/3;min-height:0}
+      .cuenta .auto{display:none}
       .detalle{grid-template-columns:minmax(0,1fr);background:none}
       .det-izq{position:relative;height:auto;max-height:none}
       .det-izq .datos{padding:1.4rem 1.4rem 0}
@@ -429,7 +437,8 @@
       .det-izq .datos{padding-top:1.1rem}
       .cobro{padding:.5rem 0 .7rem}
     }
-    @media (max-width:38.75em) and (max-height:42em){.lienzo{max-height:calc(37svh - 2.8rem)}}
+    @media (max-width:38.75em) and (max-height:42em){.lienzo{max-height:calc(37svh - 3.8rem)}}
+    @media (max-width:23.125em){.ficha .nombre{line-height:1.25;min-height:2.5em}}
     @media (max-width:51.25em) and (max-height:480px){.lienzo{margin-top:.6rem}}
     @media (max-width:62.5em){.top nav a:not(.btn){padding-inline:.5rem}.top .btn::before{display:none}}
     @media (max-width:51.25em){
@@ -463,7 +472,6 @@
     @media (max-width:38.75em){
       .modelo,.modelo.grande{grid-column:1/-1}
       .modelo.media{grid-column:span 3}
-      .modelo .pie>div{flex-basis:5.5rem}
       .media .foto{aspect-ratio:4/3}
       .media .foto img{object-position:50% 100%;scale:1.14;transform-origin:50% 88%}
       .modelo.media h3{font-size:1.35rem}
@@ -478,7 +486,6 @@
       .modelo.media .btn{padding-inline:.5rem;font-size:.9rem}
       .modelo.media .enlace{flex:0 0 2.75rem;padding:0;border-radius:50%;border:1.5px solid var(--borde);font-size:0;gap:0}
       .modelo.media .enlace::before{width:1.25rem;height:1.25rem}
-      .media .pie>div{flex:1 0 100%;min-width:0;max-width:100%}
       .foto{aspect-ratio:16/10}
       .modelos{row-gap:1.9rem}
       .modelo .btn,.modelo .enlace{flex:1;justify-content:center}
@@ -499,6 +506,7 @@
       @media (max-height:43.75em){.det-izq img,.una .det-izq img{aspect-ratio:2.15/1;object-position:50% 74%;margin-top:.2rem}}
       .det-izq::before{content:"";position:absolute;z-index:2;top:.55rem;left:50%;width:2.6rem;height:.28rem;margin-left:-1.3rem;border-radius:9px;background:currentColor;opacity:.45}
       dialog{overscroll-behavior:contain;width:100%;max-width:none;max-height:94dvh;margin:auto 0 0;border-radius:1.5rem 1.5rem 0 0;opacity:1;scale:1;translate:0 100%}
+      dialog[open]{transition:translate .45s cubic-bezier(.32,.72,0,1)}
       @starting-style{dialog[open]{opacity:1;scale:1;translate:0 100%}}
     }
     @media (max-width:24.0625em){
@@ -550,7 +558,8 @@
     ::view-transition-old(*.texto){animation:asoma .08s reverse both;width:auto;height:auto}
     ::view-transition-old(lista){animation:asoma .12s reverse both;height:auto}
     ::view-transition-new(lista){animation:asoma .22s .1s both;height:auto}
-    ::view-transition-new(*.texto){animation:asoma .16s .08s both;width:auto;height:auto}
+    ::view-transition-new(*.texto){animation:asoma .17s .13s both;width:auto;height:auto}
+    .vuelve::view-transition-old(root){animation-duration:.1s}
     .viaja .nota{view-transition-name:nota}
     ::view-transition-group(nota){animation:none;z-index:-1}
     ::view-transition-old(nota){display:none}
@@ -567,7 +576,7 @@
     @keyframes crece{from{opacity:0;transform:scale(.86)}20%{opacity:1}}
     .cierra::view-transition-old(root),.cierra::view-transition-old(hoja){z-index:1}
     .cierra::view-transition-old(root){animation:asoma .2s reverse both}
-    .cierra::view-transition-old(hoja){animation:guarda .18s cubic-bezier(.4,0,.7,.4) both;transform-origin:var(--ox,50%) var(--oy,50%)}
+    .cierra::view-transition-old(hoja){animation:guarda .12s cubic-bezier(.3,0,.7,.6) both;transform-origin:var(--ox,50%) var(--oy,50%)}
     @keyframes guarda{to{opacity:0;transform:scale(.9)}}
     /* Las versiones y los importes entran cuando la foto ya se acomodó */
     .abre .det-der>*{animation:asoma .18s .22s both}
@@ -620,10 +629,10 @@
         </div>
         <div class="ficha">
           <span class="oculto" role="status" id="p-aviso"></span>
-          <p class="nombre" id="p-nombre">Fiat Fastback</p>
-          <p class="monto" id="p-monto">&nbsp;</p>
-          <p class="que" id="p-que">con flete, formularios y patentamiento</p>
-          <p class="falta" id="p-falta">Sellado y primera patente, aparte</p>
+          <span class="nombre" id="p-nombre">Fiat Fastback</span>
+          <span class="monto" id="p-monto">&nbsp;</span>
+          <span class="que" id="p-que">con flete, formularios y patentamiento</span>
+          <span class="falta" id="p-falta">Sellado y primera patente, aparte</span>
           <div class="acciones">
             <button type="button" class="btn principal" id="p-ver">Ver la cuenta</button>
             <a class="btn segundo" id="p-wa" href="https://wa.me/5491168347348" target="_blank" rel="noopener noreferrer">Consultar</a>
@@ -647,6 +656,7 @@
         </div>
       </div>
       <p class="conteo"><span id="conteo" role="status"></span> <button type="button" id="limpiar" hidden>Ver todos</button></p>
+      <p class="forma" id="forma" role="status" hidden></p>
       <ul class="modelos" id="lista"></ul>
       <div class="vacio" id="vacio" hidden><p>No hay modelos con esa búsqueda.</p><button type="button" class="btn" id="limpiar2">Ver todos</button> <a class="btn btn-noche" href="https://wa.me/5491168347348?text=Hola%20Manuel%2C%20busco%20un%20Fiat%200%20km%20y%20no%20lo%20encuentro%20en%20tu%20p%C3%A1gina." target="_blank" rel="noopener noreferrer">Preguntale a Manuel<span class="oculto"> (abre WhatsApp en otra pestaña)</span></a></div>
       <noscript><p>Precios de referencia al 14/12/2026, con flete, formularios y patentamiento. En el 600 Hybrid la lista actual no cobra flete, formularios ni alistamiento, así que no figuran. Sellado y primera patente, aparte. Consultas por WhatsApp: +54 9 11 6834-7348.</p><table class="sin-js"><tr><th scope="row"><a href="mobi/">Fiat Mobi Trekking 1.0</a></th><td>$28.408.425</td></tr><tr><th scope="row"><a href="argo/">Fiat Argo Drive 1.3 MT</a></th><td>$29.939.743</td></tr><tr><th scope="row"><a href="argo/">Fiat Argo Drive 1.3 CVT</a></th><td>$33.045.100</td></tr><tr><th scope="row"><a href="cronos/">Fiat Cronos Drive 1.3 MT · MY26</a></th><td>$32.430.809</td></tr><tr><th scope="row"><a href="cronos/">Fiat Cronos Drive 1.3 Plus MT · MY27</a></th><td>$33.800.409</td></tr><tr><th scope="row"><a href="cronos/">Fiat Cronos Like 1.3 MT · MY27</a></th><td>$33.832.851</td></tr><tr><th scope="row"><a href="cronos/">Fiat Cronos Drive 1.3 CVT · MY27</a></th><td>$36.192.319</td></tr><tr><th scope="row"><a href="cronos/">Fiat Cronos Precision 1.3 CVT · MY27</a></th><td>$36.809.970</td></tr><tr><th scope="row"><a href="pulse/">Fiat Pulse Drive 1.3 MT</a></th><td>$35.271.253</td></tr><tr><th scope="row"><a href="pulse/">Fiat Pulse Drive 1.3 CVT</a></th><td>$36.875.294</td></tr><tr><th scope="row"><a href="pulse/">Fiat Pulse Impetus 1.0 Turbo CVT</a></th><td>$42.425.082</td></tr><tr><th scope="row"><a href="pulse/">Fiat Pulse Audace 1.0 Turbo CVT</a></th><td>$44.228.564</td></tr><tr><th scope="row"><a href="pulse/">Fiat Pulse Abarth Turbo 270 AT6</a></th><td>$45.065.324</td></tr><tr><th scope="row"><a href="fastback/">Fiat Fastback 1.3 Turbo</a></th><td>$43.950.406</td></tr><tr><th scope="row"><a href="fastback/">Fiat Fastback Abarth 1.3 Turbo</a></th><td>$46.303.442</td></tr><tr><th scope="row"><a href="600-hybrid/">Fiat 600 Hybrid 1.2 Naranja · venta directa</a></th><td>$35.807.951</td></tr><tr><th scope="row"><a href="600-hybrid/">Fiat 600 Hybrid 1.2 · precio con financiación</a></th><td>$39.755.151</td></tr><tr><th scope="row"><a href="fiorino/">Fiat Fiorino Endurance 1.3 Firefly</a></th><td>$30.179.119</td></tr><tr><th scope="row"><a href="strada/">Fiat Strada Freedom 1.3 CS</a></th><td>$34.148.583</td></tr><tr><th scope="row"><a href="strada/">Fiat Strada Freedom 1.3 CD</a></th><td>$35.929.375</td></tr><tr><th scope="row"><a href="strada/">Fiat Strada Volcano 1.3 CD CVT</a></th><td>$38.269.629</td></tr><tr><th scope="row"><a href="strada/">Fiat Strada Ultra 1.0 CD CVT</a></th><td>$40.267.332</td></tr><tr><th scope="row"><a href="toro/">Fiat Toro Freedom 1.3 Nafta 4x2 AT6</a></th><td>$45.410.697</td></tr><tr><th scope="row"><a href="toro/">Fiat Toro Volcano 1.3 Nafta 4x2 AT6</a></th><td>$49.951.035</td></tr><tr><th scope="row"><a href="toro/">Fiat Toro Volcano 2.2 Multijet 4x4 AT9</a></th><td>$58.584.646</td></tr><tr><th scope="row"><a href="titano/">Fiat Titano Endurance MT 4x2</a></th><td>$45.652.411</td></tr><tr><th scope="row"><a href="titano/">Fiat Titano Freedom 4WD MT</a></th><td>$53.370.245</td></tr><tr><th scope="row"><a href="titano/">Fiat Titano Freedom Plus 4WD AT8</a></th><td>$59.140.376</td></tr><tr><th scope="row"><a href="titano/">Fiat Titano Endurance 4WD MT</a></th><td>$59.455.706</td></tr><tr><th scope="row"><a href="titano/">Fiat Titano Ranch 4WD AT8</a></th><td>$61.632.147</td></tr></table></noscript>
@@ -740,14 +750,14 @@
           </div>
         </div>
         <img id="det-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="960" height="757">
+        <p class="aviso-foto">Imagen ilustrativa: versión y color pueden variar.</p>
       </div>
       <div class="det-der">
         <p class="tira" id="det-leyenda"></p>
         <fieldset aria-labelledby="det-leyenda"><div class="versiones" id="det-versiones"></div></fieldset>
+        <div class="mas"><button type="button" class="enlace" id="det-comparar">Comparar con otras</button><a class="enlace" id="det-duda" href="https://wa.me/5491168347348" target="_blank" rel="noopener noreferrer">¿Qué cambia entre versiones?<span class="oculto"> (abre WhatsApp en otra pestaña)</span></a></div>
         <dl class="det-cuenta" id="det-cuenta" tabindex="-1" aria-label="Desglose del subtotal"></dl>
         <p class="aparte" id="det-aparte"></p>
-        <div class="mas"><button type="button" class="enlace" id="det-comparar">Comparar con otras</button><a class="enlace" id="det-duda" href="https://wa.me/5491168347348" target="_blank" rel="noopener noreferrer">¿Qué cambia entre versiones?<span class="oculto"> (abre WhatsApp en otra pestaña)</span></a></div>
-        <p class="aviso-foto">Imagen ilustrativa. Puede variar según versión y color.</p>
         <div class="cobro"><p>Subtotal <button type="button" class="ver" id="det-ver">Ver desglose</button><span class="oculto" role="status" id="det-aviso"></span><strong id="det-total" aria-hidden="true"></strong><small id="det-cual"></small></p><a id="det-wa" href="https://wa.me/5491168347348" class="btn btn-senal" target="_blank" rel="noopener noreferrer">Consultar<span class="oculto"> (abre WhatsApp en otra pestaña)</span></a></div>
       </div>
     </div>
@@ -924,7 +934,18 @@ let dialogoAbierto = false,
       return;
     centrar(fila.children[i], ya);
   }
+  let toco = 0;
+  for (const t of ['touchstart', 'touchmove', 'wheel'])
+    fila.addEventListener(
+      t,
+      () => {
+        toco = Date.now();
+      },
+      { passive: true },
+    );
+  // Si la persona está recorriendo la fila, la portada no se la mueve
   function centrar(b, ya) {
+    if (Date.now() - toco < 9000 && !parado) return;
     if (fila.scrollWidth > fila.clientWidth)
       fila.scrollTo({
         left: b.offsetLeft - (fila.clientWidth - b.offsetWidth) / 2,
@@ -1342,11 +1363,6 @@ const ALIAS = {
   electrico: 'hibrido',
   hatchback: 'ciudad',
   hatch: 'ciudad',
-  financiado: 'financiacion',
-  financiada: 'financiacion',
-  financiar: 'financiacion',
-  financio: 'financiacion',
-  cuotas: 'financiacion',
 };
 const limpio = s =>
   norm(s)
@@ -1360,7 +1376,7 @@ const limpio = s =>
 // Si lo único que se aclara es el motor, ya se lee en el nombre de la versión.
 const explicaCorto = v => {
   const t = explica(v);
-  return t.includes(',') || !/^(Motor|Turbo)/.test(t) ? t : '';
+  return t.includes(',') || !/^(Motor|Turbo)/.test(t) ? t.replace(/, (color naranja|precio si).*$/, '') : '';
 };
 const textoDe = (m, v) => {
   const s = v.version,
@@ -1464,8 +1480,34 @@ const RELLENO = new Set(
     ' ',
   ),
 );
+/* "financiado", "en cuotas" o "permuta" hablan de cómo comprar: no filtran autos, muestran a dónde ir */
+const FORMAS = [
+  [/\b(financi\w*|cuotas?|creditos?|anticipo|prestamo)\b/g, 'Todos se pueden consultar con financiación.', '#compra', 'Ver cómo'],
+  [/\b(contado|efectivo)\b/g, 'La compra es directa, sin plan de ahorro.', '#compra', 'Ver formas de compra'],
+  [
+    /\b(permutas?|permutar|usados?|parte de pago)\b/g,
+    '¿Tenés un usado? Consultame y lo vemos.',
+    wa('Hola Manuel, tengo un usado y quiero consultar si puedo entregarlo por un Fiat 0 km.'),
+    'Consultar por WhatsApp',
+  ],
+];
 function pintarLista() {
-  const pide = presupuesto($('buscar').value),
+  let escrito = norm($('buscar').value),
+    forma = null;
+  for (const f of FORMAS) {
+    const t = escrito.replace(f[0], ' ');
+    if (t !== escrito) {
+      forma ??= f;
+      escrito = t;
+    }
+  }
+  $('forma').hidden = !forma;
+  if (forma) {
+    const x = forma[2][0] !== '#';
+    $('forma').innerHTML =
+      `${esc(forma[1])} <a href="${esc(forma[2])}"${x ? ' target="_blank" rel="noopener noreferrer"' : ''}>${esc(forma[3])}${x ? '<span class="oculto"> (se abre en otra pestaña)</span>' : ''}</a>`;
+  }
+  const pide = presupuesto(forma ? escrito : $('buscar').value),
     tope = (pide.tope || +$('hasta').value) * 1e6,
     piso = pide.piso * 1e6,
     o = ordenDe(pide);
@@ -1559,7 +1601,10 @@ function pintarLista() {
       esc(v.version.replace(/MY(\d\d)/, 'modelo 20$1')) +
       ((pal.length || tope || piso) && hallan[i] > 1 && hallan[i] <= otras
         ? `<span class="mas"> y ${hallan[i] - 1} más que coincide${hallan[i] > 2 ? 'n' : ''}</span>`
-        : '');
+        : '') +
+      (x => (x && x !== v ? `<span class="mas">Con financiación: ${money(subtotal(x))}</span>` : ''))(
+        m.variants.find(x => /con financiaci/i.test(x.version)),
+      );
     li.querySelector('.precio span').textContent = !otras ? 'Precio' : elegida[i] === minima(m) ? 'Desde' : 'Esta versión';
     li.querySelector('.precio b').textContent = money(subtotal(v));
     li.querySelector('.precio small').textContent = `+ sellado ${money(sellado(v))} y patente`;
@@ -1568,7 +1613,7 @@ function pintarLista() {
   $('lista').replaceChildren(...is.map(i => tarjetas[i]));
   $('conteo').textContent =
     `${n} ${n === 1 ? 'modelo' : 'modelos'}, ${vs} ${vs === 1 ? 'versión' : 'versiones'}${piso || tope ? `${piso ? ` desde ${money(piso)}` : ''}${tope ? ` hasta ${money(tope)}` : ''}, sin sellado ni primera patente` : ''}${sinCaja ? '. La lista no aclara la caja: consultámela.' : dudosos.length ? `. En ${dudosos.join(', ').replace(/, ([^,]*)$/, ' y $1')} la lista no aclara la caja: consultámela.` : ''}${afuera ? `. No está en ${afuera}: te muestro todos los tipos.` : ''}${n && /electric/.test(norm($('buscar').value)) ? '. No hay eléctricos en la lista: es lo más cercano.' : ''}`;
-  $('limpiar').hidden = !(n && (tipo || pal.length || tope || piso));
+  $('limpiar').hidden = !(n && (tipo || pal.length || tope || piso || forma));
   // Lo elegido queda en la dirección: sirve para volver, recargar o compartir
   const q = new URLSearchParams(location.search);
   for (const [k, x] of [
@@ -1715,7 +1760,9 @@ addEventListener('pagereveal', e => {
   if (!e.viewTransition || i < 0) return;
   const foto = dlg.open ? $('det-img') : tarjetas[i].querySelector('.foto');
   foto.style.viewTransitionName = 'coche';
+  if (dlg.open) document.documentElement.classList.add('vuelve', 'panel');
   e.viewTransition.finished.finally(() => {
+    document.documentElement.classList.remove('vuelve', 'panel');
     foto.style.viewTransitionName = '';
   });
 });
@@ -2007,12 +2054,11 @@ function abrir(i, btn, j0 = minima(MODELS[i]), nueva = true) {
   $('det-ficha').hidden = !m.sheet;
   if (m.sheet) $('det-ficha').href = m.sheet;
   $('detalle').classList.toggle('una', m.variants.length === 1);
-  $('det-leyenda').textContent =
-    m.variants.length > 1 ? `Elegí entre ${m.variants.length} versiones del ${m.name}` : 'Versión disponible';
+  $('det-leyenda').textContent = m.variants.length > 1 ? `Elegí entre ${m.variants.length} versiones` : 'Versión disponible';
   $('det-versiones').innerHTML = m.variants
     .map(
       (v, j) =>
-        `<label><input type="radio" name="ver" value="${j}"${j === j0 ? ' checked' : ''}><span>${esc(v.version)}</span><b>${money(subtotal(v))}</b>${explicaCorto(v) ? `<small>${explicaCorto(v)}</small>` : ''}</label>`,
+        `<label><input type="radio" name="ver" value="${j}"${j === j0 ? ' checked' : ''}><span>${esc(corta(m, v))}</span><b>${money(subtotal(v))}</b>${explicaCorto(v) ? `<small>${explicaCorto(v)}</small>` : ''}</label>`,
     )
     .join('');
   pintarDetalle(false);
@@ -2267,12 +2313,17 @@ $('det-comparar').addEventListener('click', () => {
   yAntes = null;
   history.scrollRestoration = 'auto';
   history.pushState(null, '', '#comparar');
+  dlg.addEventListener(
+    'close',
+    () =>
+      setTimeout(() => {
+        const f = alSalir;
+        alSalir = null;
+        f?.();
+      }, 30),
+    { once: true },
+  );
   dlg.close();
-  setTimeout(() => {
-    const f = alSalir;
-    alSalir = null;
-    f?.();
-  }, 60);
 });
 /* Un clic mientras las tarjetas viajan o el detalle se cierra no se pierde: termina el movimiento y llega a su botón */
 let cierre = null,

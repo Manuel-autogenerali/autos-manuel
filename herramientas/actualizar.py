@@ -41,6 +41,11 @@ def explica(v):
     return texto[:1].upper() + texto[1:]
 
 
+def explica_corto(v):
+    """Lo mismo, sin repetir la forma de compra que ya dice el nombre de la versión."""
+    return re.sub(r', (color naranja|precio si).*$', '', explica(v))
+
+
 def guiones(s):
     s = unicodedata.normalize('NFD', s).encode('ascii', 'ignore').decode().lower()
     return re.sub(r'[^a-z0-9]+', '-', s).strip('-')
@@ -63,6 +68,8 @@ except ValueError:
     raise SystemExit(f'La fecha de LISTA ({fecha}) no existe. Va como día/mes/año, por ejemplo 14/12/2026')
 for m in modelos:
     assert m.get('variants'), f'{m["name"]} no tiene versiones: agregale al menos una o sacá el modelo de la lista'
+    nombres = [v['version'] for v in m['variants']]
+    assert len(set(nombres)) == len(nombres), f'{m["name"]} tiene dos versiones con el mismo nombre'
     for v in m['variants']:
         malos = [k for k in ('price', 'freight', 'registration', 'listPrice') if not isinstance(v.get(k), int) or v[k] < 0 or (v[k] == 0 and k != 'freight')]
         assert not malos, f'Revisá {", ".join(malos)} en {m["name"]} {v["version"]}: tiene que ser un número entero mayor que cero'
@@ -91,6 +98,18 @@ for renglon in filter(None, map(str.strip, hallado[1].splitlines())):
     if len(valores) != 5 or not blanco or not re.fullmatch(r'#[0-9a-fA-F]{6}', valores[2]):
         raise SystemExit(f"No pude leer este renglón de ESCENA: {renglon}\nTiene que quedar así: 'Mobi':['mobi','#f9c341',0,'descripción de la escena','descripción de la portada'],")
     escenas[valores[0]], pared[valores[0]] = valores[1], [valores[2], blanco[1], valores[4]]
+
+# Las fotos se revisan antes de escribir nada, para no dejar el sitio a medio hacer
+faltan = []
+for m in modelos:
+    n = escenas.get(m['name'])
+    if not n:
+        print(f'Aviso: {m["name"]} no tiene escena propia. Agregá su línea en ESCENA y corré herramientas/imagenes.py')
+        continue
+    faltan += [ruta for ruta in ([f'escenas/{n}{s}.webp' for s in ('', '-1100', '-768', '-480')] + [f'portada/{n}{s}.webp' for s in ('', '-movil', '-750')]
+                                 + [f'autos/{n}{s}.webp' for s in ('', '-200')] + [f'compartir/{n}.jpg']) if not (SITIO / 'assets' / ruta).exists()]
+if faltan:
+    raise SystemExit('Faltan fotos. Generalas con herramientas/imagenes.py o sacá el modelo de ESCENA:\n  assets/' + '\n  assets/'.join(faltan))
 texto = lambda h: re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', h)).strip()
 preguntas = re.findall(r'<details(?: open)?><summary>(.+?)</summary><p>(.+?)</p></details>',
                       re.sub(r'(<span id="sin-flete">).*?(</span>)', lambda x: x[1] + nota + x[2], html))
@@ -159,9 +178,9 @@ def ficha(m, v, destacada):
                'sin sellado ni primera patente. ¿Me confirmás disponibilidad y condiciones?')
     renglones = [('Vehículo', v['price']), ('Flete, formularios y alistamiento', v['freight']), ('Patentamiento', v['registration'])]
     cuenta = ''.join(f'<div><dt>{q}</dt><dd>{pesos(n)}</dd></div>' for q, n in renglones if n)
-    return (f'<li><h3>{escape(v["version"])}</h3><p class="explica">{escape(explica(v))}</p><p class="total"><span>Subtotal</span> <strong>{pesos(subtotal(v))}</strong></p><details{" open" if destacada else ""}><summary>La cuenta<span class="oculto"> del {escape(v["version"])}</span></summary><dl>{cuenta}'
+    return (f'<li><h3>{escape(v["version"])}</h3><p class="explica">{escape(explica_corto(v))}</p><p class="total"><span>Subtotal</span> <strong>{pesos(subtotal(v))}</strong></p><details{" open" if destacada else ""}><summary>La cuenta<span class="oculto"> del {escape(v["version"])}</span></summary><dl>{cuenta}'
             f'<div class="aparte"><dt>Sellado, aparte al retirar</dt><dd>{pesos(round(v["listPrice"] * .03))}</dd></div></dl></details>'
-            f'<a class="btn {"senal" if destacada else "noche"}" href="{WHATSAPP}{quote(mensaje)}" target="_blank" rel="noopener noreferrer">Consultar'
+            f'<a class="btn {"noche"}" href="{WHATSAPP}{quote(mensaje)}" target="_blank" rel="noopener noreferrer">Consultar'
             f'<span class="oculto"> por el Fiat {escape(m["name"])} {escape(v["version"])} (abre WhatsApp en otra pestaña)</span></a></li>')
 
 
@@ -212,15 +231,4 @@ for vieja in SITIO.glob('*/index.html'):
 paginas = [URL] + [f'{URL}{guiones(m["name"])}/' for m in modelos] + [URL + 'privacidad.html']
 (SITIO / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                    + ''.join(f'  <url><loc>{p}</loc>{"" if p.endswith(".html") else f"<lastmod>{dia}</lastmod>"}</url>\n' for p in paginas) + '</urlset>\n', encoding='utf-8')
-
-# Avisos de imágenes que falten
-for m in modelos:
-    n = escenas.get(m['name'])
-    if not n:
-        print(f'Aviso: {m["name"]} no tiene escena propia. Agregá su línea en ESCENA y corré herramientas/imagenes.py')
-        continue
-    for ruta in ([f'escenas/{n}{s}.webp' for s in ('', '-1100', '-768', '-480')] + [f'portada/{n}{s}.webp' for s in ('', '-movil', '-750')]
-                 + [f'autos/{n}{s}.webp' for s in ('', '-200')] + [f'compartir/{n}.jpg']):
-        if not (SITIO / 'assets' / ruta).exists():
-            print('Falta la imagen assets/' + ruta)
 print(f'Lista {numero} ({fecha}): {len(modelos)} modelos, {filas.count("<tr>")} versiones')

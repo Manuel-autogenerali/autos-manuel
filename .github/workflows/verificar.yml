@@ -16,3 +16,5 @@ jobs:
             git status --short
             exit 1
           fi
+      - name: index.html y las páginas explican igual cada versión
+        run: node herramientas/paridad.mjs

@@ -24,7 +24,7 @@ def guardar(imagen, ruta, ancho=None, calidad=78):
 def escena(nombre, archivo):
     foto = Image.open(archivo).convert('RGB').resize((1536, 1024), Image.LANCZOS)
     for sufijo, ancho in ('', 1536), ('-1100', 1100), ('-768', 768), ('-480', 480):
-        guardar(foto, f'escenas/{nombre}{sufijo}.webp', ancho)
+        guardar(foto, f'escenas/{nombre}{sufijo}.webp', ancho, 66 if ancho == 1100 else 78)
     compartir(nombre, foto)
 
 
