@@ -329,7 +329,7 @@
     footer nav a{display:inline-flex;align-items:center;min-height:2.75rem;text-underline-offset:.25em}
 
     /* Detalle */
-    dialog{scroll-padding-block:5rem 8rem;border:0;margin:auto;padding:0;width:min(75rem,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;border-radius:clamp(1.1rem,1.6vw,2rem);background:var(--papel);color:var(--noche)}
+    dialog{scroll-padding-block:5rem 8rem;border:0;margin:auto;padding:0;width:min(80rem,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;border-radius:clamp(1.1rem,1.6vw,2rem);background:var(--papel);color:var(--noche)}
     dialog::backdrop{background:rgba(13,18,25,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
     body:has(dialog[open]){overflow:hidden;padding-right:var(--barra,0)}
     dialog{transition:opacity .13s,scale .2s ease-in,translate .28s ease-in,display .28s allow-discrete,overlay .28s allow-discrete;opacity:0;scale:.9;transform-origin:var(--ox,50%) var(--oy,50%)}
@@ -338,14 +338,14 @@
     dialog[open]{transition:opacity .16s,scale .34s var(--suave),translate .34s var(--suave)}
     dialog[open]::backdrop{opacity:var(--fondo,1)}
     @starting-style{dialog[open]{opacity:0;scale:.9}dialog[open]::backdrop{opacity:0}}
-    .detalle{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);background:linear-gradient(90deg,var(--c) 40%,var(--papel) 0)}
+    .detalle{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);background:linear-gradient(90deg,var(--c) 40%,var(--papel) 0)}
     .det-izq{position:sticky;top:0;align-self:start;height:100%;max-height:calc(100dvh - 24px);background:var(--c);color:var(--t);display:flex;flex-direction:column}
     .det-izq .datos{position:relative;z-index:1;padding:1.6rem 1.5rem 0}
     #det-cuenta:focus:not(:focus-visible){outline:0}
     #det-titulo:focus{outline:0;box-shadow:none}
     .det-izq h2{font-size:clamp(min(2.1rem,10.4vw),3.9vw,4.4rem)}
     .det-izq .aviso-foto{color:inherit;padding:0 1.5rem 1.1rem}
-    @media (min-width:51.3125em){.una .det-cuenta div{padding:1rem 0}}
+    @media (min-width:51.3125em){.una .det-cuenta div{padding:1rem 0}.pocas .det-cuenta div{padding:.95rem 0}}
     .det-izq img{width:calc(100% - 3rem);margin:auto 1.5rem .7rem;border-radius:1.4rem;aspect-ratio:5/4;object-fit:cover;object-position:50% 60%}
     .una .det-izq img{aspect-ratio:3/2}
     .det-izq .links{display:flex;flex-wrap:wrap;gap:0 1.3rem;font-weight:650;font-size:.95rem;margin-top:.35rem}
@@ -395,7 +395,7 @@
       .formas li:nth-child(n+2){min-height:26rem}
       .mesa{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
       .mesa>#c-panel{grid-area:auto;order:2}
-      .mesa>.auto{order:-1}
+      .mesa>.auto{order:1}
       .cuenta .auto{width:100%;max-height:24rem}
     }
     @media (max-width:51.25em),(max-width:67.5em) and (orientation:portrait){
@@ -436,7 +436,7 @@
       .portada .lema{max-width:19em;text-wrap:balance}
       .contacto img{aspect-ratio:16/9;object-position:50% 78%}
       h2{font-size:3rem}
-      .det-izq img,.una .det-izq img{aspect-ratio:16/9;object-position:50% 66%;margin-top:1rem}
+      .det-izq img,.una .det-izq img{aspect-ratio:2/1;object-position:50% 68%;margin-top:1rem}
     }
     /* Teléfonos bajos: el precio y los botones entran sin deslizar */
     @media (max-width:38.75em) and (max-height:760px){
@@ -452,7 +452,7 @@
     @media (max-width:38.75em) and (max-height:42em){.lienzo{max-height:calc(37svh - 3.8rem)}}
     @media (max-width:23.125em){.ficha .nombre{line-height:1.25;min-height:2.5em;align-content:end}}
     /* Celular acostado: primero las versiones y el precio */
-    @media (max-width:38.75em) and (max-height:47.5em){.det-izq img.foto-det,.una .det-izq img.foto-det{aspect-ratio:2/1;object-position:50% 68%}.det-izq .aviso-foto{padding-bottom:.6rem}}
+    @media (max-width:38.75em) and (max-height:47.5em){.det-izq img.foto-det,.una .det-izq img.foto-det{aspect-ratio:2.35/1;object-position:50% 68%}.det-izq .aviso-foto{padding-bottom:.6rem}.versiones .plus{display:none}.versiones label{padding-block:.35rem}.tira{padding-block:1rem .9rem}}
     @media (max-width:51.25em) and (max-height:26em){.det-izq :is(img,.aviso-foto){display:none}.det-izq .datos{padding-bottom:1rem}}
     @media (max-width:51.25em) and (max-height:480px){.lienzo{margin-top:.6rem}}
     @media (max-width:62.5em){.top nav a:not(.btn){padding-inline:.5rem}.top .btn::before{display:none}}
@@ -469,8 +469,10 @@
       .formas li:nth-child(n+2){min-height:26rem}
       .modelo .precio small{max-width:10rem}
       .formas li:nth-child(1){grid-area:auto;min-height:32rem}
-      .comparar thead .c3,.comparar tbody td:nth-child(4),.comparar tfoot td:nth-child(4),.comparar tfoot td:first-child{display:none}
-      .comparar thead .etq{display:none}
+      .comparar thead .c3,.comparar tbody td:nth-child(4),.comparar tfoot td:nth-child(4){display:none}
+      /* La primera celda sigue estando para el lector de pantalla: así cada precio queda bajo su auto */
+      .comparar thead .etq,.comparar tfoot td:first-child{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
+      .comparar tr{position:relative}
       .comparar tbody{display:flex;flex-direction:column}
       .comparar tbody .carac{order:-2}.comparar tbody .fuerte{order:-1}
       .comparar tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:.9rem}
@@ -490,6 +492,15 @@
       #modelos{padding-top:3rem}
       #modelos .cabeza{margin-bottom:1.2rem;gap:.8rem}
       .filtros{gap:.8rem;margin-bottom:.8rem}
+      /* Nombre y precio enfrentados; lo que va aparte, en un renglón propio */
+      @media (min-width:22.5625em){
+        .modelo .precio{display:contents}
+        .modelo .pie{gap:0 1rem}
+        .modelo .pie>div{grid-area:1/1/3/2}
+        .modelo .precio :is(span,b){grid-column:2;text-align:right}
+        .modelo .precio span{align-self:end;font-size:.95rem}
+        .modelo .precio small{grid-column:1/-1;max-width:none;margin:.45rem 0 0;font-size:.95rem}
+      }
       .foto{aspect-ratio:16/9}
       .foto img{object-position:50% 64%}
       .modelos{row-gap:1.9rem}
@@ -507,7 +518,7 @@
     }
     /* En el celular el detalle sube desde abajo, como una hoja */
     @media (max-width:38.75em){
-      .det-izq img,.una .det-izq img{aspect-ratio:3/2;margin-top:.5rem}
+      .det-izq img,.una .det-izq img{aspect-ratio:16/10;margin-top:.5rem}
       @media (max-height:43.75em){.det-izq img,.una .det-izq img{aspect-ratio:2/1;object-position:50% 68%;margin-top:.2rem}}
       .det-izq::before{content:"";position:absolute;z-index:2;top:.55rem;left:50%;width:2.6rem;height:.28rem;margin-left:-1.3rem;border-radius:9px;background:currentColor;opacity:.45}
       dialog{overscroll-behavior:contain;width:100%;max-width:none;max-height:94dvh;margin:auto 0 0;border-radius:1.5rem 1.5rem 0 0;opacity:1;scale:1;translate:0 100%}
@@ -524,7 +535,6 @@
       .renglon.total dd{font-size:2.4rem}
       .renglon dd,.det-cuenta dd,.cobro strong{white-space:normal;overflow-wrap:anywhere}
       .det-cuenta div{flex-wrap:wrap}
-      .versiones b{grid-column:2}
       .marca{font-size:.78rem;gap:.3rem}
       .marca i{width:1.05rem;height:1.05rem}
       .top .btn{padding-inline:.65rem;font-size:.82rem}
@@ -534,6 +544,7 @@
       .cobro strong{font-size:1.35rem}
       .comparar tbody td{font-size:.95rem}
     }
+    @media (max-width:21em){.versiones b{grid-column:2}}
     @media (max-width:20.5em){.buscar{grid-template-columns:minmax(0,1fr)}}
     @media (forced-colors:active){
       .chips button,#det-comparar,.pausa,.cerrar,.menu summary{border:1px solid ButtonText}
@@ -553,16 +564,16 @@
     ::view-transition-old(coche),::view-transition-new(coche){width:100%;height:100%;object-fit:cover;object-position:100% 100%;mix-blend-mode:normal}
     ::view-transition-image-pair(coche){isolation:auto}
     ::view-transition-new(coche){animation:none}
-    ::view-transition-old(coche){animation:asoma .16s reverse both;z-index:1}
+    ::view-transition-old(coche){animation:asoma .06s reverse both;z-index:1}
     ::view-transition-group(*){animation-duration:.36s;animation-timing-function:cubic-bezier(.22,.8,.24,1)}
     ::view-transition-old(*):only-child{animation-duration:.09s}
     ::view-transition-new(*):only-child{animation-delay:.08s;animation-duration:.24s}
     .modelo .pie,.modelo .acciones{view-transition-class:texto}
-    ::view-transition-old(*.texto){animation:asoma .045s reverse both;width:auto;height:auto}
+    ::view-transition-old(*.texto){animation:asoma .09s reverse both;width:auto;height:auto}
     ::view-transition-old(lista){animation:asoma .12s reverse both;height:auto}
     ::view-transition-new(lista){animation:asoma .22s .1s both;height:auto}
-    ::view-transition-group(*.texto){z-index:1}
-    ::view-transition-new(*.texto){animation:asoma .16s .1s both;width:auto;height:auto}
+    ::view-transition-group(*.texto){z-index:1;overflow:clip}
+    ::view-transition-new(*.texto){animation:asoma .16s .06s both;width:auto;height:auto}
     .vuelve::view-transition-old(root){animation-duration:.1s}
     .viaja .nota{view-transition-name:nota}
     ::view-transition-group(nota){animation:none;z-index:-1}
@@ -581,8 +592,8 @@
     .cierra::view-transition-old(root),.cierra::view-transition-old(hoja){z-index:1}
     .cierra::view-transition-old(foto){animation:none;opacity:0}
     .cierra::view-transition-old(root){animation:asoma .2s reverse both}
-    .cierra::view-transition-old(hoja){animation:guarda .12s cubic-bezier(.3,0,.7,.6) both;transform-origin:var(--ox,50%) var(--oy,50%)}
-    @keyframes guarda{50%{opacity:0}to{opacity:0;transform:scale(.9)}}
+    .cierra::view-transition-old(hoja){animation:guarda .15s cubic-bezier(0,.5,.4,1) both;transform-origin:var(--ox,50%) var(--oy,50%)}
+    @keyframes guarda{to{opacity:0;transform:scale(.94)}}
     /* Las versiones y los importes entran cuando la foto ya se acomodó */
     .abre .det-der>*{animation:asoma .18s .22s both}
     /* Si el panel entra entero, la foto pasa por debajo de él */
@@ -644,7 +655,7 @@
           <span class="falta" id="p-falta">Sellado y primera patente, aparte</span>
           <div class="acciones">
             <button type="button" class="btn principal" id="p-ver">Ver la cuenta</button>
-            <a class="btn segundo" id="p-wa" href="https://wa.me/5491168347348" target="_blank" rel="noopener noreferrer">Consultar</a>
+            <a class="btn segundo" id="p-wa" href="https://wa.me/5491168347348?text=Hola%20Manuel%2C%20me%20interesa%20el%20Fiat%20Fastback%201.3%20Turbo.%20Vi%20el%20subtotal%20de%20%2443.950.406%20%28Lista%2056%2C%2014/12/2026%29%2C%20sin%20sellado%20ni%20primera%20patente.%20%C2%BFMe%20confirm%C3%A1s%20disponibilidad%20y%20condiciones%3F" target="_blank" rel="noopener noreferrer">Consultar</a>
           </div>
         </div>
       </div>
@@ -654,7 +665,7 @@
     <section class="seccion hielo caja" id="modelos" aria-labelledby="t-modelos">
       <div class="cabeza">
         <h2 id="t-modelos">Conocé la familia</h2>
-        <p class="bajada"><span id="cuantos">Todos los modelos</span> con patentamiento y, cuando la lista los cobra, flete y formularios en el precio. Sellado y primera patente, aparte.</p>
+        <p class="bajada"><span id="cuantos">Todos los modelos</span> con los gastos ya sumados en el precio. Sellado y primera patente, aparte.</p>
       </div>
       <div class="filtros">
         <div class="chips" id="chips" role="group" aria-label="Filtrar por tipo"></div>
@@ -696,7 +707,7 @@
     <section class="seccion comparar caja" id="comparar" aria-labelledby="t-comparar">
       <div class="cabeza">
         <h2 id="t-comparar">Compará frente a frente</h2>
-        <p class="bajada">La diferencia real entre versiones, con patentamiento y, cuando la lista los cobra, flete y formularios.</p>
+        <p class="bajada">La diferencia real entre versiones, con los gastos ya sumados.</p>
       </div>
       <p class="oculto" role="status" id="cmp-aviso"></p>
       <table>
@@ -712,8 +723,8 @@
       <p class="bajada">Cada botón abre WhatsApp con un mensaje por <strong id="para">un Fiat 0 km</strong>.</p>
       <ul class="formas">
         <li><img src="assets/financiacion.webp" srcset="assets/financiacion-768.webp 768w,assets/financiacion.webp 1280w" sizes="(max-width:51.25em) 90vw,56vw" alt="" width="1280" height="960" loading="lazy"><h3>Financiación</h3><p>Te paso las opciones disponibles para tu versión y armamos la que mejor te quede. Los gastos del crédito se cotizan por separado.</p><a class="btn btn-noche" data-t="Hola Manuel, quiero ver opciones de financiación para {x}." href="https://wa.me/5491168347348?text=Hola%20Manuel%2C%20quiero%20ver%20opciones%20de%20financiaci%C3%B3n%20para%20un%20Fiat%200%20km." target="_blank" rel="noopener noreferrer">Pedir financiación<span class="oculto"> (abre WhatsApp en otra pestaña)</span></a></li>
-        <li><picture><img src="assets/escenas/mobi-768.webp" srcset="assets/escenas/mobi-480.webp 480w,assets/escenas/mobi-768.webp 768w,assets/escenas/mobi-1100.webp 1100w" sizes="(max-width:51.25em) 90vw,(max-width:67.5em) 44vw,33vw" alt="" width="1536" height="1024" loading="lazy"></picture><h3>Venta convencional</h3><p>Tu 0 km directo, sin plan de ahorro.</p><a class="btn btn-noche" data-t="Hola Manuel, quiero comprar {x} de forma directa, sin plan de ahorro." href="https://wa.me/5491168347348?text=Hola%20Manuel%2C%20quiero%20comprar%20un%20Fiat%200%20km%20de%20forma%20directa%2C%20sin%20plan%20de%20ahorro." target="_blank" rel="noopener noreferrer">Comprar directo<span class="oculto"> (abre WhatsApp en otra pestaña)</span></a></li>
-        <li><picture><img src="assets/escenas/pulse-768.webp" srcset="assets/escenas/pulse-480.webp 480w,assets/escenas/pulse-768.webp 768w,assets/escenas/pulse-1100.webp 1100w" sizes="(max-width:51.25em) 90vw,(max-width:67.5em) 44vw,33vw" alt="" width="1536" height="1024" loading="lazy"></picture><h3>Negociación personalizada</h3><p>Escribime y conversamos el precio.</p><a class="btn btn-noche" data-t="Hola Manuel, vi tu página y quiero hacerte una propuesta por {x}." href="https://wa.me/5491168347348?text=Hola%20Manuel%2C%20vi%20tu%20p%C3%A1gina%20y%20quiero%20hacerte%20una%20propuesta." target="_blank" rel="noopener noreferrer">Hacer mi propuesta<span class="oculto"> (abre WhatsApp en otra pestaña)</span></a></li>
+        <li><picture><img src="assets/directa-768.webp" srcset="assets/directa-480.webp 480w,assets/directa-768.webp 768w,assets/directa-1100.webp 1100w" sizes="(max-width:51.25em) 90vw,(max-width:67.5em) 44vw,33vw" alt="" width="1536" height="1024" loading="lazy"></picture><h3>Venta convencional</h3><p>Tu 0 km directo, sin plan de ahorro.</p><a class="btn btn-noche" data-t="Hola Manuel, quiero comprar {x} de forma directa, sin plan de ahorro." href="https://wa.me/5491168347348?text=Hola%20Manuel%2C%20quiero%20comprar%20un%20Fiat%200%20km%20de%20forma%20directa%2C%20sin%20plan%20de%20ahorro." target="_blank" rel="noopener noreferrer">Comprar directo<span class="oculto"> (abre WhatsApp en otra pestaña)</span></a></li>
+        <li><picture><img src="assets/propuesta-768.webp" srcset="assets/propuesta-480.webp 480w,assets/propuesta-768.webp 768w,assets/propuesta-1100.webp 1100w" sizes="(max-width:51.25em) 90vw,(max-width:67.5em) 44vw,33vw" alt="" width="1536" height="1024" loading="lazy"></picture><h3>Negociación personalizada</h3><p>Escribime y conversamos el precio.</p><a class="btn btn-noche" data-t="Hola Manuel, vi tu página y quiero hacerte una propuesta por {x}." href="https://wa.me/5491168347348?text=Hola%20Manuel%2C%20vi%20tu%20p%C3%A1gina%20y%20quiero%20hacerte%20una%20propuesta." target="_blank" rel="noopener noreferrer">Hacer mi propuesta<span class="oculto"> (abre WhatsApp en otra pestaña)</span></a></li>
       </ul>
     </section>
 
@@ -816,9 +827,11 @@ const chico = matchMedia('(max-width:38.75em)');
 const quieto = matchMedia('(prefers-reduced-motion: reduce)');
 const wa = t => 'https://wa.me/5491168347348?text=' + encodeURIComponent(t);
 const enAnio = v => v.version.replace(/MY(\d\d)/, 'modelo 20$1');
+// Para los mensajes: sin el punto medio de la lista
+const dicho = v => enAnio(v).replace(/ · /g, ', ');
 const waLink = (m, v) =>
   wa(
-    `Hola Manuel, me interesa el Fiat ${m.name} ${enAnio(v)}. Vi el subtotal de ${money(subtotal(v))} (Lista ${LISTA.numero}, ${LISTA.fecha}), sin sellado ni primera patente. ¿Me confirmás disponibilidad y condiciones?`,
+    `Hola Manuel, me interesa el Fiat ${m.name} ${dicho(v)}. Vi el subtotal de ${money(subtotal(v))} (Lista ${LISTA.numero}, ${LISTA.fecha}), sin sellado ni primera patente. ¿Me confirmás disponibilidad y condiciones?`,
   );
 /* Versión más accesible de cada modelo, sin depender del orden de la lista */
 const minima = m => m.variants.reduce((a, v, j) => (subtotal(v) < subtotal(m.variants[a]) ? j : a), 0);
@@ -844,7 +857,7 @@ const explica = v => {
 /* Los botones de las formas de compra recuerdan el último auto que la persona miró */
 // Si la versión ya nombra una forma de compra, se manda solo el modelo para no contradecir el botón
 const recordar = (m, v) => {
-  const x = `el Fiat ${m.name}${/venta directa|financiaci/i.test(v.version) ? '' : ' ' + enAnio(v)}`;
+  const x = `el Fiat ${m.name}${/venta directa|financiaci/i.test(v.version) ? '' : ' ' + dicho(v)}`;
   $('para').textContent = x;
   document.querySelectorAll('[data-t]').forEach(a => (a.href = wa(a.dataset.t.replace('{x}', x))));
 };
@@ -905,7 +918,8 @@ let dialogoAbierto = false,
     barre = false,
     arrastra = false,
     sigue = null,
-    curso = [];
+    curso = [],
+    rumbo = null;
   const I = {
     pausa: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>',
     sigue: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>',
@@ -995,6 +1009,7 @@ let dialogoAbierto = false,
       return;
     }
     const t = ++turno;
+    rumbo = i === act ? null : i;
     fila.classList.remove('anda');
     marcar(i);
     if (i === act) {
@@ -1014,6 +1029,7 @@ let dialogoAbierto = false,
     }
     if (!bien) {
       act = i;
+      rumbo = null;
       lienzo.querySelectorAll('picture').forEach(x => x.remove());
       textos(MODELS[i]);
       pared(MODELS[i]);
@@ -1031,6 +1047,7 @@ let dialogoAbierto = false,
       w = sec.clientWidth;
     arrastra = false;
     act = i;
+    rumbo = null;
     mover(p, atras, k);
     p.style.visibility = '';
     // La pared y la tinta del texto salen del mismo número: nunca se separan
@@ -1191,7 +1208,8 @@ let dialogoAbierto = false,
       d.p.remove();
       sec.classList.remove('vira');
       arrastra = false;
-      seguir();
+      if (rumbo !== null) mostrar(rumbo);
+      else seguir();
     };
     if (!d.k || quieto.matches) return fin();
     const x = sec.style.getPropertyValue('--x');
@@ -1248,7 +1266,7 @@ let dialogoAbierto = false,
         d.x = t.clientX;
         d.dx = dx;
         d.atras = dx > 0;
-        d.i = (act + (dx < 0 ? 1 : -1) + MODELS.length) % MODELS.length;
+        d.i = ((rumbo ?? act) + (dx < 0 ? 1 : -1) + MODELS.length) % MODELS.length;
         turno++;
         arrastra = true;
         fila.classList.remove('anda');
@@ -1708,7 +1726,11 @@ function pintarLista(ensayo) {
   $('cercano').hidden = cercano < 0;
   $('vacio').firstElementChild.textContent =
     cercano < 0
-      ? 'No hay modelos con esa búsqueda.'
+      ? `No hay modelos con esa búsqueda. La lista tiene Fiat 0 km: ${cats
+          .join(', ')
+          .replace(/, ([^,]*)$/, ' y $1')
+          .toLowerCase()
+          .replace(/\bsuvs?\b/g, x => x.toUpperCase().replace('SUVS', 'SUV'))}.`
       : `Hasta ${money(tope)} no hay. Lo más cercano es el Fiat ${MODELS[cercano].name}: ${money(subtotal(MODELS[cercano].variants[elegida[cercano]]))}.`;
   if (cercano >= 0) {
     $('cercano').textContent = `Ver el ${MODELS[cercano].name}`;
@@ -1936,6 +1958,9 @@ async function cambiarFoto(img, src, junto = () => {}) {
   );
 }
 
+let tocoCuenta = false,
+  tocoComparar = false;
+
 /* La cuenta */
 const opModelos = sel =>
   MODELS.map((m, i) => `<option value="${i}"${i === sel ? ' selected' : ''}>${esc(m.name)}</option>`).join('');
@@ -1967,7 +1992,10 @@ const opVersiones = (m, sel = 0) =>
     $('c-aviso').textContent = anim ? `Subtotal del Fiat ${m.name} ${v.version}: ${money(tot)}` : '';
     $('c-wa').href = waLink(m, v);
     if (anim) recordar(m, v);
-    cambiarFoto($('c-auto'), foto(m, 'portada', '-750'));
+    cambiarFoto(
+      $('c-auto'),
+      foto(m, 'portada', devicePixelRatio > 2 || (devicePixelRatio > 1 && innerWidth > 600) ? '-movil' : '-750'),
+    );
     if (anim) {
       contar($('c-total'), visto, tot, 600);
       aparecer($('c-renglones').querySelectorAll('.renglon:not(.total) dd'));
@@ -2019,7 +2047,7 @@ const opVersiones = (m, sel = 0) =>
     sel
       .map(
         ([i, j], k) =>
-          `<th scope="col" class="c${k + 1}"><img alt="" width="768" height="512" loading="lazy"><label class="rotulo">Modelo<select class="campo" data-k="${k}" data-q="m" aria-label="Modelo ${k + 1}">${opModelos(i)}</select></label><label class="rotulo">Versión<select class="campo" data-k="${k}" data-q="v" aria-label="Versión ${k + 1}"></select></label></th>`,
+          `<th scope="col" id="cmp-${k + 1}" class="c${k + 1}"><img alt="" width="768" height="512" loading="lazy"><label class="rotulo">Modelo<select class="campo" data-k="${k}" data-q="m" aria-label="Modelo ${k + 1}">${opModelos(i)}</select></label><label class="rotulo">Versión<select class="campo" data-k="${k}" data-q="v" aria-label="Versión ${k + 1}"></select></label></th>`,
       )
       .join('');
   const ths = [...$('cmp-cab').querySelectorAll('th')];
@@ -2049,7 +2077,12 @@ const opVersiones = (m, sel = 0) =>
       s[1].innerHTML = opVersiones(m, sel[k][1]);
     });
     const filas = [
-      ['Motor y caja', v => esc(explicaCorto(v) || explica(v)), '', 'carac'],
+      [
+        'Motor y caja',
+        v => esc((explicaCorto(v) || explica(v)) + (/caja/i.test(explica(v)) ? '' : '. Caja: consultámela')),
+        '',
+        'carac',
+      ],
       [
         'Subtotal',
         (v, k) => {
@@ -2065,8 +2098,8 @@ const opVersiones = (m, sel = 0) =>
     ];
     $('cmp-cuerpo').innerHTML = filas
       .map(
-        ([q, f, c, d]) =>
-          `<tr class="${c || d || ''}"><th scope="row">${q}</th>${vs.map((v, k) => `<td>${f(v, k)}</td>`).join('')}</tr>`,
+        ([q, f, c, d], n) =>
+          `<tr class="${c || d || ''}"><th scope="row" id="cmp-f${n}">${q}</th>${vs.map((v, k) => `<td headers="cmp-${k + 1} cmp-f${n}">${f(v, k)}</td>`).join('')}</tr>`,
       )
       .join('');
     $('cmp-pie').innerHTML =
@@ -2100,9 +2133,36 @@ const opVersiones = (m, sel = 0) =>
     const m = MODELS[sel[k][0]],
       v = m.variants[sel[k][1]];
     recordar(m, v);
+    guardarCmp();
     $('cmp-aviso').textContent = `Subtotal del Fiat ${m.name} ${v.version}: ${money(subtotal(v))}`;
   });
   /* Desde el detalle: primero otras versiones del mismo modelo; si no alcanzan, otros modelos */
+  // Lo comparado queda en la dirección, para recargar o compartir: ?cmp=cronos_drive-1-3-mt-my26.argo
+  const guardarCmp = () => {
+    const q = new URLSearchParams(location.search);
+    q.set(
+      'cmp',
+      sel
+        .map(([i, j]) => ancla(MODELS[i]) + (j === minima(MODELS[i]) ? '' : '_' + guiones(MODELS[i].variants[j].version)))
+        .join('.'),
+    );
+    history.replaceState(history.state, '', location.pathname + '?' + q + (location.hash || '#comparar'));
+  };
+  {
+    const c = (new URLSearchParams(location.search).get('cmp') || '').split('.').map(x => {
+      const [a, b] = x.split('_'),
+        i = MODELS.findIndex(m => ancla(m) === a);
+      if (i < 0) return null;
+      const j = MODELS[i].variants.findIndex(v => guiones(v.version) === b);
+      return [i, j < 0 ? minima(MODELS[i]) : j];
+    });
+    if (c.length === 3 && c.every(Boolean)) {
+      c.forEach((x, k) => {
+        sel[k] = x;
+      });
+      tocoComparar = true;
+    }
+  }
   window.compararCon = (i, j, callado) => {
     const vs = MODELS[i].variants,
       o = vs
@@ -2142,8 +2202,6 @@ let actual = 0,
 let antesDet = 0,
   apertura = null;
 // La cuenta y el comparador arrancan con el auto que se miró, salvo que ya se hayan tocado
-let tocoCuenta = false,
-  tocoComparar = false;
 const seguirAuto = (i, j) => {
   if (!tocoCuenta) cuentaCon(i, j);
   if (!tocoComparar) compararCon(i, j, true);
@@ -2166,7 +2224,7 @@ function pintarDetalle(anim) {
   antesDet = subtotal(v);
   $('det-pagina').href = ancla(m) + '/' + (v === base(m) ? '' : '#' + guiones(v.version));
   $('det-duda').hidden = m.variants.length < 2;
-  $('det-duda').href = wa(`Hola Manuel, ¿qué cambia entre las versiones del Fiat ${m.name}? Estoy mirando la ${enAnio(v)}.`);
+  $('det-duda').href = wa(`Hola Manuel, ¿qué cambia entre las versiones del Fiat ${m.name}? Estoy mirando la ${dicho(v)}.`);
   $('det-aparte').innerHTML = aparte(v);
   $('det-wa').href = waLink(m, v);
   $('det-cual').textContent = `${corta(m, v)}, más sellado y patente`;
@@ -2194,11 +2252,12 @@ function abrir(i, btn, j0 = minima(MODELS[i]), nueva = true) {
   $('det-ficha').hidden = !m.sheet;
   if (m.sheet) $('det-ficha').href = m.sheet;
   $('detalle').classList.toggle('una', m.variants.length === 1);
+  $('detalle').classList.toggle('pocas', m.variants.length === 2);
   $('det-leyenda').textContent = m.variants.length > 1 ? `Elegí entre ${m.variants.length} versiones` : 'Versión disponible';
   $('det-versiones').innerHTML = m.variants
     .map(
       (v, j) =>
-        `<label><input type="radio" name="ver" value="${j}"${j === j0 ? ' checked' : ''}><span>${esc(corta(m, v))}</span><b>${money(subtotal(v))}</b>${(d => (explicaCorto(v) || d ? `<small>${explicaCorto(v)}${d ? `<span class="plus">${explicaCorto(v) ? '. ' : ''}${money(d)} más</span>` : ''}</small>` : ''))(subtotal(v) - subtotal(m.variants[minima(m)]))}</label>`,
+        `<label><input type="radio" name="ver" value="${j}"${j === j0 ? ' checked' : ''}><span>${esc(corta(m, v))}</span><b>${money(subtotal(v))}</b>${(d => `<small>${explicaCorto(v) || explica(v) + '. Caja: consultámela'}${d ? `<span class="plus">. ${money(d)} más</span>` : ''}</small>`)(subtotal(v) - subtotal(m.variants[minima(m)]))}</label>`,
     )
     .join('');
   pintarDetalle(false);
@@ -2525,7 +2584,7 @@ function cerrar() {
   if (
     !f ||
     chico.matches ||
-    f.top < document.querySelector('.top').offsetHeight ||
+    f.top < document.querySelector('.top').offsetHeight - 16 ||
     f.top > innerHeight - 80 ||
     !document.startViewTransition ||
     quieto.matches ||

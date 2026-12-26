@@ -14,6 +14,7 @@ from urllib.parse import quote
 SITIO = Path(__file__).resolve().parent.parent
 ARCHIVO = SITIO / 'index.html'
 URL = 'https://manuel-autogenerali.github.io/autos-manuel/'
+WHATSAPP = 'https://wa.me/5491168347348?text='
 
 
 def exigir(cumple, mensaje):
@@ -50,6 +51,16 @@ def en_anio(v):
     return re.sub(r'MY(\d\d)', r'modelo 20\1', v['version'])
 
 
+def dicho(v):
+    """El nombre de la versión para los mensajes, sin el punto medio de la lista."""
+    return en_anio(v).replace(' · ', ', ')
+
+
+def mensaje(m, v):
+    return (f"Hola Manuel, me interesa el Fiat {m['name']} {dicho(v)}. Vi el subtotal de {pesos(subtotal(v))} (Lista {numero}, {fecha}), "
+            'sin sellado ni primera patente. ¿Me confirmás disponibilidad y condiciones?')
+
+
 def corta(m, v):
     """El año va en la bajada; en el nombre queda solo si hace falta para distinguir dos versiones."""
     def sin_anio(x):
@@ -82,7 +93,11 @@ try:
     dia = datetime.strptime(fecha, '%d/%m/%Y').date()
 except ValueError:
     raise SystemExit(f'La fecha de LISTA ({fecha}) no existe. Va como día/mes/año, por ejemplo 14/12/2026')
+repetidos = {m['name'] for m in modelos if sum(guiones(o['name']) == guiones(m['name']) for o in modelos) > 1}
+exigir(not repetidos, f'Hay modelos repetidos en MODELS: {", ".join(sorted(repetidos))}')
 for m in modelos:
+    exigir(m.get('category'), f'{m["name"]} no tiene category (Autos, SUV, Pick-ups...): sin eso no entra en ningún filtro')
+    exigir(str(m.get('url', '')).startswith('https://'), f'{m["name"]} no tiene url: es la página oficial a la que lleva «Información oficial»')
     exigir(m.get('variants'), f'{m["name"]} no tiene versiones: agregale al menos una o sacá el modelo de la lista')
     nombres = [v['version'] for v in m['variants']]
     exigir(len(set(nombres)) == len(nombres), f'{m["name"]} tiene dos versiones con el mismo nombre')
@@ -169,6 +184,8 @@ html = re.sub(r'(<nav aria-label="Precios por modelo" id="paginas">).*?(</nav>)'
 primero = next((m for m in modelos if m['name'] == 'Fastback'), modelos[0])
 inicial = min(primero['variants'], key=subtotal)
 html = re.sub(r'(id="p-nombre">).*?(</span>)', lambda x: x[1] + escape(f'Fiat {primero["name"]} {en_anio(inicial)}') + x[2], html)
+html, n = re.subn(r'(id="p-wa" href=")[^"]*', lambda x: x[1] + WHATSAPP + quote(mensaje(primero, inicial)), html)
+exigir(n == 1, 'No encontré el botón Consultar de la portada')
 html = re.sub(r'(id="p-monto">).*?(</span>)', lambda x: x[1] + pesos(subtotal(inicial)) + x[2], html)
 
 
@@ -189,7 +206,6 @@ exigir(n == 1, 'No encontré la lista de modelos')
 ARCHIVO.write_text(html, encoding='utf-8')
 
 # Una página por modelo, para que Google y las redes muestren cada auto por separado
-WHATSAPP = 'https://wa.me/5491168347348?text='
 plantilla = Template((SITIO / 'herramientas' / 'modelo.html').read_text(encoding='utf-8'))
 
 
@@ -215,13 +231,11 @@ def otro(m):
 
 
 def ficha(m, v, destacada):
-    mensaje = (f"Hola Manuel, me interesa el Fiat {m['name']} {en_anio(v)}. Vi el subtotal de {pesos(subtotal(v))} (Lista {numero}, {fecha}), "
-               'sin sellado ni primera patente. ¿Me confirmás disponibilidad y condiciones?')
     renglones = [('Vehículo', v['price']), ('Flete, formularios y alistamiento', v['freight']), ('Patentamiento', v['registration'])]
     cuenta = ''.join(f'<div><dt>{q}</dt><dd>{pesos(n)}</dd></div>' for q, n in renglones if n)
     return (f'<li id="{guiones(v["version"])}"><h3>{escape(corta(m, v))}</h3><p class="explica">{escape(explica_corto(v))}</p><p class="total"><span>Subtotal</span> <strong>{pesos(subtotal(v))}</strong></p><details{" open" if destacada else ""}><summary>La cuenta<span class="oculto"> del {escape(v["version"])}</span></summary><dl>{cuenta}'
             f'<div class="aparte"><dt>Sellado, aparte al retirar</dt><dd>{pesos(round(v["listPrice"] * .03))}</dd></div></dl></details>'
-            f'<a class="btn {"noche"}" href="{WHATSAPP}{quote(mensaje)}" target="_blank" rel="noopener noreferrer">Consultar'
+            f'<a class="btn {"noche"}" href="{WHATSAPP}{quote(mensaje(m, v))}" target="_blank" rel="noopener noreferrer">Consultar'
             f'<span class="oculto"> por el Fiat {escape(m["name"])} {escape(v["version"])} (abre WhatsApp en otra pestaña)</span></a></li>')
 
 
