@@ -21,7 +21,9 @@ filas = ''.join(
     f'<tr><th scope="row">Fiat {m["name"]} {v["version"]}</th>'
     f'<td>{pesos(v["price"] + v["freight"] + v["registration"])}</td></tr>'
     for m in modelos for v in m['variants'])
-tabla = (f'<p>Precios de referencia al {fecha}, con flete, formularios y patentamiento. Sellado y primera patente, aparte. '
+sin_flete = [m['name'] for m in modelos if not any(v['freight'] for v in m['variants'])]
+nota = f" En {' y '.join('el ' + n for n in sin_flete)} la lista actual no cobra flete, formularios ni alistamiento, así que no figuran." if sin_flete else ''
+tabla = (f'<p>Precios de referencia al {fecha}, con flete, formularios y patentamiento.{nota} Sellado y primera patente, aparte. '
          f'Consultas por WhatsApp: +54 9 11 6834-7348.</p><table class="sin-js">{filas}</table>')
 
 html, n = re.subn(r'<noscript>(?!<style>).*?</noscript>', lambda _: f'<noscript>{tabla}</noscript>', html, flags=re.S)
@@ -32,7 +34,8 @@ html = re.sub(r'(<span data-lista>).*?(</span>)', rf'\g<1>{numero}\g<2>', html)
 # Datos estructurados
 escenas = dict(re.findall(r"^  '(.+?)':\['(.+?)'", html, re.M))
 texto = lambda h: re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', h)).strip()
-preguntas = re.findall(r'<details(?: open)?><summary>(.+?)</summary><p>(.+?)</p></details>', html)
+preguntas = re.findall(r'<details(?: open)?><summary>(.+?)</summary><p>(.+?)</p></details>',
+                      re.sub(r'(<span id="sin-flete">).*?(</span>)', lambda x: x[1] + nota + x[2], html))
 
 
 def auto(m):
