@@ -1423,7 +1423,7 @@ function pintarLista() {
         : '');
     li.querySelector('.precio span').textContent = !otras ? 'Precio' : elegida[i] === minima(m) ? 'Desde' : 'Esta versión';
     li.querySelector('.precio b').textContent = money(subtotal(v));
-    li.querySelector('a').href = waLink(m, v);
+    li.querySelector('.enlace').href = waLink(m, v);
   });
   $('lista').replaceChildren(...is.map(i => tarjetas[i]));
   $('conteo').textContent =
