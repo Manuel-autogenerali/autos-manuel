@@ -16,6 +16,11 @@ ARCHIVO = SITIO / 'index.html'
 URL = 'https://manuel-autogenerali.github.io/autos-manuel/'
 
 
+def exigir(cumple, mensaje):
+    if not cumple:
+        raise SystemExit(mensaje)
+
+
 def pesos(n):
     return '$' + format(n, ',').replace(',', '.')
 
@@ -41,6 +46,10 @@ def explica(v):
     return texto[:1].upper() + texto[1:]
 
 
+def en_anio(v):
+    return re.sub(r'MY(\d\d)', r'modelo 20\1', v['version'])
+
+
 def explica_corto(v):
     """Lo mismo, sin repetir la forma de compra que ya dice el nombre de la versión."""
     return re.sub(r', (color naranja|precio si).*$', '', explica(v))
@@ -53,26 +62,30 @@ def guiones(s):
 
 html = ARCHIVO.read_text(encoding='utf-8')
 hallado = re.search(r'^const MODELS\s*=\s*(\[.*\])\s*;?\s*$', html, re.M)
-assert hallado, 'No encontré MODELS en index.html: tiene que estar en un solo renglón'
+exigir(hallado, 'No encontré MODELS en index.html: tiene que estar en un solo renglón')
 try:
     modelos = json.loads(hallado[1])
 except json.JSONDecodeError as error:
     cerca = hallado[1][max(0, error.pos - 60):error.pos + 20]
     raise SystemExit(f'MODELS tiene un error de escritura (suele ser una coma de más o de menos) cerca de: …{cerca}…')
 hallado = re.search(r"""const LISTA\s*=\s*\{\s*numero\s*:\s*['"](.+?)['"]\s*,\s*fecha\s*:\s*['"](.+?)['"]\s*\}""", html)
-assert hallado, "No encontré LISTA en index.html. Tiene que quedar así: const LISTA={numero:'56',fecha:'14/12/2026'};"
+exigir(hallado, "No encontré LISTA en index.html. Tiene que quedar así: const LISTA={numero:'56',fecha:'14/12/2026'};")
 numero, fecha = hallado.groups()
 try:
     dia = datetime.strptime(fecha, '%d/%m/%Y').date()
 except ValueError:
     raise SystemExit(f'La fecha de LISTA ({fecha}) no existe. Va como día/mes/año, por ejemplo 14/12/2026')
 for m in modelos:
-    assert m.get('variants'), f'{m["name"]} no tiene versiones: agregale al menos una o sacá el modelo de la lista'
+    exigir(m.get('variants'), f'{m["name"]} no tiene versiones: agregale al menos una o sacá el modelo de la lista')
     nombres = [v['version'] for v in m['variants']]
-    assert len(set(nombres)) == len(nombres), f'{m["name"]} tiene dos versiones con el mismo nombre'
+    exigir(len(set(nombres)) == len(nombres), f'{m["name"]} tiene dos versiones con el mismo nombre')
     for v in m['variants']:
         malos = [k for k in ('price', 'freight', 'registration', 'listPrice') if not isinstance(v.get(k), int) or v[k] < 0 or (v[k] == 0 and k != 'freight')]
-        assert not malos, f'Revisá {", ".join(malos)} en {m["name"]} {v["version"]}: tiene que ser un número entero mayor que cero'
+        exigir(not malos, f'Revisá {", ".join(malos)} en {m["name"]} {v["version"]}: tiene que ser un número entero mayor que cero')
+        # Un cero de más o de menos se nota acá, antes de publicar
+        exigir(v['price'] <= v['listPrice'], f'{m["name"]} {v["version"]}: el precio ({pesos(v["price"])}) es mayor que el de lista ({pesos(v["listPrice"])}). Revisá los dos')
+        exigir(v['price'] >= v['listPrice'] * .4 and v['freight'] <= v['listPrice'] * .15 and v['registration'] <= v['listPrice'] * .05,
+               f'{m["name"]} {v["version"]}: algún importe no guarda proporción con el precio de lista ({pesos(v["listPrice"])}). Revisá si sobra o falta un cero')
 
 filas = ''.join(
     f'<tr><th scope="row"><a href="{guiones(m["name"])}/">Fiat {escape(m["name"])} {escape(v["version"])}</a></th>'
@@ -84,13 +97,13 @@ tabla = (f'<p>Precios de referencia al {fecha}, con flete, formularios y patenta
          f'Consultas por WhatsApp: +54 9 11 6834-7348.</p><table class="sin-js">{filas}</table>')
 
 html, n = re.subn(r'<noscript>(?!<style>).*?</noscript>', lambda _: f'<noscript>{tabla}</noscript>', html, flags=re.S)
-assert n == 1, 'No encontré la tabla de <noscript>'
+exigir(n == 1, 'No encontré la tabla de <noscript>')
 html = re.sub(r'(<span data-fecha>).*?(</span>)', rf'\g<1>{fecha}\g<2>', html)
 html = re.sub(r'(<span data-lista>).*?(</span>)', rf'\g<1>{numero}\g<2>', html)
 
 # Datos estructurados
 hallado = re.search(r'^const ESCENA\s*=\s*\{(.*?)\};', html, re.M | re.S)
-assert hallado, 'No encontré ESCENA en index.html'
+exigir(hallado, 'No encontré ESCENA en index.html')
 escenas, pared = {}, {}
 for renglon in filter(None, map(str.strip, hallado[1].splitlines())):
     valores = [a or b for a, b in re.findall(r"""'([^']*)'|"([^"]*)\"""", renglon)]
@@ -142,9 +155,14 @@ datos = {'@context': 'https://schema.org', '@graph': [
         {'@type': 'Question', 'name': texto(q), 'acceptedAnswer': {'@type': 'Answer', 'text': texto(a)}} for q, a in preguntas]}]}
 html, n = re.subn(r'(<script type="application/ld\+json" id="datos">).*?(</script>)',
                   lambda x: x[1] + json.dumps(datos, ensure_ascii=False).replace('</', '<\\/') + x[2], html, flags=re.S)
-assert n == 1, 'No encontré los datos para Google'
+exigir(n == 1, 'No encontré los datos para Google')
 html = re.sub(r'(<nav aria-label="Precios por modelo" id="paginas">).*?(</nav>)',
               lambda x: x[1] + ''.join(f'<a href="{guiones(m["name"])}/">Fiat {m["name"]}</a>' for m in modelos) + x[2], html)
+# El primer auto de la portada sale con su precio aunque el JavaScript tarde
+primero = next((m for m in modelos if m['name'] == 'Fastback'), modelos[0])
+inicial = min(primero['variants'], key=subtotal)
+html = re.sub(r'(id="p-nombre">).*?(</span>)', lambda x: x[1] + escape(f'Fiat {primero["name"]} {en_anio(inicial)}') + x[2], html)
+html = re.sub(r'(id="p-monto">).*?(</span>)', lambda x: x[1] + pesos(subtotal(inicial)) + x[2], html)
 ARCHIVO.write_text(html, encoding='utf-8')
 
 # Una página por modelo, para que Google y las redes muestren cada auto por separado
@@ -178,7 +196,7 @@ def ficha(m, v, destacada):
                'sin sellado ni primera patente. ¿Me confirmás disponibilidad y condiciones?')
     renglones = [('Vehículo', v['price']), ('Flete, formularios y alistamiento', v['freight']), ('Patentamiento', v['registration'])]
     cuenta = ''.join(f'<div><dt>{q}</dt><dd>{pesos(n)}</dd></div>' for q, n in renglones if n)
-    return (f'<li><h3>{escape(v["version"])}</h3><p class="explica">{escape(explica_corto(v))}</p><p class="total"><span>Subtotal</span> <strong>{pesos(subtotal(v))}</strong></p><details{" open" if destacada else ""}><summary>La cuenta<span class="oculto"> del {escape(v["version"])}</span></summary><dl>{cuenta}'
+    return (f'<li><h3>{escape(en_anio(v))}</h3><p class="explica">{escape(explica_corto(v))}</p><p class="total"><span>Subtotal</span> <strong>{pesos(subtotal(v))}</strong></p><details{" open" if destacada else ""}><summary>La cuenta<span class="oculto"> del {escape(v["version"])}</span></summary><dl>{cuenta}'
             f'<div class="aparte"><dt>Sellado, aparte al retirar</dt><dd>{pesos(round(v["listPrice"] * .03))}</dd></div></dl></details>'
             f'<a class="btn {"noche"}" href="{WHATSAPP}{quote(mensaje)}" target="_blank" rel="noopener noreferrer">Consultar'
             f'<span class="oculto"> por el Fiat {escape(m["name"])} {escape(v["version"])} (abre WhatsApp en otra pestaña)</span></a></li>')

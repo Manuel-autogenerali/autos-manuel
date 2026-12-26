@@ -12,7 +12,7 @@ for (const m of modelos) {
   for (const v of m.variants) {
     vistas++;
     const texto = explica(v).replace(/, (color naranja|precio si).*$/, '');
-    if (!pagina.includes(`<h3>${v.version}</h3><p class="explica">${texto}</p>`)) {
+    if (!pagina.includes(`<h3>${v.version.replace(/MY(\d\d)/, 'modelo 20$1')}</h3><p class="explica">${texto}</p>`)) {
       malas++;
       console.log(`::error::${m.name} ${v.version}: index.html dice «${texto}» y la página del modelo no`);
     }
