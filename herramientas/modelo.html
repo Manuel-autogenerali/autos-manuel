@@ -55,6 +55,8 @@
     picture,img{display:block;max-width:100%}
     .auto p{margin-top:1.2rem}
     .auto strong{display:block;font-size:clamp(1.8rem,3vw,3.2rem);font-weight:700;letter-spacing:-.04em;line-height:1.1}
+    .auto p span,.auto small{display:block;max-width:30ch;font-size:.94rem}
+    .auto small{font-size:.875rem}
     .auto .btn{margin-top:1.5rem}
     .auto .sola{left:auto;right:var(--margen);width:46%;object-fit:contain;object-position:50% 50%}
     @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
@@ -100,7 +102,12 @@
       .versiones .btn{align-self:stretch}
     }
     @media (max-width:26em){header{gap:.4rem}header nav{gap:.7rem}header a{font-size:.9rem}header .btn{padding-inline:.85rem;font-size:.9rem}.marca{gap:.4rem;font-size:.95rem}}
-    @media (max-width:26em){header nav>a:first-child{display:none}}
+    @media (max-width:26em){.marca{font-size:.84rem}.marca i{width:1.15rem;height:1.15rem}header a{font-size:.86rem}header .btn{padding-inline:.7rem;font-size:.86rem}header nav{gap:.55rem}}
+    @media (max-width:23.5em){.marca{font-size:.76rem;gap:.3rem}.marca i{width:1rem;height:1rem;border-width:.22rem}header a{font-size:.8rem}header .btn{padding-inline:.6rem;font-size:.8rem}header nav{gap:.45rem}}
+    @media (max-height:30em),(max-width:20.5em){header{position:static}}
+    @media (forced-colors:active){.btn{border:1px solid ButtonText}.btn::before,.marca i{forced-color-adjust:none}.btn::before{background:ButtonText!important}.versiones li{border:1px solid CanvasText}}
+    /* De un modelo a otro, un fundido corto */
+    @media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}}
   </style>
 </head>
 <body>
@@ -112,7 +119,7 @@
     <div class="auto">
       <div>
         <h1>$nombre</h1>
-        <p>Desde <strong>$desde</strong> $incluye</p>
+        <p>Desde <strong>$desde</strong> <span>$incluye</span> <small>Sellado y primera patente, aparte</small></p>
         $boton
       </div>
       $imagen
@@ -130,7 +137,7 @@
         <p>AutoGenerali S.A., Casa Central<br>Av. Triunvirato 3470, CABA</p>
         <a class="btn senal" href="$consulta" target="_blank" rel="noopener noreferrer">Escribime por WhatsApp<span class="oculto"> (se abre en otra pestaña)</span></a>
       </div>
-      $escena
+      <img src="../assets/contacto.webp" srcset="../assets/contacto-768.webp 768w,../assets/contacto.webp 1280w" sizes="(max-width:51.25em) 100vw,55vw" alt="Fiat Pulse blanco en la entrada de una casa, con un perro golden al lado" width="1280" height="960" loading="lazy">
     </section>
     <section class="otros" aria-labelledby="t-otros">
       <h2 id="t-otros">Otros Fiat 0 km</h2>

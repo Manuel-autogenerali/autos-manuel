@@ -5,6 +5,7 @@ Uso, desde la carpeta del sitio: python3 herramientas/actualizar.py"""
 import json
 import re
 import unicodedata
+from datetime import datetime
 from html import escape
 from pathlib import Path
 from string import Template
@@ -46,7 +47,16 @@ def guiones(s):
 
 
 html = ARCHIVO.read_text(encoding='utf-8')
-modelos = json.loads(re.search(r'^const MODELS=(.*?);?\s*$', html, re.M).group(1))
+hallado = re.search(r'^const MODELS\s*=\s*(\[.*\])\s*;?\s*$', html, re.M)
+assert hallado, 'No encontré MODELS en index.html: tiene que estar en un solo renglón'
+modelos = json.loads(hallado[1])
+hallado = re.search(r"""const LISTA\s*=\s*\{\s*numero\s*:\s*['"](.+?)['"]\s*,\s*fecha\s*:\s*['"](.+?)['"]\s*\}""", html)
+assert hallado, "No encontré LISTA en index.html. Tiene que quedar así: const LISTA={numero:'56',fecha:'14/12/2026'};"
+numero, fecha = hallado.groups()
+try:
+    dia = datetime.strptime(fecha, '%d/%m/%Y').date()
+except ValueError:
+    raise SystemExit(f'La fecha de LISTA ({fecha}) no existe. Va como día/mes/año, por ejemplo 14/12/2026')
 for m in modelos:
     for v in m['variants']:
         malos = [k for k in ('price', 'freight', 'registration', 'listPrice') if not isinstance(v.get(k), int) or v[k] < 0 or (v[k] == 0 and k != 'freight')]
@@ -80,13 +90,17 @@ def auto(m):
     slug = escenas.get(m['name'])
     ancla = f'{URL}{guiones(m["name"])}/'
     return {'@type': ['Product', 'Car'], 'name': 'Fiat ' + m['name'], 'url': ancla, 'brand': {'@type': 'Brand', 'name': 'Fiat'},
+            'description': f'Fiat {m["name"]} 0 km. Versiones: ' + ', '.join(v['version'] for v in m['variants']) + '.',
             'image': f'{URL}assets/escenas/{slug}.webp' if slug else m['image'],
             'itemCondition': 'https://schema.org/NewCondition',
             'offers': {'@type': 'AggregateOffer', 'url': ancla, 'priceCurrency': 'ARS', 'lowPrice': min(totales),
-                       'highPrice': max(totales), 'offerCount': len(totales), 'seller': {'@id': URL + '#vendedor'}}}
+                       'highPrice': max(totales), 'offerCount': len(totales), 'seller': {'@id': URL + '#vendedor'},
+                       'offers': [{'@type': 'Offer', 'name': v['version'], 'price': subtotal(v), 'priceCurrency': 'ARS', 'url': ancla,
+                                   'seller': {'@id': URL + '#vendedor'}} for v in m['variants']]}}
 
 
 datos = {'@context': 'https://schema.org', '@graph': [
+    {'@type': 'WebSite', '@id': URL + '#sitio', 'name': 'Autos Transparentes', 'url': URL, 'inLanguage': 'es-AR'},
     {'@type': 'AutoDealer', '@id': URL + '#vendedor', 'name': 'Autos Transparentes, de Manuel Bossi', 'url': URL,
      'image': URL + 'assets/og.jpg', 'telephone': '+54 9 11 6834-7348',
      'parentOrganization': {'@type': 'Organization', 'name': 'AutoGenerali S.A.'},
@@ -132,10 +146,8 @@ for m in modelos:
         ruta = f'../assets/portada/{archivo}'
         imagen = (f'<picture><source media="(max-width:51.25em),(max-width:67.5em) and (orientation:portrait)" srcset="{ruta}-750.webp 750w,{ruta}-movil.webp 960w" sizes="100vw">'
                   f'<img src="{ruta}.webp" alt="{nombre} {foto}" width="1536" height="864" fetchpriority="high"></picture>')
-        escena = (f'<img src="../assets/escenas/{archivo}-768.webp" srcset="../assets/escenas/{archivo}-768.webp 768w,../assets/escenas/{archivo}.webp 1536w" '
-                  f'sizes="(max-width:51.25em) 100vw,55vw" alt="" width="1536" height="1024" loading="lazy">')
     else:
-        imagen, escena = f'<img class="sola" src="{escape(m["image"])}" alt="{escape(nombre)}">', ''
+        imagen = f'<img class="sola" src="{escape(m["image"])}" alt="{escape(nombre)}">'
     versiones = sorted(m['variants'], key=subtotal)
     desde, cantidad = pesos(subtotal(versiones[0])), len(versiones)
     migas = {'@type': 'BreadcrumbList', 'itemListElement': [
@@ -146,16 +158,16 @@ for m in modelos:
     (carpeta / 'index.html').write_text(plantilla.substitute(
         nombre=escape(nombre), slug=slug, url=f'{URL}{slug}/', color=color, tinta='#fff' if blanco == '1' else '#0d1219', desde=desde,
         lista=numero, fecha=fecha, titulo_versiones='La cuenta completa' if cantidad == 1 else f'Las {cantidad} versiones',
-        boton=f'<a class="btn claro" href="#versiones">{"Ver la cuenta" if cantidad == 1 else f"Ver las {cantidad} versiones"}</a>',
-        comparar='' if cantidad == 1 else f'<p class="comparar"><a href="../#{slug}">Comparar versiones una al lado de la otra</a></p>',
+        boton=f'<a class="btn {"claro" if blanco == "1" else "noche"}" href="#versiones">{"Ver la cuenta" if cantidad == 1 else f"Ver las {cantidad} versiones"}</a>',
+        comparar='' if cantidad == 1 else f'<p class="comparar"><a href="../#comparar/{slug}">Comparar versiones una al lado de la otra</a></p>',
         consulta=f'{WHATSAPP}{quote(f"Hola Manuel, vi tu página y quiero consultar por el {nombre} 0 km.")}',
         resumen=f'{nombre} 0 km en Buenos Aires desde {desde}. ' + ('Precio' if cantidad == 1 else f'Precio de sus {cantidad} versiones') + ' con vehículo, flete, formularios y patentamiento.'
         if versiones[0]['freight'] else f'{nombre} 0 km en Buenos Aires desde {desde}. Precio de cada versión con patentamiento. La lista actual no cobra flete ni formularios.',
         incluye='con flete, formularios y patentamiento' if versiones[0]['freight'] else 'con patentamiento. La lista actual no cobra flete ni formularios.',
-        imagen=imagen, escena=escena, compartir=f'{URL}assets/compartir/{archivo}.jpg' if archivo else URL + 'assets/og.jpg',
+        imagen=imagen, compartir=f'{URL}assets/compartir/{archivo}.jpg' if archivo else URL + 'assets/og.jpg',
         versiones=''.join(ficha(m, v, i == 0) for i, v in enumerate(versiones)),
         otros=''.join(otro(o) for o in modelos if o is not m),
-        datos=json.dumps({'@context': 'https://schema.org', '@graph': [auto(m), datos['@graph'][0], migas]}, ensure_ascii=False).replace('</', '<\\/')),
+        datos=json.dumps({'@context': 'https://schema.org', '@graph': [auto(m), datos['@graph'][1], migas]}, ensure_ascii=False).replace('</', '<\\/')),
         encoding='utf-8')
 
 # La página de un modelo que salió de la lista se borra, para que no queden precios viejos publicados
@@ -168,7 +180,7 @@ for vieja in SITIO.glob('*/index.html'):
 
 paginas = [URL] + [f'{URL}{guiones(m["name"])}/' for m in modelos] + [URL + 'privacidad.html']
 (SITIO / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-                                   + ''.join(f'  <url><loc>{p}</loc></url>\n' for p in paginas) + '</urlset>\n', encoding='utf-8')
+                                   + ''.join(f'  <url><loc>{p}</loc>{"" if p.endswith(".html") else f"<lastmod>{dia}</lastmod>"}</url>\n' for p in paginas) + '</urlset>\n', encoding='utf-8')
 
 # Avisos de imágenes que falten
 for m in modelos:
