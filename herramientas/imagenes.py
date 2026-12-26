@@ -24,7 +24,7 @@ def guardar(imagen, ruta, ancho=None, calidad=78):
 def escena(nombre, archivo):
     foto = Image.open(archivo).convert('RGB').resize((1536, 1024), Image.LANCZOS)
     for sufijo, ancho in ('', 1536), ('-1100', 1100), ('-768', 768), ('-480', 480):
-        guardar(foto, f'escenas/{nombre}{sufijo}.webp', ancho)
+        guardar(foto, f'escenas/{nombre}{sufijo}.webp', ancho, 66 if ancho == 1100 else 78)
     compartir(nombre, foto)
 
 
@@ -38,6 +38,7 @@ def compartir(nombre, foto):
 def portada(nombre, archivo):
     foto = Image.open(archivo).convert('RGB').resize((1536, 864), Image.LANCZOS)
     guardar(foto, f'portada/{nombre}.webp', calidad=82)
+    guardar(foto, f'portada/{nombre}-960.webp', 960)
     celular = foto.crop((440, 0, 1536, 864))
     guardar(celular, f'portada/{nombre}-movil.webp', 960, 70)
     guardar(celular, f'portada/{nombre}-750.webp', 750, 70)
