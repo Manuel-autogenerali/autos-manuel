@@ -197,7 +197,7 @@ def tarjeta(k, m):
             f'sizes="(max-width:38.75em) {84 if k % 5 == 0 else 44}vw,(max-width:67.5em) 44vw,{44 if grande else 29}vw"' if n else f'<img src="{escape(m["image"])}"')
     return (f'<li class="modelo{" grande" if grande else ""}{" ancha" if k % 5 == 0 else ""}" style="--c:{pared.get(m["name"], ["#526070"])[0]}"><a class="foto" href="{pagina}/" tabindex="-1" aria-hidden="true">{foto} alt="" width="1536" height="1024" loading="lazy"></a>'
             f'<div class="pie"><div><h3><a href="{pagina}/"><span class="oculto">Fiat </span>{nombre}</a></h3><p class="version">{re.sub(r"( · modelo 20..)$", r"""<span class="anio">\1</span>""", escape(en_anio(v)))}</p></div>'
-            f'<p class="precio"><span>{"Desde" if cantidad > 1 else "Precio"}</span><b>{pesos(subtotal(v))}</b><small>+ sellado <span class="cuanto">{pesos(round(v["listPrice"] * .03))}</span><span class="y-patente"> y patente</span></small></p></div>'
+            f'<p class="precio"><span>{"Desde" if cantidad > 1 else "Precio"}</span><b>{pesos(subtotal(v))}</b><small>+ sellado <span class="cuanto">{pesos(round(v["listPrice"] * .03))} </span>y patente</small></p></div>'
             f'<div class="acciones"><a class="btn btn-noche" href="{pagina}/"><span>{f"<i>Ver </i>{cantidad} versiones" if cantidad > 1 else "<i>Ver </i>la cuenta"}</span><span class="oculto"> del Fiat {nombre}</span></a></div></li>')
 
 
@@ -234,7 +234,7 @@ def ficha(m, v, destacada, menor):
     renglones = [('Vehículo', v['price']), ('Flete, formularios y alistamiento', v['freight']), ('Patentamiento', v['registration'])]
     cuenta = ''.join(f'<div><dt>{q}</dt><dd>{pesos(n)}</dd></div>' for q, n in renglones if n)
     mas = subtotal(v) - subtotal(menor)
-    dif = f'<span class="mas">{pesos(mas)} más que la {escape(corta(m, menor))}</span>' if mas else ''
+    dif = f'<span class="mas"><span class="largo">{pesos(mas)} más que la {escape(corta(m, menor))}</span><span class="corto">+{pesos(mas)}</span></span>' if mas else ''
     return (f'<li id="{guiones(v["version"])}"><h3>{escape(corta(m, v))}</h3><p class="explica">{escape(explica_corto(v))}</p><p class="total"><span>Subtotal</span> <strong>{pesos(subtotal(v))}</strong>{dif}</p><details{" open" if destacada else ""}><summary>La cuenta<span class="oculto"> del {escape(dicho(v))}</span></summary><dl>{cuenta}'
             f'<div class="aparte"><dt>Sellado, aparte al retirar</dt><dd>{pesos(round(v["listPrice"] * .03))}</dd></div></dl></details>'
             f'<a class="btn {"noche"}" href="{WHATSAPP}{quote(mensaje(m, v))}" target="_blank" rel="noopener noreferrer">Consultar'
