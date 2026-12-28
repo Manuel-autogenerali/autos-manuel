@@ -194,11 +194,11 @@ def tarjeta(k, m):
     v, cantidad, nombre, pagina = min(m['variants'], key=subtotal), len(m['variants']), escape(m['name']), guiones(m['name'])
     n, grande = escenas.get(m['name']), k in (0, 1, 5, 6)
     foto = (f'<img src="assets/escenas/{n}-768.webp" srcset="assets/escenas/{n}-480.webp 480w,assets/escenas/{n}-768.webp 768w,assets/escenas/{n}-1100.webp 1100w,assets/escenas/{n}.webp 1536w" '
-            f'sizes="(max-width:38.75em) 90vw,(max-width:67.5em) 44vw,{44 if grande else 29}vw"' if n else f'<img src="{escape(m["image"])}"')
-    return (f'<li class="modelo{" grande" if grande else ""}" style="--c:{pared.get(m["name"], ["#526070"])[0]}"><a class="foto" href="{pagina}/" tabindex="-1" aria-hidden="true">{foto} alt="" width="1536" height="1024" loading="lazy"></a>'
-            f'<div class="pie"><div><h3><a href="{pagina}/"><span class="oculto">Fiat </span>{nombre}</a></h3><p class="version">{escape(en_anio(v))}</p></div>'
-            f'<p class="precio"><span>{"Desde" if cantidad > 1 else "Precio"}</span><b>{pesos(subtotal(v))}</b><small>+ sellado {pesos(round(v["listPrice"] * .03))} y patente</small></p></div>'
-            f'<div class="acciones"><a class="btn btn-noche" href="{pagina}/">{f"Ver {cantidad} versiones" if cantidad > 1 else "Ver la cuenta"}<span class="oculto"> del Fiat {nombre}</span></a></div></li>')
+            f'sizes="(max-width:38.75em) {84 if k % 5 == 0 else 44}vw,(max-width:67.5em) 44vw,{44 if grande else 29}vw"' if n else f'<img src="{escape(m["image"])}"')
+    return (f'<li class="modelo{" grande" if grande else ""}{" ancha" if k % 5 == 0 else ""}" style="--c:{pared.get(m["name"], ["#526070"])[0]}"><a class="foto" href="{pagina}/" tabindex="-1" aria-hidden="true">{foto} alt="" width="1536" height="1024" loading="lazy"></a>'
+            f'<div class="pie"><div><h3><a href="{pagina}/"><span class="oculto">Fiat </span>{nombre}</a></h3><p class="version">{re.sub(r"( · modelo 20..)$", r"""<span class="anio">\1</span>""", escape(en_anio(v)))}</p></div>'
+            f'<p class="precio"><span>{"Desde" if cantidad > 1 else "Precio"}</span><b>{pesos(subtotal(v))}</b><small>+ sellado <span class="cuanto">{pesos(round(v["listPrice"] * .03))} </span>y patente</small></p></div>'
+            f'<div class="acciones"><a class="btn btn-noche" href="{pagina}/"><span>{f"<i>Ver </i>{cantidad} versiones" if cantidad > 1 else "<i>Ver </i>la cuenta"}</span><span class="oculto"> del Fiat {nombre}</span></a></div></li>')
 
 
 html, n = re.subn(r'(<ul class="modelos" id="lista">).*?(</ul>)', lambda x: x[1] + ''.join(tarjeta(k, m) for k, m in enumerate(modelos)) + x[2], html, flags=re.S)
@@ -226,17 +226,19 @@ def otro(m):
     if archivo:
         ancho, alto = medida(SITIO / 'assets' / 'autos' / f'{archivo}.webp')
         mini = (f'<img src="../assets/autos/{archivo}-200.webp" srcset="../assets/autos/{archivo}-200.webp 200w,../assets/autos/{archivo}.webp {ancho}w" '
-                f'sizes="140px" alt="" width="{ancho}" height="{alto}" loading="lazy">')
-    return f'<li><a href="../{guiones(m["name"])}/">{mini}<b>{escape(m["name"])}</b><span>Desde {pesos(min(map(subtotal, m["variants"])))}</span></a></li>'
+                f'sizes="107px" alt="" width="{ancho}" height="{alto}" loading="lazy">')
+    return f'<li><a href="../{guiones(m["name"])}/">{mini}<b>{escape(m["name"])}</b><span>{"Desde " if len(m["variants"]) > 1 else ""}{pesos(min(map(subtotal, m["variants"])))}</span></a></li>'
 
 
-def ficha(m, v, destacada):
+def ficha(m, v, destacada, menor):
     renglones = [('Vehículo', v['price']), ('Flete, formularios y alistamiento', v['freight']), ('Patentamiento', v['registration'])]
     cuenta = ''.join(f'<div><dt>{q}</dt><dd>{pesos(n)}</dd></div>' for q, n in renglones if n)
-    return (f'<li id="{guiones(v["version"])}"><h3>{escape(corta(m, v))}</h3><p class="explica">{escape(explica_corto(v))}</p><p class="total"><span>Subtotal</span> <strong>{pesos(subtotal(v))}</strong></p><details{" open" if destacada else ""}><summary>La cuenta<span class="oculto"> del {escape(v["version"])}</span></summary><dl>{cuenta}'
+    mas = subtotal(v) - subtotal(menor)
+    dif = f'<span class="mas"><span class="largo">{pesos(mas)} más que la {escape(corta(m, menor))}</span><span class="corto">+{pesos(mas)}</span></span>' if mas else ''
+    return (f'<li id="{guiones(v["version"])}"><h3>{escape(corta(m, v))}</h3><p class="explica">{escape(explica_corto(v))}</p><p class="total"><span>Subtotal</span> <strong>{pesos(subtotal(v))}</strong>{dif}</p><details{" open" if destacada else ""}><summary>La cuenta<span class="oculto"> del {escape(dicho(v))}</span></summary><dl>{cuenta}'
             f'<div class="aparte"><dt>Sellado, aparte al retirar</dt><dd>{pesos(round(v["listPrice"] * .03))}</dd></div></dl></details>'
             f'<a class="btn {"noche"}" href="{WHATSAPP}{quote(mensaje(m, v))}" target="_blank" rel="noopener noreferrer">Consultar'
-            f'<span class="oculto"> por el Fiat {escape(m["name"])} {escape(v["version"])} (abre WhatsApp en otra pestaña)</span></a></li>')
+            f'<span class="oculto"> por el Fiat {escape(m["name"])} {escape(dicho(v))} (abre WhatsApp en otra pestaña)</span></a></li>')
 
 
 # Para el mapa del sitio: cada página lleva la fecha de su último cambio real
@@ -248,10 +250,10 @@ for m in modelos:
     archivo, (color, blanco, foto) = escenas.get(m['name']), pared.get(m['name'], ('#526070', '1', '0 km'))
     if archivo:
         ruta = f'../assets/portada/{archivo}'
-        imagen = (f'<picture><source media="(max-width:51.25em),(max-width:67.5em) and (orientation:portrait)" srcset="{ruta}-750.webp 750w,{ruta}-movil.webp 960w" sizes="100vw">'
+        imagen = (f'<picture><source media="(max-width:51.25em),(max-width:67.5em) and (orientation:portrait)" srcset="{ruta}-750.webp 750w,{ruta}-movil.webp 960w" sizes="94vw">'
                   f'<img src="{ruta}.webp" alt="{nombre} {foto}" width="1536" height="864" fetchpriority="high"></picture>')
         escena = (f'<img src="../assets/escenas/{archivo}-768.webp" srcset="../assets/escenas/{archivo}-768.webp 768w,../assets/escenas/{archivo}-1100.webp 1100w,../assets/escenas/{archivo}.webp 1536w" '
-                  f'sizes="(max-width:51.25em) 100vw,55vw" alt="" width="1536" height="1024" loading="lazy">')
+                  f'sizes="(max-width:51.25em) 98vw,55vw" alt="" width="1536" height="1024" loading="lazy">')
     else:
         escena = ''
         imagen = f'<img class="sola" src="{escape(m["image"])}" alt="{escape(nombre)}">'
@@ -268,7 +270,7 @@ for m in modelos:
         nombre=escape(nombre), slug=slug, url=f'{URL}{slug}/', color=color, tinta='#fff' if blanco == '1' else '#0d1219', desde=desde,
         lista=numero, fecha=fecha, titulo_versiones='La cuenta completa' if cantidad == 1 else f'Las {cantidad} versiones',
         boton=f'<a class="btn {"claro" if blanco == "1" else "noche"}" href="#versiones">{"Ver la cuenta" if cantidad == 1 else f"Ver las {cantidad} versiones"}</a>',
-        comparar='' if cantidad == 1 else f'<p class="comparar"><a href="../#comparar/{slug}">Comparar versiones una al lado de la otra</a></p>',
+        comparar='' if cantidad == 1 else f'<p class="comparar"><a href="../#comparar/{slug}">Comparar versiones lado a lado</a></p>',
         financiacion=WHATSAPP + quote(f'Hola Manuel, quiero ver opciones de financiación para el {nombre} 0 km.'),
         propuesta=WHATSAPP + quote(f'Hola Manuel, quiero hacer una propuesta por el {nombre} 0 km.'),
         consulta=f'{WHATSAPP}{quote(f"Hola Manuel, vi tu página y quiero consultar por el {nombre} 0 km, desde {desde} (Lista {numero}, {fecha}), sin sellado ni primera patente.")}',
@@ -276,7 +278,7 @@ for m in modelos:
         if versiones[0]['freight'] else f'{escape(nombre)} 0 km en Buenos Aires desde {desde}. Precio de cada versión con patentamiento. La lista actual no cobra flete ni formularios.',
         incluye='con flete, formularios y patentamiento' if versiones[0]['freight'] else 'con patentamiento. La lista actual no cobra flete ni formularios.',
         imagen=imagen, escena=escena, sellado=pesos(round(versiones[0]['listPrice'] * .03)), compartir=f'{URL}assets/compartir/{archivo}.jpg' if archivo else URL + 'assets/og.jpg',
-        versiones=''.join(ficha(m, v, cantidad == 1) for v in versiones),
+        versiones=''.join(ficha(m, v, cantidad == 1, versiones[0]) for v in versiones),
         otros=''.join(otro(o) for o in modelos if o is not m),
         datos=json.dumps({'@context': 'https://schema.org', '@graph': [auto(m), datos['@graph'][1], migas]}, ensure_ascii=False).replace('</', '<\\/')),
         encoding='utf-8')
